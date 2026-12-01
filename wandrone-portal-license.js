@@ -245,14 +245,19 @@
                         <button type="button" class="copy-key-btn mono" onclick="copyPortalText('${esc(lic.license_key)}')" title="Salin kunci lisensi">${esc(lic.license_key)} &#x29C9;</button>
                         <span style="font-size:0.78rem;color:var(--slate-muted);">Slot perangkat: <strong>${devs.length}/${lic.max_devices || 1}</strong></span>
                     </div>
-                    <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-                        <button type="button" class="btn-teal btn-sm" onclick="openCustomerDevicesDialog('${esc(lic.id)}')">Kelola Perangkat (${devs.length}/${lic.max_devices || 1})</button>
+                    <div style="display:flex;gap:0.4rem;align-items:center;">
+                        <button type="button" class="btn-teal btn-sm" onclick="openCustomerDevicesDialog('${esc(lic.id)}')">Perangkat (${devs.length}/${lic.max_devices || 1})</button>
                         ${canEdit ? `
-                            <button type="button" class="btn-subtle btn-sm" onclick="openSubscriptionDialog('${esc(lic.id)}')">Edit</button>
-                            ${lic.is_locked
-                                ? `<button type="button" class="btn-subtle btn-sm" onclick="quickToggleLock('${esc(lic.id)}', 'activate')">Aktifkan</button>`
-                                : `<button type="button" class="btn-subtle btn-sm is-danger" onclick="quickToggleLock('${esc(lic.id)}', 'expire')">Kunci</button>`}
-                            ${canDelete ? `<button type="button" class="btn-subtle btn-sm is-danger" onclick="deleteLicenseRecord('${esc(lic.id)}')">Hapus</button>` : ''}
+                            <div class="portal-dropdown">
+                                <button type="button" class="btn-subtle btn-sm" onclick="togglePortalDropdown(this, event)">Kelola &#9662;</button>
+                                <div class="portal-dropdown-menu">
+                                    <button type="button" class="portal-dd-item" onclick="openSubscriptionDialog('${esc(lic.id)}'); closeAllPortalDropdowns();">Edit Lisensi</button>
+                                    ${lic.is_locked
+                                        ? `<button type="button" class="portal-dd-item" onclick="quickToggleLock('${esc(lic.id)}', 'activate'); closeAllPortalDropdowns();">Aktifkan Lisensi</button>`
+                                        : `<button type="button" class="portal-dd-item is-danger" onclick="quickToggleLock('${esc(lic.id)}', 'expire'); closeAllPortalDropdowns();">Kunci Lisensi</button>`}
+                                    ${canDelete ? `<div class="portal-dd-sep"></div><button type="button" class="portal-dd-item is-danger" onclick="deleteLicenseRecord('${esc(lic.id)}'); closeAllPortalDropdowns();">Hapus Lisensi</button>` : ''}
+                                </div>
+                            </div>
                         ` : ''}
                     </div>
                 </div>
@@ -525,10 +530,15 @@
                     <h1 class="section-title">Kelola Lisensi &amp; Aplikasi</h1>
                     <p class="section-sub">Terbitkan, edit, kunci, lepas perangkat, dan pantau kelas paket aplikasi.</p>
                 </div>
-                <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-                    <button type="button" class="btn-subtle btn-sm" onclick="syncAdminDatabaseFromSupabase(true)">Segarkan</button>
-                    <button type="button" class="btn-subtle btn-sm" onclick="openImportLegacyDialog()">Impor JSON</button>
-                    <button type="button" class="btn-subtle btn-sm" onclick="exportDatabaseJson()">Backup JSON</button>
+                <div style="display:flex;gap:0.45rem;align-items:center;">
+                    <div class="portal-dropdown">
+                        <button type="button" class="btn-subtle btn-sm" onclick="togglePortalDropdown(this, event)">Opsi &#9662;</button>
+                        <div class="portal-dropdown-menu">
+                            <button type="button" class="portal-dd-item" onclick="syncAdminDatabaseFromSupabase(true); closeAllPortalDropdowns();">Segarkan Data</button>
+                            <button type="button" class="portal-dd-item" onclick="exportDatabaseJson(); closeAllPortalDropdowns();">Backup JSON</button>
+                            <button type="button" class="portal-dd-item" onclick="openImportLegacyDialog(); closeAllPortalDropdowns();">Impor JSON</button>
+                        </div>
+                    </div>
                     <button type="button" class="btn-teal btn-sm" onclick="openSubscriptionDialog()">+ Buat Lisensi</button>
                 </div>
             </div>

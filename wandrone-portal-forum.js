@@ -853,11 +853,17 @@
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
                             <span class="mono" style="font-size:0.76rem;color:var(--slate-muted);">👍 ${q.likes_count || 0} / 👎 ${q.dislikes_count || 0}</span>
-                            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-                                <button type="button" class="btn-subtle btn-xs" onclick="openAdminEditQuestionModal('${q.id}')">Edit Pertanyaan</button>
+                            <div style="display:flex;gap:0.4rem;align-items:center;">
                                 <button type="button" class="btn-teal btn-xs" onclick="openAdminEditAnswerModal('${q.id}')">Edit Jawaban</button>
-                                <button type="button" class="btn-subtle btn-xs" onclick="handleAdminDeleteAnswer('${q.id}')">Hapus Jawaban</button>
-                                <button type="button" class="btn-subtle btn-xs is-danger" onclick="handleAdminDeleteQuestion('${q.id}')">Hapus Topik</button>
+                                <div class="portal-dropdown">
+                                    <button type="button" class="btn-subtle btn-xs" onclick="togglePortalDropdown(this, event)">Aksi &#9662;</button>
+                                    <div class="portal-dropdown-menu">
+                                        <button type="button" class="portal-dd-item" onclick="openAdminEditQuestionModal('${q.id}'); closeAllPortalDropdowns();">Edit Pertanyaan</button>
+                                        <button type="button" class="portal-dd-item" onclick="handleAdminDeleteAnswer('${q.id}'); closeAllPortalDropdowns();">Hapus Jawaban</button>
+                                        <div class="portal-dd-sep"></div>
+                                        <button type="button" class="portal-dd-item is-danger" onclick="handleAdminDeleteQuestion('${q.id}'); closeAllPortalDropdowns();">Hapus Topik</button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     `}

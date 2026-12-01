@@ -534,7 +534,7 @@
             border: 1px solid var(--line);
             border-radius: 9px;
             margin-bottom: 0.65rem;
-            overflow: hidden;
+            overflow: visible;
         }
         .lic-row-card.is-expanded { border-color: var(--teal-deep); }
 
@@ -542,6 +542,7 @@
             width: 100%;
             background: transparent;
             border: none;
+            border-radius: 9px;
             padding: 0.85rem 1.05rem;
             display: flex;
             justify-content: space-between;
@@ -563,9 +564,67 @@
 
         .lic-detail-pane {
             border-top: 1px solid var(--line);
+            border-radius: 0 0 9px 9px;
             background: #FAFBFD;
             padding: 1rem 1.05rem;
         }
+
+        /* DROPDOWN AKSI RINGKAS */
+        .portal-dropdown {
+            position: relative;
+            display: inline-flex;
+        }
+
+        .portal-dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 4px);
+            min-width: 185px;
+            background: var(--white);
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            box-shadow: 0 12px 28px rgba(10, 14, 22, 0.16);
+            padding: 0.3rem;
+            z-index: 95;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .portal-dropdown.is-open .portal-dropdown-menu { display: flex; }
+
+        .portal-dropdown.is-dark .portal-dropdown-menu {
+            background: #111827;
+            border-color: rgba(255, 255, 255, 0.16);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .portal-dd-item {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-radius: 6px;
+            padding: 0.45rem 0.65rem;
+            font-size: 0.81rem;
+            font-weight: 600;
+            color: var(--ink);
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        .portal-dd-item:hover { background: var(--surface); color: var(--teal-deep); }
+        .portal-dd-item.is-danger { color: var(--danger); }
+        .portal-dd-item.is-danger:hover { background: #FEF2F2; }
+        .portal-dd-sep { height: 1px; background: var(--line); margin: 2px 0; }
+
+        .portal-dropdown.is-dark .portal-dd-item { color: #E2E8F0; }
+        .portal-dropdown.is-dark .portal-dd-item:hover { background: rgba(255, 255, 255, 0.08); color: var(--teal); }
+        .portal-dropdown.is-dark .portal-dd-item.is-danger { color: #FCA5A5; }
+        .portal-dropdown.is-dark .portal-dd-item.is-danger:hover { background: rgba(239, 68, 68, 0.14); }
+        .portal-dropdown.is-dark .portal-dd-sep { background: rgba(255, 255, 255, 0.12); }
 
         .kv-row {
             display: flex;

@@ -386,14 +386,19 @@
                 const avHtml = renderUserAvatar(user.avatar_url, user.full_name, user.username, 22);
                 actionsSlot.innerHTML = `
                     ${adminBtn}
-                    <button type="button" class="hdr-btn is-profile" onclick="openProfileTab()" title="Buka Profil & Pengaturan Akun (@${escapeHtml(user.username)})">
-                        ${avHtml}
-                        <span class="hdr-profile-name">${dispName}</span>
-                    </button>
-                    <button type="button" class="hdr-btn is-logout" onclick="handleUserLogout()" title="Keluar dari akun">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-                        <span>Keluar</span>
-                    </button>
+                    <div class="portal-dropdown is-dark">
+                        <button type="button" class="hdr-btn is-profile" onclick="togglePortalDropdown(this, event)" title="Menu Profil (@${escapeHtml(user.username)})">
+                            ${avHtml}
+                            <span class="hdr-profile-name">${dispName}</span>
+                            <span style="font-size:0.65rem;opacity:0.75;">&#9662;</span>
+                        </button>
+                        <div class="portal-dropdown-menu">
+                            <button type="button" class="portal-dd-item" onclick="openProfileTab(); closeAllPortalDropdowns();">Profil &amp; Akun</button>
+                            <a href="index.html" class="portal-dd-item">Kembali ke Beranda</a>
+                            <div class="portal-dd-sep"></div>
+                            <button type="button" class="portal-dd-item is-danger" onclick="handleUserLogout(); closeAllPortalDropdowns();">Keluar</button>
+                        </div>
+                    </div>
                 `;
             } else {
                 actionsSlot.innerHTML = `
@@ -410,6 +415,27 @@
             global.updateAdminNavCounters();
         }
     }
+
+    function closeAllPortalDropdowns(exceptEl = null) {
+        document.querySelectorAll('.portal-dropdown.is-open').forEach(dd => {
+            if (dd !== exceptEl) dd.classList.remove('is-open');
+        });
+    }
+
+    function togglePortalDropdown(btn, event) {
+        if (event) event.stopPropagation();
+        const dd = btn && btn.closest ? btn.closest('.portal-dropdown') : null;
+        if (!dd) return;
+        const willOpen = !dd.classList.contains('is-open');
+        closeAllPortalDropdowns(dd);
+        dd.classList.toggle('is-open', willOpen);
+    }
+
+    document.addEventListener('click', (e) => {
+        if (!e.target || !e.target.closest || !e.target.closest('.portal-dropdown')) {
+            closeAllPortalDropdowns();
+        }
+    });
 
     function openProfileTab() {
         const user = getActivePilotUser();
@@ -897,6 +923,8 @@
     global.switchAdminTab = switchAdminTab;
     global.toggleAdminMode = toggleAdminMode;
     global.openProfileTab = openProfileTab;
+    global.togglePortalDropdown = togglePortalDropdown;
+    global.closeAllPortalDropdowns = closeAllPortalDropdowns;
     global.openUserAuthModal = openUserAuthModal;
     global.closeUserAuthModal = closeUserAuthModal;
     global.switchAuthTab = switchAuthTab;

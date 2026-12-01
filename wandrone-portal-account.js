@@ -109,10 +109,6 @@
                     <h1 class="section-title">Profil &amp; Pengaturan Akun</h1>
                     <p class="section-sub">Kelola identitas akun WanDrone yang terhubung ke Forum dan Lisensi Anda.</p>
                 </div>
-                <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-                    <button type="button" class="btn-subtle btn-sm" onclick="switchMainTab('lisensi')">Lisensi Saya (${myLics.length})</button>
-                    <button type="button" class="btn-subtle btn-sm is-danger" onclick="handleUserLogout()">Keluar</button>
-                </div>
             </div>
 
             <div class="portal-card" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
@@ -458,10 +454,7 @@
                     <h1 class="section-title">Kelola Akun &amp; Peran</h1>
                     <p class="section-sub">Kelola seluruh akun pilot, keterhubungan lisensi, poin reputasi, kata sandi, dan hak akses admin.</p>
                 </div>
-                <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-                    <button type="button" class="btn-subtle btn-sm" onclick="fetchAdminUsers()">Segarkan</button>
-                    <button type="button" class="btn-teal btn-sm" onclick="openCreateUserDialog()">+ Tambah Akun</button>
-                </div>
+                <button type="button" class="btn-teal btn-sm" onclick="openCreateUserDialog()">+ Tambah Akun</button>
             </div>
 
             <div class="kpi-strip">
@@ -563,19 +556,19 @@
             const canEditPass = !acc.isOwner || isOwner;
             const canDeleteThis = !acc.isOwner && (isOwner || (!acc.isSuperAdmin && (!acc.isAdmin || isSup)));
 
-            let roleActions = '';
+            let roleItems = '';
             if (!acc.isOwner && isOwner) {
                 if (acc.isSuperAdmin) {
-                    roleActions += `<button type="button" class="btn-subtle btn-xs" onclick="handleDemoteSuperAdmin('${esc(acc.username)}', 'admin')">Cabut Super Admin</button>`;
+                    roleItems += `<button type="button" class="portal-dd-item" onclick="handleDemoteSuperAdmin('${esc(acc.username)}', 'admin'); closeAllPortalDropdowns();">Cabut Super Admin</button>`;
                 } else if (acc.id) {
-                    roleActions += `<button type="button" class="btn-subtle btn-xs" onclick="openAdminPromoteSuperModal(${acc.id}, '${esc(acc.username)}', '${esc(acc.full_name || acc.username)}')">Jadikan Super Admin</button>`;
+                    roleItems += `<button type="button" class="portal-dd-item" onclick="openAdminPromoteSuperModal(${acc.id}, '${esc(acc.username)}', '${esc(acc.full_name || acc.username)}'); closeAllPortalDropdowns();">Jadikan Super Admin</button>`;
                 }
             }
             if (!acc.isOwner && isSup && !acc.isSuperAdmin) {
                 if (acc.isAdmin) {
-                    roleActions += `<button type="button" class="btn-subtle btn-xs" onclick="handleDemoteUserFromAdmin('${esc(acc.username)}')">Cabut Admin</button>`;
+                    roleItems += `<button type="button" class="portal-dd-item" onclick="handleDemoteUserFromAdmin('${esc(acc.username)}'); closeAllPortalDropdowns();">Cabut Admin</button>`;
                 } else if (acc.id) {
-                    roleActions += `<button type="button" class="btn-subtle btn-xs" onclick="openAdminPromoteModal(${acc.id}, '${esc(acc.username)}', '${esc(acc.full_name || acc.username)}')">Jadikan Admin</button>`;
+                    roleItems += `<button type="button" class="portal-dd-item" onclick="openAdminPromoteModal(${acc.id}, '${esc(acc.username)}', '${esc(acc.full_name || acc.username)}'); closeAllPortalDropdowns();">Jadikan Admin</button>`;
                 }
             }
 
@@ -593,30 +586,33 @@
                             </div>
                         </div>
 
-                        <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
-                            <span style="font-size:0.78rem;font-weight:700;color:${activeCount > 0 ? 'var(--teal-deep)' : 'var(--slate-muted)'};">${lics.length === 0 ? 'Belum Berlisensi' : `${activeCount}/${lics.length} Lisensi Aktif`}</span>
-                            <button type="button" class="btn-teal btn-xs" onclick="openSubscriptionDialogForUser('${encodeURIComponent(acc.username)}')">+ Lisensi</button>
-                            ${(acc.id && isSup && (!acc.isOwner || isOwner)) ? `<button type="button" class="btn-subtle btn-xs" onclick="openAdminAdjustPointsModal(${acc.id}, '${esc(acc.username)}', ${acc.total_points || 0})">Poin (${acc.total_points || 0})</button>` : ''}
-                            ${canEditPass ? `<button type="button" class="btn-subtle btn-xs" onclick="openAdminResetPassModal('${acc.id ? 'forum' : 'admin'}', ${acc.id || acc.adminRecordId || 0}, '${esc(acc.username)}')">Sandi</button>` : ''}
-                            ${roleActions}
-                            ${canDeleteThis ? `<button type="button" class="btn-subtle btn-xs is-danger" onclick="handleAdminDeleteAccount('${esc(acc.username)}', '${esc(acc.full_name || acc.username)}', ${acc.isAdmin})">Hapus</button>` : ''}
-                            <button type="button" class="btn-subtle btn-xs" onclick="toggleExpandAdminAccount('${encodeURIComponent(accKey)}')">${isExp ? 'Tutup' : 'Detail'}</button>
+                        <div style="display:flex;align-items:center;gap:0.55rem;">
+                            <span style="font-size:0.78rem;font-weight:700;color:${activeCount > 0 ? 'var(--teal-deep)' : 'var(--slate-muted)'};cursor:pointer;" onclick="toggleExpandAdminAccount('${encodeURIComponent(accKey)}')">${lics.length === 0 ? 'Belum Berlisensi' : `${activeCount}/${lics.length} Lisensi`} ${isExp ? '&#9652;' : '&#9662;'}</span>
+                            <div class="portal-dropdown">
+                                <button type="button" class="btn-subtle btn-xs" onclick="togglePortalDropdown(this, event)">Kelola &#9662;</button>
+                                <div class="portal-dropdown-menu">
+                                    <button type="button" class="portal-dd-item" onclick="openSubscriptionDialogForUser('${encodeURIComponent(acc.username)}'); closeAllPortalDropdowns();">+ Beri Lisensi</button>
+                                    ${(acc.id && isSup && (!acc.isOwner || isOwner)) ? `<button type="button" class="portal-dd-item" onclick="openAdminAdjustPointsModal(${acc.id}, '${esc(acc.username)}', ${acc.total_points || 0}); closeAllPortalDropdowns();">Atur Poin (${acc.total_points || 0})</button>` : ''}
+                                    ${canEditPass ? `<button type="button" class="portal-dd-item" onclick="openAdminResetPassModal('${acc.id ? 'forum' : 'admin'}', ${acc.id || acc.adminRecordId || 0}, '${esc(acc.username)}'); closeAllPortalDropdowns();">Reset Sandi</button>` : ''}
+                                    ${roleItems}
+                                    ${canDeleteThis ? `<div class="portal-dd-sep"></div><button type="button" class="portal-dd-item is-danger" onclick="handleAdminDeleteAccount('${esc(acc.username)}', '${esc(acc.full_name || acc.username)}', ${acc.isAdmin}); closeAllPortalDropdowns();">Hapus Akun</button>` : ''}
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     ${isExp ? `
                         <div class="lic-detail-pane">
-                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;">
-                                <strong style="font-size:0.84rem;color:var(--ink);">Lisensi Terhubung ke @${esc(acc.username)} (${lics.length})</strong>
-                                <button type="button" class="btn-teal btn-xs" onclick="openSubscriptionDialogForUser('${encodeURIComponent(acc.username)}')">+ Tambah Lisensi</button>
+                            <div style="margin-bottom:0.6rem;">
+                                <strong style="font-size:0.84rem;color:var(--ink);">Lisensi Terhubung (${lics.length})</strong>
                             </div>
-                            ${lics.length === 0 ? `<div class="portal-empty-inline">Akun ini belum memiliki lisensi.</div>` : lics.map(l => `
+                            ${lics.length === 0 ? `<div class="portal-empty-inline">Akun ini belum memiliki lisensi. Gunakan menu Kelola untuk menerbitkan lisensi baru.</div>` : lics.map(l => `
                                 <div class="portal-subpanel" style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.45rem;">
                                     <div>
                                         <span class="mono" style="font-size:0.8rem;font-weight:700;color:var(--teal-deep);">${esc(l.license_key)}</span>
                                         <span style="font-size:0.78rem;color:var(--slate-muted);margin-left:0.4rem;">${esc(snap.resolveAppName(l))} &bull; ${esc(snap.getLicenseRemainingLabel(l))}</span>
                                     </div>
-                                    <div style="display:flex;gap:0.35rem;align-items:center;flex-wrap:wrap;">
+                                    <div style="display:flex;gap:0.4rem;align-items:center;">
                                         ${snap.renderTierBadge(l.tier_slug, l.app_slug)}
                                         ${snap.renderStatusText(l)}
                                         <button type="button" class="btn-subtle btn-xs" onclick="openCustomerDevicesDialog('${esc(l.id)}')">Perangkat</button>

@@ -1240,6 +1240,457 @@
             color: var(--teal);
             text-decoration: underline;
         }
+
+        /* ==================================================================
+           6. PROFIL, ADMIN BUTTONS, BANNER, SUB-TABS & AKUN TERPADU
+           ================================================================== */
+        .tw-btn-admin-dark {
+            background: var(--ink) !important;
+            color: var(--white) !important;
+            border: 1.5px solid var(--ink) !important;
+        }
+        .tw-btn-admin-dark:hover:not(:disabled) {
+            background: #1E293B !important;
+            border-color: #1E293B !important;
+        }
+        .tw-btn-admin-dark.is-active {
+            box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.45);
+            border-color: var(--teal) !important;
+        }
+
+        button.tw-pilot-pill {
+            cursor: pointer;
+            font-family: var(--body);
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+        }
+        button.tw-pilot-pill:hover {
+            background: #1E293B;
+            border-color: var(--teal);
+        }
+
+        .pilot-avatar-img {
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            flex-shrink: 0;
+        }
+        .pilot-avatar-initial {
+            border-radius: 50%;
+            background: #E6FBF7;
+            color: var(--teal-deep);
+            font-family: var(--display);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .tw-account-banner {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 0.9rem 1.15rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+            box-shadow: 0 1px 3px rgba(10, 14, 22, 0.04);
+        }
+        .tw-account-banner-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 0;
+            flex: 1 1 260px;
+        }
+        .tw-account-banner-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        .tw-subtabs {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 0.25rem;
+            margin-bottom: 0.9rem;
+            flex-wrap: wrap;
+        }
+        .tw-subtab-btn {
+            border: none;
+            background: transparent;
+            color: var(--slate);
+            font-family: var(--body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.4rem 0.8rem;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .tw-subtab-btn:hover {
+            color: var(--ink);
+            background: var(--mist);
+        }
+        .tw-subtab-btn.is-active {
+            background: var(--ink);
+            color: var(--white);
+        }
+
+        /* User action dropdown & row controls in Kelola Akun */
+        .tw-account-row-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .tw-account-row-card:hover {
+            border-color: #94A3B8;
+        }
+        .tw-account-row-card.is-expanded {
+            border-color: var(--teal-deep);
+            box-shadow: 0 6px 18px rgba(15, 118, 110, 0.08);
+        }
+        .tw-account-row-head {
+            padding: 0.9rem 1.05rem;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .tw-account-row-card.is-expanded .tw-account-row-head {
+            background: #F0FDFA;
+            border-bottom: 1px solid #CCFBF1;
+            border-radius: 11px 11px 0 0;
+        }
+        .tw-account-row-toggle {
+            background: transparent;
+            border: none;
+            padding: 0;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            min-width: 0;
+            flex: 1 1 250px;
+            font: inherit;
+            color: inherit;
+        }
+        .tw-account-row-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .user-action-dropdown-wrap {
+            position: relative;
+            display: inline-block;
+        }
+        .tw-btn-user-dropdown {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            min-height: 32px;
+            padding: 0.32rem 0.7rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: var(--white);
+            color: var(--ink);
+            border: 1.5px solid var(--line);
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        .tw-btn-user-dropdown:hover {
+            background: var(--mist);
+            border-color: #94A3B8;
+        }
+        .user-action-dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 4px);
+            min-width: 205px;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            box-shadow: 0 12px 28px rgba(10, 14, 22, 0.16);
+            padding: 0.35rem;
+            z-index: 60;
+        }
+        .user-action-dropdown-menu.is-open {
+            display: block;
+        }
+        .user-action-item {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: var(--ink);
+            font-family: var(--body);
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.48rem 0.65rem;
+            border-radius: 7px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-align: left;
+        }
+        .user-action-item:hover {
+            background: var(--mist);
+        }
+        .user-action-item.is-danger {
+            color: #991B1B;
+        }
+        .user-action-item.is-danger:hover {
+            background: #FEF2F2;
+        }
+        .user-action-divider {
+            border: none;
+            border-top: 1px solid var(--line-soft);
+            margin: 0.3rem 0;
+        }
+
+        /* Fullscreen Profile Dashboard (#user-dashboard-modal - matching tanya-jawab.html) */
+        .tw-fullscreen-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 250;
+            background: #F4F6F9;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .tw-fullscreen-modal.is-open {
+            display: flex;
+        }
+        .tw-fs-nav {
+            background: var(--white);
+            border-bottom: 1.5px solid #E2E8F0;
+            padding: 0.72rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .tw-fs-nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+        .tw-fs-nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+        .tw-fs-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.25rem 1rem 3rem;
+        }
+        .tw-fs-container {
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .tw-profile-hero-card {
+            background: var(--white);
+            border: 1px solid #CBD5E1;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 6px rgba(10, 14, 22, 0.04);
+        }
+        .tw-profile-cover {
+            height: 76px;
+            background: linear-gradient(125deg, #0A0E16 0%, #0F766E 65%, #14B8A6 100%);
+        }
+        .tw-profile-hero-body {
+            padding: 0 1.25rem 1.2rem;
+        }
+        .tw-profile-identity-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+            margin-top: -1.6rem;
+        }
+        .tw-profile-identity-left {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            min-width: 0;
+        }
+        .tw-profile-avatar-ring {
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 3px solid var(--white);
+            box-shadow: 0 4px 12px rgba(10, 14, 22, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .tw-profile-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.65rem;
+            margin-top: 1rem;
+        }
+        .tw-profile-stat-box {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 0.65rem 0.75rem;
+            text-align: center;
+        }
+        .tw-profile-stat-num {
+            font-family: var(--mono);
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .tw-profile-stat-lbl {
+            font-size: 0.74rem;
+            color: var(--slate);
+            margin-top: 0.15rem;
+        }
+        .user-progress-track {
+            height: 8px;
+            border-radius: 999px;
+            background: #E2E8F0;
+            overflow: hidden;
+        }
+        .user-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0F766E, #2DD4BF);
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+        .tw-profile-section-card {
+            background: var(--white);
+            border: 1px solid #CBD5E1;
+            border-radius: 14px;
+            padding: 1.15rem 1.25rem;
+            box-shadow: 0 1px 4px rgba(10, 14, 22, 0.03);
+        }
+        .tw-profile-subbox {
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 0.95rem 1rem;
+        }
+        .tw-profile-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+            gap: 0.9rem;
+        }
+        .tw-profile-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+            gap: 0.8rem;
+        }
+        .tw-check-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+        .tw-check-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.38rem 0.75rem;
+            border-radius: 999px;
+            border: 1.5px solid #CBD5E1;
+            background: var(--white);
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--ink);
+            cursor: pointer;
+            user-select: none;
+        }
+        .tw-check-chip input {
+            accent-color: var(--teal-deep);
+        }
+        .tw-check-chip.is-checked {
+            background: #E6FBF7;
+            border-color: var(--teal-deep);
+            color: var(--teal-deep);
+            font-weight: 600;
+        }
+        .preset-avatar-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            padding: 2px;
+            background: var(--white);
+            cursor: pointer;
+            transition: transform 0.12s ease, border-color 0.15s ease;
+        }
+        .preset-avatar-btn:hover {
+            transform: scale(1.06);
+        }
+        .preset-avatar-btn.is-selected {
+            border-color: var(--teal-deep);
+            box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.35);
+        }
+        .preset-avatar-btn img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: block;
+        }
+        .tw-activity-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+        }
+        .tw-pill {
+            border-radius: 999px !important;
+        }
+        .tw-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            background: #F1F5F9;
+            color: var(--ink);
+            border: 1px solid #CBD5E1;
+        }
+        .tw-chip-solid {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+        }
     </style>
 </head>
 <body>
@@ -1264,7 +1715,14 @@
 
                 <div class="nav-actions">
                     <a href="https://www.wandrone.web.id/" class="tw-btn-2 tw-pill tw-nav-desktop-only" style="min-height:36px; padding:0 0.85rem;">&larr; Portal WanDrone</a>
-                    <span id="nav-user-pill" class="tw-pilot-pill tw-nav-desktop-only is-hidden"></span>
+                    <button type="button" id="nav-admin-btn" class="tw-btn tw-pill tw-btn-admin-dark tw-nav-desktop-only is-hidden" onclick="handleAdminButtonClick()" style="min-height:36px; padding:0 0.9rem;" title="Buka Console Admin (Kelola Akun &amp; Lisensi)">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        <span>Admin</span>
+                    </button>
+                    <button type="button" id="nav-user-pill" class="tw-pilot-pill tw-nav-desktop-only is-hidden" onclick="openUserProfileModal()" title="Buka Profil &amp; Pengaturan Akun WanDrone">
+                        <span id="nav-user-avatar-slot" style="display:inline-flex; align-items:center;"></span>
+                        <span id="nav-user-pill-text">Profil</span>
+                    </button>
                     <button type="button" id="nav-logout-btn" class="tw-btn-2 tw-pill tw-nav-desktop-only is-hidden" onclick="handleProfileLogout()" style="min-height:36px; padding:0 0.85rem; color:#991B1B; border-color:#DC2626;">Keluar</button>
                     <button type="button" class="tw-hamburger" aria-label="Buka Menu" aria-expanded="false" aria-controls="tw-mobile-dropdown" onclick="toggleMobileNav()">
                         <svg id="tw-nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1283,8 +1741,9 @@
                     <li><a href="https://www.wandrone.web.id/" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link">&larr; Portal Utama WanDrone</a></li>
                     <li><a href="lisensi.html" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link">Info Lisensi TW-Mapper</a></li>
                     <li><a href="tanya-jawab.html" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link">Forum Tanya Jawab</a></li>
-                    <li id="mob-user-row" class="is-hidden"><span id="mob-user-label" class="tw-mobile-nav-link" style="font-weight:700; color:var(--teal-deep);"></span></li>
-                    <li id="mob-logout-row" class="is-hidden"><a href="javascript:void(0)" onclick="toggleMobileNav(false); handleProfileLogout();" class="tw-mobile-nav-link" style="color:#991B1B; font-weight:700;">Keluar dari Profil</a></li>
+                    <li id="mob-admin-row" class="is-hidden"><a href="javascript:void(0)" onclick="toggleMobileNav(false); handleAdminButtonClick();" class="tw-mobile-nav-link" style="color:var(--ink); font-weight:700;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> <span id="mob-admin-label">Panel Admin</span></a></li>
+                    <li id="mob-user-row" class="is-hidden"><a href="javascript:void(0)" onclick="toggleMobileNav(false); openUserProfileModal();" id="mob-user-label" class="tw-mobile-nav-link" style="font-weight:700; color:var(--teal-deep);">Profil &amp; Atur Akun</a></li>
+                    <li id="mob-logout-row" class="is-hidden"><a href="javascript:void(0)" onclick="toggleMobileNav(false); handleProfileLogout();" class="tw-mobile-nav-link" style="color:#991B1B; font-weight:700;">Keluar dari Akun</a></li>
                 </ul>
             </div>
         </div>
@@ -1384,22 +1843,38 @@
 
             <!-- VIEW 2: PORTAL TERVERIFIKASI -->
             <div id="portal-view" class="is-hidden">
-                <!-- Navigasi Tab Efisien (Struktur Sama untuk Pengguna & Admin) -->
+                <!-- Banner Akun WanDrone (Identik dengan Forum: Tombol Admin, Profil, Forum, Keluar) -->
+                <div class="tw-account-banner" id="portal-account-banner">
+                    <div class="tw-account-banner-left">
+                        <div id="banner-user-avatar-slot" style="width:42px; height:42px; border-radius:50%; background:#E6FBF7; color:var(--teal-deep); display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden;"></div>
+                        <div style="min-width:0;">
+                            <div style="font-family:var(--display); font-size:1.05rem; font-weight:700; color:var(--ink); line-height:1.2; overflow-wrap:anywhere;" id="banner-user-title">Akun WanDrone</div>
+                            <div style="font-size:0.8rem; color:var(--slate); margin-top:0.2rem; display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;" id="banner-user-meta"></div>
+                        </div>
+                    </div>
+                    <div class="tw-account-banner-actions" id="banner-user-actions">
+                        <button type="button" id="banner-admin-btn" class="tw-btn tw-pill tw-btn-admin-dark is-hidden" onclick="handleAdminButtonClick()" style="min-height:36px; padding:0 0.9rem; font-size:0.8rem;" title="Beralih ke Console Admin / Mode Akun Saya">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            <span id="banner-admin-btn-label">Admin</span>
+                        </button>
+                        <button type="button" id="banner-profile-btn" class="tw-btn tw-pill" onclick="openUserProfileModal()" style="min-height:36px; padding:0 0.95rem; font-size:0.8rem;" title="Atur Profil, Avatar, Username &amp; Kata Sandi">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            <span>Profil</span>
+                        </button>
+                        <a href="tanya-jawab.html" class="tw-btn-2 tw-pill" style="min-height:36px; padding:0 0.9rem; font-size:0.8rem;" title="Buka Forum Tanya Jawab Pilot">Forum &rarr;</a>
+                        <button type="button" class="tw-btn-2 tw-pill" onclick="handleProfileLogout()" style="min-height:36px; padding:0 0.85rem; font-size:0.8rem; color:#991B1B; border-color:#DC2626;">Keluar</button>
+                    </div>
+                </div>
+
+                <!-- Navigasi 2 Tab Utama: Kelola Lisensi & Kelola Akun -->
                 <div class="tw-tabs-bar" id="portal-tabs-bar" role="tablist">
-                    <button type="button" class="tw-tab-btn" data-section="licenses" onclick="switchSection('licenses')" role="tab">
-                        <span>Lisensi</span>
+                    <button type="button" class="tw-tab-btn" id="tab-btn-licenses" data-section="licenses" onclick="switchSection('licenses')" role="tab">
+                        <span id="tab-label-licenses">Kelola Lisensi</span>
                         <span class="tw-tab-badge" id="nav-count-licenses">0</span>
                     </button>
-                    <button type="button" class="tw-tab-btn admin-only-tab is-hidden" data-section="admin-users" onclick="switchSection('admin-users')" role="tab">
-                        <span>Pengguna</span>
+                    <button type="button" class="tw-tab-btn" id="tab-btn-accounts" data-section="accounts" onclick="switchSection('accounts')" role="tab">
+                        <span id="tab-label-accounts">Kelola Akun</span>
                         <span class="tw-tab-badge" id="nav-count-users">0</span>
-                    </button>
-                    <button type="button" class="tw-tab-btn admin-only-tab is-hidden" data-section="admin-catalog" onclick="switchSection('admin-catalog')" role="tab">
-                        <span>Kelas Paket</span>
-                    </button>
-                    <button type="button" class="tw-tab-btn" id="tab-portal-devices" data-section="portal-devices" onclick="switchSection('portal-devices')" role="tab">
-                        <span>Perangkat Saya</span>
-                        <span class="tw-tab-badge" id="nav-portal-device-count">0</span>
                     </button>
                 </div>
 
@@ -1572,6 +2047,292 @@
         </form>
     </dialog>
 
+    <!-- MODAL 5: RESET KATA SANDI (ADMIN & PENGGUNA) -->
+    <dialog id="admin-reset-pass-dialog" closedby="any" aria-labelledby="reset-modal-title">
+        <div class="modal-head">
+            <div>
+                <h2 id="reset-modal-title">Reset Kata Sandi</h2>
+                <p id="reset-modal-subtitle" style="font-size:0.8rem; color:var(--slate); margin:0.15rem 0 0;">Atur kata sandi baru untuk akun.</p>
+            </div>
+            <button type="button" class="tw-btn-2 tw-btn-sm" onclick="document.getElementById('admin-reset-pass-dialog').close()">Tutup &times;</button>
+        </div>
+        <form onsubmit="submitAdminResetPassword(event)" style="display:flex; flex-direction:column; min-height:0; overflow:hidden;">
+            <div class="modal-body">
+                <input type="hidden" id="reset-target-type" value="user"/>
+                <input type="hidden" id="reset-target-id" value=""/>
+                <div class="form-group">
+                    <label class="form-label" for="reset-new-password">Kata Sandi Baru</label>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                        <input type="text" id="reset-new-password" class="form-control" style="flex:1 1 200px; font-family:var(--mono);" placeholder="Minimal 6 karakter" minlength="6" required/>
+                        <button type="button" class="tw-btn-2 tw-btn-sm" onclick="generateRandomResetPass()">Acak Sandi</button>
+                    </div>
+                    <div class="form-hint">Perubahan otomatis disinkronkan untuk login Lisensi WanDrone &amp; Forum.</div>
+                </div>
+                <div id="reset-modal-alert" class="tw-alert" role="status" aria-live="polite" style="margin-bottom:0;"></div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="tw-btn-2" onclick="document.getElementById('admin-reset-pass-dialog').close()">Batal</button>
+                <button type="submit" id="btn-submit-reset-pass" class="tw-btn">Simpan Kata Sandi</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- MODAL 6: EDIT POIN REPUTASI FORUM (AKUN UTAMA & SUPER ADMIN) -->
+    <dialog id="admin-adjust-points-dialog" closedby="any" aria-labelledby="points-modal-title">
+        <div class="modal-head">
+            <div>
+                <h2 id="points-modal-title">Edit Poin Reputasi</h2>
+                <p id="points-modal-subtitle" style="font-size:0.8rem; color:var(--slate); margin:0.15rem 0 0;">Sesuaikan poin reputasi akun.</p>
+            </div>
+            <button type="button" class="tw-btn-2 tw-btn-sm" onclick="document.getElementById('admin-adjust-points-dialog').close()">Tutup &times;</button>
+        </div>
+        <form onsubmit="submitAdminAdjustPoints(event)" style="display:flex; flex-direction:column; min-height:0; overflow:hidden;">
+            <div class="modal-body">
+                <input type="hidden" id="adjust-points-user-id" value=""/>
+                <div class="form-group">
+                    <label class="form-label" for="adjust-points-input">Total Poin Forum</label>
+                    <input type="number" id="adjust-points-input" class="form-control" min="0" max="999999" required/>
+                    <div class="form-hint">Level bintang otomatis menyesuaikan total poin (25 / 75 / 150 / 300).</div>
+                </div>
+                <div id="adjust-points-alert" class="tw-alert" role="status" aria-live="polite" style="margin-bottom:0;"></div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="tw-btn-2" onclick="document.getElementById('admin-adjust-points-dialog').close()">Batal</button>
+                <button type="submit" id="btn-submit-adjust-points" class="tw-btn">Simpan Poin</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- MODAL 7: JADIKAN PENGGUNA SEBAGAI ADMIN -->
+    <dialog id="admin-promote-dialog" closedby="any" aria-labelledby="promote-modal-title">
+        <div class="modal-head">
+            <div>
+                <h2 id="promote-modal-title">Jadikan Pengguna Admin</h2>
+                <p style="font-size:0.8rem; color:var(--slate); margin:0.15rem 0 0;">Berikan hak akses admin untuk Lisensi &amp; Moderasi Forum.</p>
+            </div>
+            <button type="button" class="tw-btn-2 tw-btn-sm" onclick="document.getElementById('admin-promote-dialog').close()">Tutup &times;</button>
+        </div>
+        <form onsubmit="submitAdminPromoteUser(event)" style="display:flex; flex-direction:column; min-height:0; overflow:hidden;">
+            <div class="modal-body">
+                <input type="hidden" id="promote-target-user-id" value=""/>
+                <div style="background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:0.85rem 1rem; margin-bottom:0.85rem;">
+                    <div style="font-size:0.75rem; color:var(--slate);">Akun WanDrone:</div>
+                    <div style="font-weight:700; color:var(--ink); font-size:0.95rem;" id="promote-pilot-name">-</div>
+                    <div style="font-family:var(--mono); font-size:0.78rem; color:var(--teal-deep);" id="promote-pilot-username">-</div>
+                </div>
+                <div class="tw-alert is-info" style="display:block; margin-bottom:0.85rem;">
+                    Pengguna ini akan memiliki hak akses administrator di Forum dan Console Lisensi dengan username dan kata sandi yang sama.
+                </div>
+                <div id="promote-modal-alert" class="tw-alert" role="status" aria-live="polite" style="margin-bottom:0;"></div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="tw-btn-2" onclick="document.getElementById('admin-promote-dialog').close()">Batal</button>
+                <button type="submit" id="btn-submit-promote" class="tw-btn">+ Konfirmasi Jadikan Admin</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- MODAL 8: TUNJUK SUPER ADMIN (KHUSUS AKUN UTAMA rwandaz) -->
+    <dialog id="admin-promote-superadmin-dialog" closedby="any" aria-labelledby="promote-super-modal-title">
+        <div class="modal-head">
+            <div>
+                <h2 id="promote-super-modal-title">Tunjuk Super Admin</h2>
+                <p style="font-size:0.8rem; color:var(--slate); margin:0.15rem 0 0;">Berikan akses setara Akun Utama (Akun Utama tetap terlindungi).</p>
+            </div>
+            <button type="button" class="tw-btn-2 tw-btn-sm" onclick="document.getElementById('admin-promote-superadmin-dialog').close()">Tutup &times;</button>
+        </div>
+        <form onsubmit="submitAdminPromoteSuperAdmin(event)" style="display:flex; flex-direction:column; min-height:0; overflow:hidden;">
+            <div class="modal-body">
+                <input type="hidden" id="promote-super-target-user-id" value=""/>
+                <div style="background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:0.85rem 1rem; margin-bottom:0.85rem;">
+                    <div style="font-size:0.75rem; color:var(--slate);">Akun yang Ditunjuk:</div>
+                    <div style="font-weight:700; color:var(--ink); font-size:0.95rem;" id="promote-super-pilot-name">-</div>
+                    <div style="font-family:var(--mono); font-size:0.78rem; color:var(--teal-deep);" id="promote-super-pilot-username">-</div>
+                </div>
+                <div style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:10px; padding:0.85rem 1rem; color:#92400E; font-size:0.8rem; line-height:1.5; margin-bottom:0.85rem;">
+                    <strong>Batas Keamanan:</strong> Super Admin mendapat akses penuh termasuk hapus lisensi, edit poin, &amp; kelola admin biasa, namun tidak dapat mengubah atau menghapus Akun Utama.
+                </div>
+                <div id="promote-super-modal-alert" class="tw-alert" role="status" aria-live="polite" style="margin-bottom:0;"></div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="tw-btn-2" onclick="document.getElementById('admin-promote-superadmin-dialog').close()">Batal</button>
+                <button type="submit" id="btn-submit-promote-super" class="tw-btn" style="background:#92400E; border-color:#92400E; color:#FFFFFF;">+ Konfirmasi Tunjuk Super Admin</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- FULLSCREEN DASHBOARD PROFIL & ATUR AKUN WANDRONE (IDENTIK DENGAN FORUM) -->
+    <div id="user-dashboard-modal" class="tw-fullscreen-modal" role="dialog" aria-modal="true" aria-labelledby="dash-modal-heading">
+        <header class="tw-fs-nav">
+            <div class="tw-fs-nav-brand">
+                <img src="images/twmapper-logo.png" alt="WanDrone" width="28" height="28" style="border-radius:7px;"/>
+                <span id="dash-modal-heading" style="font-family:var(--display); font-size:1.15rem; font-weight:700; color:var(--ink);">Akun WanDrone</span>
+                <span class="tw-chip-solid" style="background:var(--ink); color:var(--teal); font-size:0.72rem;">Profil Saya</span>
+            </div>
+            <div class="tw-fs-nav-actions">
+                <button type="button" id="dash-btn-open-admin" onclick="closeUserProfileModal(); enterAdminMode();" class="tw-btn tw-pill tw-btn-admin-dark" style="min-height:34px; padding:0 0.85rem; font-size:0.8rem; display:none;" title="Buka Console Admin">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <span>Panel Admin</span>
+                </button>
+                <button type="button" onclick="handleProfileLogout()" class="tw-btn-2 tw-pill" style="min-height:34px; padding:0 0.85rem; font-size:0.8rem; color:#991B1B; border-color:#DC2626;">Keluar</button>
+                <button type="button" onclick="closeUserProfileModal()" class="tw-btn tw-pill" style="min-height:34px; padding:0 0.9rem; font-size:0.8rem;">Tutup &times;</button>
+            </div>
+        </header>
+
+        <main class="tw-fs-body">
+            <div class="tw-fs-container">
+                <!-- Social Profile Hero Card -->
+                <div class="tw-profile-hero-card">
+                    <div class="tw-profile-cover"></div>
+                    <div class="tw-profile-hero-body">
+                        <div class="tw-profile-identity-row">
+                            <div class="tw-profile-identity-left">
+                                <div id="dash-avatar-main-wrap" class="tw-profile-avatar-ring"></div>
+                                <div style="min-width:0; padding-top:1.85rem;">
+                                    <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                                        <h2 style="font-family:var(--display); font-size:1.3rem; font-weight:700; color:var(--ink); margin:0; line-height:1.15; overflow-wrap:anywhere;" id="dash-fullname">Nama Pilot</h2>
+                                        <span style="font-family:var(--mono); font-size:0.82rem; color:#64748B;" id="dash-username">@username</span>
+                                    </div>
+                                    <div style="display:flex; align-items:center; gap:0.4rem; margin-top:0.35rem; flex-wrap:wrap;">
+                                        <span id="dash-star-badges" style="display:inline-flex; align-items:center; gap:2px;"></span>
+                                        <span class="tw-chip-solid" id="dash-level-title" style="background:#FEF3C7; color:#92400E; font-size:0.72rem;">Level 1</span>
+                                        <span class="tw-chip" id="dash-total-points-badge" style="background:#ECFDF5; color:#166534; border-color:#16A34A; font-size:0.72rem; font-weight:700;">5 Poin</span>
+                                        <span id="dash-role-badge" class="tw-chip-solid" style="display:none; font-size:0.72rem;"></span>
+                                        <button type="button" id="dash-btn-edit-points" onclick="handleDashboardEditPoints()" class="tw-btn-2 tw-pill" style="min-height:26px; padding:0 0.7rem; font-size:0.7rem; color:var(--teal-deep); border-color:var(--teal-deep); display:none;">Edit Poin</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tw-profile-stats-grid">
+                            <div class="tw-profile-stat-box">
+                                <div class="tw-profile-stat-num" style="color:var(--teal-deep);" id="dash-stat-points">5</div>
+                                <div class="tw-profile-stat-lbl">Poin Forum</div>
+                            </div>
+                            <div class="tw-profile-stat-box">
+                                <div class="tw-profile-stat-num" style="color:var(--ink);" id="dash-stat-comments">0</div>
+                                <div class="tw-profile-stat-lbl">Balasan Forum</div>
+                            </div>
+                            <div class="tw-profile-stat-box">
+                                <div class="tw-profile-stat-num" style="color:#166534;" id="dash-stat-licenses">0</div>
+                                <div class="tw-profile-stat-lbl">Lisensi</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top:1rem; padding-top:0.85rem; border-top:1px solid #E2E8F0;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; font-size:0.78rem; color:#475569; margin-bottom:0.35rem;">
+                                <span style="font-weight:600;">Progres ke Bintang Berikutnya</span>
+                                <span style="font-family:var(--mono); font-weight:600; color:var(--ink);" id="dash-progress-label">5 / 25 Poin (20%)</span>
+                            </div>
+                            <div class="user-progress-track">
+                                <div class="user-progress-fill" id="dash-progress-bar" style="width:20%;"></div>
+                            </div>
+                            <div style="display:flex; gap:0.4rem; margin-top:0.7rem; flex-wrap:wrap;" id="dash-devices-summary"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pintasan Forum Komunitas -->
+                <div style="background:#0A0E16; color:#F1F5F9; border:1px solid #1E293B; border-radius:14px; padding:0.95rem 1.2rem; margin-bottom:1rem; display:flex; align-items:center; justify-content:space-between; gap:0.9rem; flex-wrap:wrap;">
+                    <div style="min-width:0; flex:1 1 240px;">
+                        <div style="display:flex; align-items:center; gap:0.45rem; margin-bottom:0.2rem;">
+                            <span style="display:inline-flex; width:8px; height:8px; border-radius:50%; background:#2DD4BF; flex-shrink:0;"></span>
+                            <span style="font-family:var(--display); font-size:1rem; font-weight:700; color:#FFFFFF;">Forum Tanya Jawab Pilot</span>
+                        </div>
+                        <div style="font-size:0.8rem; color:#94A3B8; line-height:1.4;">Diskusi teknis, tanya tim, dan kumpulkan poin reputasi dengan akun yang sama.</div>
+                    </div>
+                    <a href="tanya-jawab.html" class="tw-btn tw-pill" style="min-height:36px; padding:0 1rem; font-size:0.8rem;">Buka Forum &rarr;</a>
+                </div>
+
+                <!-- Tabs dalam Profil Saya: Edit Profil & Sandi vs Riwayat Diskusi -->
+                <div class="tw-tabs-bar" role="tablist" style="margin-bottom:0.9rem;">
+                    <button type="button" id="user-tab-btn-profile" onclick="switchUserDashboardTab('profile')" class="tw-tab-btn is-active" role="tab" aria-selected="true">Edit Profil &amp; Sandi</button>
+                    <button type="button" id="user-tab-btn-activity" onclick="switchUserDashboardTab('activity')" class="tw-tab-btn" role="tab" aria-selected="false">Riwayat Diskusi &amp; Poin</button>
+                </div>
+
+                <!-- PANE 1: EDIT PROFIL & SANDI -->
+                <div id="user-pane-profile" class="tw-profile-section-card">
+                    <form onsubmit="handleUpdateUserProfile(event)" style="display:flex; flex-direction:column; gap:1.1rem;">
+                        <div class="tw-profile-subbox">
+                            <div style="font-family:var(--display); font-size:0.98rem; font-weight:700; color:var(--ink); margin-bottom:0.2rem;">Foto Profil &amp; Avatar Pilot</div>
+                            <div style="font-size:0.8rem; color:#64748B; margin-bottom:0.85rem;">Unggah foto pribadi atau pilih karakter pilot. Tersinkron otomatis dengan Forum.</div>
+
+                            <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+                                <div id="edit-avatar-preview-wrap" style="width:68px; height:68px; border-radius:50%; overflow:hidden; border:2px solid var(--teal); box-shadow:0 2px 8px rgba(0,0,0,0.08); flex-shrink:0; background:#FFFFFF; display:flex; align-items:center; justify-content:center;"></div>
+                                <div style="display:flex; flex-direction:column; gap:0.45rem; min-width:0; flex:1 1 200px;">
+                                    <input type="file" id="edit-avatar-upload" accept="image/*" style="display:none;" onchange="handleAvatarFileSelect(event)"/>
+                                    <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                                        <button type="button" onclick="document.getElementById('edit-avatar-upload').click()" class="tw-btn tw-pill" style="min-height:36px; padding:0 0.95rem; font-size:0.8rem;">Unggah Foto</button>
+                                        <button type="button" onclick="resetToInitialAvatar()" class="tw-btn-2 tw-pill" style="min-height:36px; padding:0 0.95rem; font-size:0.8rem;">Gunakan Inisial</button>
+                                    </div>
+                                    <div style="font-size:0.72rem; color:#64748B;">Format JPG, PNG, atau WebP (maks. 8MB).</div>
+                                </div>
+                            </div>
+
+                            <div style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #CBD5E1;">
+                                <div style="font-size:0.72rem; font-weight:700; color:#475569; margin-bottom:0.45rem; text-transform:uppercase; letter-spacing:0.03em;">Atau Pilih Karakter Pilot:</div>
+                                <div id="edit-avatar-presets" style="display:flex; gap:0.55rem; flex-wrap:wrap;"></div>
+                            </div>
+                        </div>
+
+                        <div class="tw-profile-grid-2">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label class="form-label" for="edit-fullname">Nama Lengkap / Tampilan</label>
+                                <input type="text" id="edit-fullname" class="form-control" minlength="2" required/>
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label class="form-label" for="edit-contact">WhatsApp atau Email <span class="tw-badge tw-badge-active" style="font-size:0.65rem;">Privat</span></label>
+                                <input type="text" id="edit-contact" class="form-control" minlength="5" required/>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Daftar Remote yang Digunakan:</label>
+                            <div class="tw-check-grid" id="edit-remotes-grid"></div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Daftar Drone yang Digunakan:</label>
+                            <div class="tw-check-grid" id="edit-drones-grid"></div>
+                        </div>
+
+                        <div class="tw-profile-subbox" style="border-style:dashed;">
+                            <div style="font-family:var(--display); font-size:0.98rem; font-weight:700; color:var(--ink); margin-bottom:0.2rem;">Keamanan Akun &amp; Kredensial</div>
+                            <div style="font-size:0.8rem; color:#64748B; margin-bottom:0.85rem;">Ubah username atau kata sandi jika diperlukan. Wajib memasukkan kata sandi saat ini untuk menyimpan perubahan.</div>
+                            <div class="tw-profile-grid-3">
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label" for="edit-username">Username Baru (Opsional)</label>
+                                    <input type="text" id="edit-username" class="form-control" placeholder="Biarkan kosong jika tetap" autocorrect="off" autocapitalize="none" spellcheck="false"/>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label" for="edit-newpass">Kata Sandi Baru (Opsional)</label>
+                                    <input type="password" id="edit-newpass" class="form-control" placeholder="Minimal 6 karakter..." minlength="6" autocomplete="new-password"/>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label" for="edit-curpass">Kata Sandi Saat Ini <span style="color:var(--teal-deep);">*</span></label>
+                                    <input type="password" id="edit-curpass" class="form-control" placeholder="Ketik sandi saat ini..." autocomplete="current-password" required/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="edit-profile-alert" class="tw-alert" role="status" aria-live="polite" style="margin-bottom:0;"></div>
+
+                        <div style="display:flex; justify-content:flex-end;">
+                            <button type="submit" id="btn-save-profile" class="tw-btn tw-pill" style="min-height:42px; min-width:195px;">Simpan Perubahan Profil</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- PANE 2: RIWAYAT DISKUSI & POIN -->
+                <div id="user-pane-activity" class="tw-profile-section-card" style="display:none;">
+                    <div style="font-family:var(--display); font-size:1.1rem; font-weight:700; color:var(--ink); margin-bottom:0.25rem;">Riwayat Diskusi &amp; Poin</div>
+                    <div style="font-size:0.8rem; color:#64748B; margin-bottom:1rem;">Setiap tanggapan teknis di Forum memberi <strong>+5 poin</strong>, dan tanda "Membantu" menambah <strong>+10 poin</strong>.</div>
+                    <div id="user-activity-list" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
     <div id="toast-region" role="status" aria-live="polite"></div>
 
     <script>
@@ -1637,22 +2398,78 @@
             return userData || null;
         }
 
+        const APPOINTED_SUPERADMINS_KEY = 'wan_appointed_superadmins_v1';
+
+        function getAppointedSuperAdminsSet() {
+            try {
+                const raw = localStorage.getItem(APPOINTED_SUPERADMINS_KEY);
+                const arr = raw ? JSON.parse(raw) : [];
+                if (Array.isArray(arr)) {
+                    return new Set(arr.map(function (x) { return String(x || '').trim().toLowerCase(); }).filter(Boolean));
+                }
+            } catch (_) {}
+            return new Set();
+        }
+
         function isAppointedSuperAdminLocal(username) {
             const u = String(username || '').trim().toLowerCase();
             if (!u || u === 'rwandaz') return false;
-            try {
-                const raw = localStorage.getItem('wan_appointed_superadmins_v1');
-                const arr = raw ? JSON.parse(raw) : [];
-                return Array.isArray(arr) && arr.some(function (x) { return String(x || '').trim().toLowerCase() === u; });
-            } catch (_) {
-                return false;
-            }
+            return getAppointedSuperAdminsSet().has(u);
         }
 
+        function addAppointedSuperAdminLocal(username) {
+            const u = String(username || '').trim().toLowerCase();
+            if (!u || u === 'rwandaz') return;
+            const set = getAppointedSuperAdminsSet();
+            set.add(u);
+            try { localStorage.setItem(APPOINTED_SUPERADMINS_KEY, JSON.stringify(Array.from(set))); } catch (_) {}
+        }
+
+        function removeAppointedSuperAdminLocal(username) {
+            const u = String(username || '').trim().toLowerCase();
+            if (!u) return;
+            const set = getAppointedSuperAdminsSet();
+            set.delete(u);
+            try { localStorage.setItem(APPOINTED_SUPERADMINS_KEY, JSON.stringify(Array.from(set))); } catch (_) {}
+        }
+
+        function isOwnerUsername(username) {
+            return String(username || '').trim().toLowerCase() === 'rwandaz';
+        }
+
+        const AVAILABLE_REMOTES = [
+            'RC 2',
+            'RC Pro',
+            'RC Pro 2',
+            'HP / Tablet Android (Seri RC-N)',
+            'Lainnya'
+        ];
+
+        const AVAILABLE_DRONES = [
+            'Mini 4 Pro',
+            'Mini 5 Pro',
+            'Air 3',
+            'Air 3S',
+            'Mavic 3 Series',
+            'Mavic 4 Pro',
+            'Lainnya'
+        ];
+
+        const PRESET_AVATARS = [
+            { id: 'p0', name: 'Pilot Visor', dataUrl: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImcxIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMEQ5NDg4Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTE1RTU5Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iNDAiIGZpbGw9InVybCgjZzEpIi8+CiAgPHBhdGggZD0iTTIyIDQ2IEMyMiAyNiA1OCAyNiA1OCA0NiBDNTggNTYgMjIgNTYgMjIgNDYgWiIgZmlsbD0iIzEzNEU0QSIgb3BhY2l0eT0iMC43Ii8+CiAgPHBhdGggZD0iTTI2IDM4IEMyNiAzMyA1NCAzMyA1NCAzOCBDNTQgNDQgMjYgNDQgMjYgMzggWiIgZmlsbD0iIzVFRUFENCIvPgogIDxsaW5lIHgxPSI0MCIgeTE9IjIwIiB4Mj0iNDAiIHkyPSIyOCIgc3Ryb2tlPSIjQ0NGQkYxIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iNDAiIGN5PSIxOCIgcj0iMi41IiBmaWxsPSIjNUVFQUQ0Ii8+CiAgPHBhdGggZD0iTTMwIDQ4IEw0MCA1NCBMNTAgNDgiIHN0cm9rZT0iI0NDRkJGMSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KPC9zdmc+' },
+            { id: 'p1', name: 'Surveyor Grid', dataUrl: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImcyIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDI4NEM3Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDM2OUExIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iNDAiIGZpbGw9InVybCgjZzIpIi8+CiAgPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iMjIiIHN0cm9rZT0iI0JBRTZGRCIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtZGFzaGFycmF5PSI2LDQiLz4KICA8Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSIxNCIgZmlsbD0iIzBDNEE2RSIgc3Ryb2tlPSIjMzhCREY4IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSI2IiBmaWxsPSIjMzhCREY4Ii8+CiAgPGNpcmNsZSBjeD0iNDIiIGN5PSIzOCIgcj0iMiIgZmlsbD0iI0ZGRkZGRiIvPgogIDxsaW5lIHgxPSI0MCIgeTE9IjEyIiB4Mj0iNDAiIHkyPSIyMiIgc3Ryb2tlPSIjQkFFNkZEIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSI0MCIgeTE9IjU4IiB4Mj0iNDAiIHkyPSI2OCIgc3Ryb2tlPSIjQkFFNkZEIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIxMiIgeTE9IjQwIiB4Mj0iMjIiIHkyPSI0MCIgc3Ryb2tlPSIjQkFFNkZEIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSI1OCIgeTE9IjQwIiB4Mj0iNjgiIHkyPSI0MCIgc3Ryb2tlPSIjQkFFNkZEIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4=' },
+            { id: 'p2', name: 'Teknisi Rotor', dataUrl: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImczIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRDk3NzA2Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjQjQ1MzA5Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iNDAiIGZpbGw9InVybCgjZzMpIi8+CiAgPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iMTUiIGZpbGw9IiM3ODM1MEYiIHN0cm9rZT0iI0ZERTY4QSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTQwIDIyIEM0MyAyOCA0MyAzMiA0MCAzNCBDMzcgMzIgMzcgMjggNDAgMjIgWiIgZmlsbD0iI0ZFRjNDNyIvPgogIDxwYXRoIGQ9Ik00MCA1OCBDNDMgNTIgNDMgNDggNDAgNDYgQzM3IDQ4IDM3IDUyIDQwIDU4IFoiIGZpbGw9IiNGRUYzQzciLz4KICA8cGF0aCBkPSJNMjIgNDAgQzI4IDQzIDMyIDQzIDM0IDQwIEMzMiAzNyAyOCAzNyAyMiA0MCBaIiBmaWxsPSIjRkVGM0M3Ii8+CiAgPHBhdGggZD0iTTU4IDQwIEM1MiA0MyA0OCA0MyA0NiA0MCBDNDggMzcgNTIgMzcgNTggNDAgWiIgZmlsbD0iI0ZFRjNDNyIvPgogIDxjaXJjbGUgY3g9IjQwIiBjeT0iNDAiIHI9IjYiIGZpbGw9IiNGREU2OEEiLz4KPC9zdmc+' },
+            { id: 'p3', name: 'Navigator Langit', dataUrl: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Imc0IiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjN0MzQUVEIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNUIyMUI2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iNDAiIGZpbGw9InVybCgjZzQpIi8+CiAgPHBhdGggZD0iTTE2IDM2IEMyOCAzNCAzNiA0MiA0MCA0OCBDNDQgNDIgNTIgMzQgNjQgMzYgQzUyIDQ4IDQ0IDU0IDQwIDU2IEMzNiA1NCAyOCA0OCAxNiAzNiBaIiBmaWxsPSIjRURFOUZFIi8+CiAgPHBhdGggZD0iTTI0IDMwIEMzMiAzMCAzOCAzNiA0MCA0MCBDNDIgMzYgNDggMzAgNTYgMzAgQzQ4IDQwIDQyIDQ0IDQwIDQ2IEMzOCA0NCAzMiA0MCAyNCAzMCBaIiBmaWxsPSIjRERENkZFIi8+CiAgPHBvbHlnb24gcG9pbnRzPSI0MCwyMCA0MiwyNiA0OCwyOCA0MiwzMCA0MCwzNiAzOCwzMCAzMiwyOCAzOCwyNiIgZmlsbD0iI0Y1RjNGRiIvPgo8L3N2Zz4=' },
+            { id: 'p4', name: 'Operator Telemetri', dataUrl: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Imc1IiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDU5NjY5Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDQ3ODU3Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iNDAiIGZpbGw9InVybCgjZzUpIi8+CiAgPGxpbmUgeDE9IjI2IiB5MT0iMjYiIHgyPSI1NCIgeTI9IjU0IiBzdHJva2U9IiNBN0YzRDAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGxpbmUgeDE9IjU0IiB5MT0iMjYiIHgyPSIyNiIgeTI9IjU0IiBzdHJva2U9IiNBN0YzRDAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMjYiIGN5PSIyNiIgcj0iNiIgc3Ryb2tlPSIjRUNGREY1IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9IiMwNjVGNDYiLz4KICA8Y2lyY2xlIGN4PSI1NCIgY3k9IjI2IiByPSI2IiBzdHJva2U9IiNFQ0ZERjUiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0iIzA2NUY0NiIvPgogIDxjaXJjbGUgY3g9IjI2IiBjeT0iNTQiIHI9IjYiIHN0cm9rZT0iI0VDRkRGNSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSIjMDY1RjQ2Ii8+CiAgPGNpcmNsZSBjeD0iNTQiIGN5PSI1NCIgcj0iNiIgc3Ryb2tlPSIjRUNGREY1IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9IiMwNjVGNDYiLz4KICA8Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSI5IiBmaWxsPSIjRUNGREY1Ii8+CiAgPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNCIgZmlsbD0iIzA0Nzg1NyIvPgo8L3N2Zz4=' }
+        ];
+
         let currentSection = 'licenses';
+        let licensesSubTab = 'list'; // 'list' | 'catalog' (admin) | 'devices' (user)
+        let adminModeActive = true;
         let selectedLicenseKeyOrId = '';
         let filterLicensesVal = '';
         let filterLicensesMode = 'all';
+        let pendingAvatarDataUrl = undefined;
         let currentUser = {
             authenticated: false,
             id: null,
@@ -1662,6 +2479,13 @@
             role: 'user',
             isAdmin: false,
             password_plain: '',
+            avatar_url: null,
+            total_points: 5,
+            star_level: 1,
+            comments_count: 0,
+            helpful_votes_received: 0,
+            remotes: [],
+            drones: [],
             activeLicenseId: null,
             checkedLicenses: [],
             accountLicenses: [],
@@ -1669,6 +2493,53 @@
         };
 
         let state = WanLicenseEngine.loadLocalDb();
+
+        function isAdminView() {
+            return !!(currentUser.authenticated && currentUser.isAdmin && adminModeActive);
+        }
+
+        function isOwnerAccountActive() {
+            return !!(currentUser.authenticated && isOwnerUsername(currentUser.username));
+        }
+
+        function isSuperAdminActive() {
+            if (!currentUser.authenticated) return false;
+            return isOwnerUsername(currentUser.username) ||
+                currentUser.role === 'owner' ||
+                currentUser.role === 'superadmin' ||
+                isAppointedSuperAdminLocal(currentUser.username);
+        }
+
+        function getLevelInfo(points) {
+            const p = Number(points) || 0;
+            if (p >= 300) return { level: 5, title: 'Legenda', next: null, min: 300 };
+            if (p >= 150) return { level: 4, title: 'Master Pemetaan', next: 300, min: 150 };
+            if (p >= 75) return { level: 3, title: 'Spesialis Lapangan', next: 150, min: 75 };
+            if (p >= 25) return { level: 2, title: 'Pilot Aktif', next: 75, min: 25 };
+            return { level: 1, title: 'Pilot Pemula', next: 25, min: 0 };
+        }
+
+        function renderStarSvg(count, max) {
+            const total = max || 5;
+            let out = '<span style="display:inline-flex; align-items:center; gap:2px;">';
+            for (let i = 1; i <= total; i++) {
+                const fill = i <= count ? '#F59E0B' : '#E2E8F0';
+                const stroke = i <= count ? '#D97706' : '#CBD5E1';
+                out += '<svg width="13" height="13" viewBox="0 0 24 24" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
+            }
+            out += '</span>';
+            return out;
+        }
+
+        function renderUserAvatar(avatarUrl, fullName, username, size) {
+            const sz = Math.max(16, size || 36);
+            const fontSz = Math.max(9, Math.round(sz * 0.42));
+            const initial = esc(String(fullName || username || 'P').charAt(0).toUpperCase());
+            if (avatarUrl && typeof avatarUrl === 'string' && (avatarUrl.startsWith('data:image/') || avatarUrl.startsWith('http'))) {
+                return '<img src="' + esc(avatarUrl) + '" alt="' + esc(fullName || username || 'Pilot') + '" class="pilot-avatar-img" style="width:' + sz + 'px; height:' + sz + 'px;" onerror="this.style.display=\'none\';">';
+            }
+            return '<div class="pilot-avatar-initial" style="width:' + sz + 'px; height:' + sz + 'px; font-size:' + fontSz + 'px;">' + initial + '</div>';
+        }
 
         function showToast(msg) {
             const el = document.getElementById('toast-region');
@@ -1999,13 +2870,58 @@
             return obj;
         }
 
-        async function enterAuthenticatedProfile(userData, passwordPlain) {
+        async function loadUserOwnLicensesFromServer() {
+            const client = getSupabaseClient();
+            if (!client || !currentUser.authenticated || !currentUser.password_plain) return;
+            const matched = findMatchingUserLicense(currentUser, false);
+            currentUser.activeLicenseId = matched ? matched.id : null;
+            try {
+                const myRes = await client.rpc('user_list_my_licenses', {
+                    p_username: currentUser.username,
+                    p_password: currentUser.password_plain
+                });
+                if (!myRes.error && myRes.data && myRes.data.success) {
+                    currentUser.serverSyncError = '';
+                    if (Array.isArray(myRes.data.applications) && myRes.data.applications.length) {
+                        state.applications = typeof WanLicenseEngine.normalizeApplicationsList === 'function'
+                            ? WanLicenseEngine.normalizeApplicationsList(myRes.data.applications)
+                            : myRes.data.applications;
+                    }
+                    if (Array.isArray(myRes.data.tiers) && myRes.data.tiers.length) {
+                        state.tiers = myRes.data.tiers;
+                    }
+                    currentUser.accountLicenses = Array.isArray(myRes.data.licenses) ? myRes.data.licenses : [];
+                } else if (myRes.error && !currentUser.isAdmin) {
+                    currentUser.serverSyncError = 'Gagal memuat lisensi akun dari server' +
+                        (myRes.error.message ? ' (' + myRes.error.message + ')' : '') + '.';
+                }
+            } catch (err) {
+                if (!currentUser.isAdmin) {
+                    currentUser.serverSyncError = 'Tidak dapat terhubung ke server lisensi: ' + ((err && err.message) || 'network error');
+                }
+            }
+            const savedKeys = loadSavedLicenseKeysForUser(currentUser.username);
+            if (savedKeys.length) {
+                const results = await Promise.allSettled(savedKeys.map(function (q) {
+                    return client.rpc('public_check_or_activate_license', { p_query: q, p_action: 'check' });
+                }));
+                results.forEach(function (res) {
+                    if (res.status === 'fulfilled' && !res.value.error && res.value.data && res.value.data.found) {
+                        upsertCheckedRemoteLicense(res.value.data);
+                    }
+                });
+            }
+        }
+
+        async function enterAuthenticatedProfile(userData, passwordPlain, options) {
+            const opts = options || {};
             const norm = normalizeProfilePayload(userData) || {};
             const uname = String(norm.username || '').trim();
             const lowerU = uname.toLowerCase();
             const rawRole = String(norm.role || 'user').trim().toLowerCase();
             const isAdm = isAdminRoleName(uname, rawRole);
             const effectiveRole = lowerU === 'rwandaz' ? 'owner' : ((isAdm && rawRole !== 'admin' && rawRole !== 'superadmin') ? 'superadmin' : (isAdm ? rawRole : 'user'));
+            const lvl = getLevelInfo(norm.total_points);
 
             currentUser = {
                 authenticated: true,
@@ -2016,62 +2932,37 @@
                 role: effectiveRole,
                 isAdmin: isAdm,
                 password_plain: passwordPlain,
+                avatar_url: norm.avatar_url || null,
+                total_points: Number(norm.total_points) || 5,
+                star_level: Number(norm.star_level) || lvl.level,
+                comments_count: Number(norm.comments_count) || 0,
+                helpful_votes_received: Number(norm.helpful_votes_received) || 0,
+                remotes: Array.isArray(norm.remotes) ? norm.remotes : [],
+                drones: Array.isArray(norm.drones) ? norm.drones : [],
                 activeLicenseId: null,
                 checkedLicenses: [],
                 accountLicenses: [],
                 serverSyncError: ''
             };
             selectedLicenseKeyOrId = '';
+            adminModeActive = isAdm ? (opts.mode === 'user' ? false : true) : false;
+            licensesSubTab = 'list';
             syncSessionStorageFromProfile(norm, passwordPlain);
 
             state = WanLicenseEngine.loadLocalDb();
             if (isAdm) {
-                await syncAdminDatabaseFromSupabase();
+                await Promise.allSettled([
+                    syncAdminDatabaseFromSupabase(),
+                    loadUserOwnLicensesFromServer()
+                ]);
             } else {
-                const matched = findMatchingUserLicense(currentUser, false);
-                currentUser.activeLicenseId = matched ? matched.id : null;
-                const client = getSupabaseClient();
-                if (client) {
-                    try {
-                        const myRes = await client.rpc('user_list_my_licenses', {
-                            p_username: uname,
-                            p_password: passwordPlain
-                        });
-                        if (!myRes.error && myRes.data && myRes.data.success) {
-                            currentUser.serverSyncError = '';
-                            if (Array.isArray(myRes.data.applications) && myRes.data.applications.length) {
-                                state.applications = typeof WanLicenseEngine.normalizeApplicationsList === 'function'
-                                    ? WanLicenseEngine.normalizeApplicationsList(myRes.data.applications)
-                                    : myRes.data.applications;
-                            }
-                            if (Array.isArray(myRes.data.tiers) && myRes.data.tiers.length) {
-                                state.tiers = myRes.data.tiers;
-                            }
-                            currentUser.accountLicenses = Array.isArray(myRes.data.licenses) ? myRes.data.licenses : [];
-                        } else if (myRes.error) {
-                            currentUser.serverSyncError = 'Gagal memuat lisensi akun dari server' +
-                                (myRes.error.message ? ' (' + myRes.error.message + ')' : '') + '.';
-                        }
-                    } catch (err) {
-                        currentUser.serverSyncError = 'Tidak dapat terhubung ke server lisensi: ' + ((err && err.message) || 'network error');
-                    }
-                } else {
-                    currentUser.serverSyncError = 'Koneksi server lisensi belum siap.';
-                }
-                const savedKeys = loadSavedLicenseKeysForUser(lowerU);
-                if (client && savedKeys.length) {
-                    const results = await Promise.allSettled(savedKeys.map(function (q) {
-                        return client.rpc('public_check_or_activate_license', { p_query: q, p_action: 'check' });
-                    }));
-                    results.forEach(function (res) {
-                        if (res.status === 'fulfilled' && !res.value.error && res.value.data && res.value.data.found) {
-                            upsertCheckedRemoteLicense(res.value.data);
-                        }
-                    });
-                }
+                await loadUserOwnLicensesFromServer();
             }
 
-            enterConsole('licenses');
+            enterConsole(opts.initialSection || 'licenses');
+            if (opts.openProfile) {
+                openUserProfileModal();
+            }
         }
 
         function switchAuthMode(mode) {
@@ -2175,6 +3066,7 @@
         }
 
         function handleProfileLogout() {
+            closeUserProfileModal();
             try { localStorage.removeItem(PILOT_STORAGE_KEY); } catch (_) {}
             sessionStorage.removeItem('wandrone_admin_user');
             sessionStorage.removeItem('wandrone_admin_pass');
@@ -2188,9 +3080,20 @@
                 role: 'user',
                 isAdmin: false,
                 password_plain: '',
+                avatar_url: null,
+                total_points: 5,
+                star_level: 1,
+                comments_count: 0,
+                helpful_votes_received: 0,
+                remotes: [],
+                drones: [],
                 activeLicenseId: null,
-                checkedLicenses: []
+                checkedLicenses: [],
+                accountLicenses: [],
+                serverSyncError: ''
             };
+            adminModeActive = false;
+            licensesSubTab = 'list';
             selectedLicenseKeyOrId = '';
             filterLicensesVal = '';
             filterLicensesMode = 'all';
@@ -2205,9 +3108,21 @@
             showAuthAlert('Anda telah keluar dari Akun WanDrone.', true);
         }
 
+        function getRoleDisplayLabel() {
+            if (!currentUser.isAdmin) return 'Pengguna';
+            if (currentUser.role === 'owner' || isOwnerUsername(currentUser.username)) return 'Akun Utama';
+            if (currentUser.role === 'superadmin') return 'Super Admin';
+            return 'Admin';
+        }
+
         function updateHeaderForAuth(isAuth) {
+            const navAdminBtn = document.getElementById('nav-admin-btn');
             const navPill = document.getElementById('nav-user-pill');
+            const navAvatarSlot = document.getElementById('nav-user-avatar-slot');
+            const navPillText = document.getElementById('nav-user-pill-text');
             const navOut = document.getElementById('nav-logout-btn');
+            const mobAdminRow = document.getElementById('mob-admin-row');
+            const mobAdminLbl = document.getElementById('mob-admin-label');
             const mobRow = document.getElementById('mob-user-row');
             const mobLbl = document.getElementById('mob-user-label');
             const mobOut = document.getElementById('mob-logout-row');
@@ -2218,8 +3133,10 @@
             const heroAdminActions = document.getElementById('hero-admin-actions');
 
             if (!isAuth) {
+                if (navAdminBtn) navAdminBtn.classList.add('is-hidden');
                 if (navPill) navPill.classList.add('is-hidden');
                 if (navOut) navOut.classList.add('is-hidden');
+                if (mobAdminRow) mobAdminRow.classList.add('is-hidden');
                 if (mobRow) mobRow.classList.add('is-hidden');
                 if (mobOut) mobOut.classList.add('is-hidden');
                 if (heroAdminActions) heroAdminActions.classList.add('is-hidden');
@@ -2230,30 +3147,119 @@
                 return;
             }
 
-            const roleTag = currentUser.isAdmin
-                ? (currentUser.role === 'owner' ? 'Akun Utama' : (currentUser.role === 'superadmin' ? 'Super Admin' : 'Admin'))
-                : 'Pengguna';
+            const roleTag = getRoleDisplayLabel();
+            const admView = isAdminView();
             const label = (currentUser.full_name || currentUser.username) + ' • ' + roleTag;
 
-            if (navPill) {
-                navPill.textContent = label;
-                navPill.classList.remove('is-hidden');
+            if (navAdminBtn) {
+                navAdminBtn.classList.toggle('is-hidden', !currentUser.isAdmin);
+                navAdminBtn.classList.toggle('is-active', admView);
+                navAdminBtn.title = admView
+                    ? 'Console Admin Aktif (Klik untuk beralih ke Mode Akun Saya)'
+                    : 'Buka Console Admin (Kelola Akun & Lisensi)';
             }
+            if (navAvatarSlot) {
+                navAvatarSlot.innerHTML = renderUserAvatar(currentUser.avatar_url, currentUser.full_name, currentUser.username, 22);
+            }
+            if (navPillText) {
+                navPillText.innerHTML = '<strong>' + esc(currentUser.full_name || currentUser.username) + '</strong> &bull; Profil';
+            }
+            if (navPill) navPill.classList.remove('is-hidden');
             if (navOut) navOut.classList.remove('is-hidden');
+
+            if (mobAdminRow) mobAdminRow.classList.toggle('is-hidden', !currentUser.isAdmin);
+            if (mobAdminLbl) mobAdminLbl.textContent = admView ? 'Console Admin (Aktif — Klik ke Mode Saya)' : 'Buka Panel Admin';
             if (mobRow && mobLbl) {
-                mobLbl.textContent = 'Profil: ' + label;
+                mobLbl.textContent = 'Profil & Atur Akun: ' + label;
                 mobRow.classList.remove('is-hidden');
             }
             if (mobOut) mobOut.classList.remove('is-hidden');
 
-            if (heroKicker) heroKicker.textContent = currentUser.isAdmin ? 'Admin WanDrone' : 'Sistem WanDrone';
-            if (heroRole) heroRole.textContent = roleTag;
+            if (heroKicker) heroKicker.textContent = admView ? 'Admin WanDrone' : 'Sistem WanDrone';
+            if (heroRole) heroRole.textContent = admView ? (roleTag + ' • Mode Admin') : roleTag;
             if (heroTitle) heroTitle.textContent = 'Lisensi WanDrone';
-            if (heroSub) heroSub.textContent = currentUser.isAdmin
-                ? 'Kelola seluruh lisensi WD Tweak & WanDrone Ortho Color Balance, kuota perangkat, masa aktif, dan status.'
-                : 'Daftar lisensi WD Tweak & WanDrone Ortho Color Balance Anda, masa aktif, dan perangkat terikat.';
+            if (heroSub) heroSub.textContent = admView
+                ? 'Kelola akun WanDrone & Forum terpadu serta seluruh lisensi WD Tweak dan WanDrone Ortho Color Balance.'
+                : 'Daftar lisensi WD Tweak & WanDrone Ortho Color Balance Anda, perangkat terikat, dan pengaturan akun.';
             if (heroAdminActions) {
-                heroAdminActions.classList.toggle('is-hidden', !currentUser.isAdmin);
+                heroAdminActions.classList.toggle('is-hidden', !admView);
+            }
+
+            renderPortalAccountBanner();
+        }
+
+        function renderPortalAccountBanner() {
+            const avatarSlot = document.getElementById('banner-user-avatar-slot');
+            const titleEl = document.getElementById('banner-user-title');
+            const metaEl = document.getElementById('banner-user-meta');
+            const adminBtn = document.getElementById('banner-admin-btn');
+            const adminBtnLabel = document.getElementById('banner-admin-btn-label');
+            if (!currentUser.authenticated) return;
+
+            const lvl = getLevelInfo(currentUser.total_points);
+            const roleTag = getRoleDisplayLabel();
+            const admView = isAdminView();
+
+            if (avatarSlot) {
+                avatarSlot.innerHTML = renderUserAvatar(currentUser.avatar_url, currentUser.full_name, currentUser.username, 42);
+            }
+            if (titleEl) {
+                titleEl.innerHTML = 'Halo, <strong>' + esc(currentUser.full_name || currentUser.username) + '</strong> <span style="font-family:var(--mono); font-size:0.82rem; font-weight:600; color:var(--slate);">(@' + esc(currentUser.username) + ')</span>';
+            }
+            if (metaEl) {
+                const roleBadge = currentUser.isAdmin
+                    ? '<span class="tw-badge ' + (currentUser.role === 'owner' ? 'tw-badge-vip' : (currentUser.role === 'superadmin' ? 'tw-badge-trial' : 'tw-badge-active')) + '">' + esc(roleTag) + '</span>'
+                    : '<span class="tw-badge tw-badge-hobby">Pilot Komunitas</span>';
+                const modeBadge = currentUser.isAdmin
+                    ? '<span class="tw-badge" style="background:' + (admView ? '#0A0E16' : '#F1F5F9') + '; color:' + (admView ? '#2DD4BF' : '#334155') + '; border:1px solid ' + (admView ? '#0A0E16' : '#CBD5E1') + ';">' + (admView ? 'Console Admin' : 'Mode Pribadi') + '</span>'
+                    : '';
+                metaEl.innerHTML =
+                    roleBadge +
+                    modeBadge +
+                    renderStarSvg(lvl.level, 5) +
+                    '<span style="font-weight:700; color:#166534;">' + esc(lvl.title) + '</span>' +
+                    '<span class="tw-badge tw-badge-active">' + (Number(currentUser.total_points) || 0) + ' Poin</span>';
+            }
+            if (adminBtn) {
+                adminBtn.classList.toggle('is-hidden', !currentUser.isAdmin);
+                adminBtn.classList.toggle('is-active', admView);
+                if (adminBtnLabel) {
+                    adminBtnLabel.textContent = admView ? 'Admin (Aktif)' : 'Admin';
+                }
+                adminBtn.title = admView
+                    ? 'Console Admin aktif — klik untuk beralih ke Mode Akun Saya'
+                    : 'Buka Console Admin (Kelola Akun & Lisensi)';
+            }
+        }
+
+        function enterAdminMode() {
+            if (!currentUser.authenticated || !currentUser.isAdmin) {
+                showToast('Menu Admin hanya untuk akun Administrator.');
+                return;
+            }
+            adminModeActive = true;
+            licensesSubTab = 'list';
+            enterConsole(currentSection || 'licenses');
+            showToast('Console Admin aktif.');
+        }
+
+        function exitAdminMode() {
+            if (!currentUser.authenticated) return;
+            adminModeActive = false;
+            licensesSubTab = 'list';
+            enterConsole('licenses');
+            showToast('Beralih ke tampilan Akun Saya.');
+        }
+
+        function handleAdminButtonClick() {
+            if (!currentUser.authenticated || !currentUser.isAdmin) {
+                showToast('Menu Admin hanya untuk akun Administrator.');
+                return;
+            }
+            if (adminModeActive) {
+                exitAdminMode();
+            } else {
+                enterAdminMode();
             }
         }
 
@@ -2272,13 +3278,13 @@
             document.getElementById('portal-view').classList.remove('is-hidden');
             updateHeaderForAuth(true);
 
-            document.querySelectorAll('.admin-only-tab').forEach(function (btn) {
-                btn.classList.toggle('is-hidden', !currentUser.isAdmin);
-            });
-            const portalDevTab = document.getElementById('tab-portal-devices');
-            if (portalDevTab) {
-                portalDevTab.classList.toggle('is-hidden', currentUser.isAdmin);
-            }
+            const admView = isAdminView();
+            const lblLic = document.getElementById('tab-label-licenses');
+            const lblAcc = document.getElementById('tab-label-accounts');
+            const usersBadge = document.getElementById('nav-count-users');
+            if (lblLic) lblLic.textContent = admView ? 'Kelola Lisensi' : 'Lisensi & Perangkat';
+            if (lblAcc) lblAcc.textContent = admView ? 'Kelola Akun' : 'Atur Akun';
+            if (usersBadge) usersBadge.classList.toggle('is-hidden', !admView);
 
             populateProductSelect();
             updateTabCounts();
@@ -2298,25 +3304,16 @@
         }
 
         function updateTabCounts() {
+            const admView = isAdminView();
             const visibleLics = currentUser.authenticated
-                ? (currentUser.isAdmin ? getEvaluatedLicenses() : getCurrentUserLicenses())
+                ? (admView ? getEvaluatedLicenses() : getCurrentUserLicenses())
                 : [];
             const licBadge = document.getElementById('nav-count-licenses');
             if (licBadge) licBadge.textContent = visibleLics.length;
 
-            const combinedUsers = currentUser.isAdmin ? getCombinedAccountsList() : [];
+            const combinedUsers = admView ? getCombinedAccountsList() : [];
             const usersBadge = document.getElementById('nav-count-users');
             if (usersBadge) usersBadge.textContent = combinedUsers.length;
-
-            let myDevs = 0;
-            if (currentUser.authenticated && !currentUser.isAdmin) {
-                visibleLics.forEach(function (l) {
-                    const ds = Array.isArray(l.devices) ? l.devices : getDevicesForLicense(l.id);
-                    myDevs += ds.length;
-                });
-            }
-            const portalDevBadge = document.getElementById('nav-portal-device-count');
-            if (portalDevBadge) portalDevBadge.textContent = myDevs;
         }
 
         function switchSection(section) {
@@ -2324,29 +3321,33 @@
                 switchToLoginScreen();
                 return;
             }
-            if (!currentUser.isAdmin && String(section || '').startsWith('admin-')) {
-                section = 'licenses';
-                showToast('Menu admin hanya untuk akun Administrator.');
-            }
-            if (
-                section === 'portal-overview' ||
-                section === 'admin-customers' ||
-                section === 'admin-devices' ||
-                section === 'admin-security'
-            ) {
-                section = 'licenses';
+            const admView = isAdminView();
+            let target = String(section || 'licenses').trim();
+            if (target === 'admin-users' || target === 'users' || target === 'account' || target === 'accounts') {
+                target = 'accounts';
+            } else if (target === 'admin-catalog') {
+                target = 'licenses';
+                if (admView) licensesSubTab = 'catalog';
+            } else if (target === 'portal-devices') {
+                target = 'licenses';
+                if (!admView) licensesSubTab = 'devices';
+            } else {
+                target = 'licenses';
             }
 
-            currentSection = section;
+            currentSection = target;
             document.querySelectorAll('.tw-tab-btn').forEach(function (btn) {
-                btn.classList.toggle('is-active', btn.getAttribute('data-section') === section);
+                btn.classList.toggle('is-active', btn.getAttribute('data-section') === target);
             });
 
-            if (section === 'licenses') renderLicensesWorkspace();
-            else if (section === 'admin-users') renderAdminUsers();
-            else if (section === 'admin-catalog') renderAdminCatalog();
-            else if (section === 'portal-devices') renderPortalDevices();
-            else renderLicensesWorkspace();
+            if (target === 'accounts') {
+                if (admView) renderAdminUsers();
+                else renderUserAccountOverview();
+            } else {
+                if (admView && licensesSubTab === 'catalog') renderAdminCatalog();
+                else if (!admView && licensesSubTab === 'devices') renderPortalDevices();
+                else renderLicensesWorkspace();
+            }
         }
 
         // ====================================================================
@@ -2431,6 +3432,25 @@
             '</div>';
         }
 
+        function renderLicensesSubTabsHtml(admView) {
+            if (admView) {
+                return '<div style="display:flex; align-items:center; justify-content:space-between; gap:0.65rem; flex-wrap:wrap; margin-bottom:0.85rem;">' +
+                    '<div class="tw-subtabs" style="margin-bottom:0;" role="tablist" aria-label="Sub-menu Kelola Lisensi">' +
+                        '<button type="button" class="tw-subtab-btn ' + (licensesSubTab !== 'catalog' ? 'is-active' : '') + '" onclick="licensesSubTab=\'list\'; renderLicensesWorkspace();">Daftar Lisensi</button>' +
+                        '<button type="button" class="tw-subtab-btn ' + (licensesSubTab === 'catalog' ? 'is-active' : '') + '" onclick="licensesSubTab=\'catalog\'; renderAdminCatalog();">Kelas Paket Aplikasi</button>' +
+                    '</div>' +
+                    '<div style="display:flex; gap:0.45rem; flex-wrap:wrap;">' +
+                        '<button type="button" class="tw-btn tw-btn-sm" onclick="openSubscriptionDialog()">+ Buat Lisensi</button>' +
+                        '<button type="button" class="tw-btn-2 tw-btn-sm" onclick="openImportLegacyDialog()">Backup / Impor</button>' +
+                    '</div>' +
+                '</div>';
+            }
+            return '<div class="tw-subtabs" role="tablist" aria-label="Sub-menu Lisensi Saya">' +
+                '<button type="button" class="tw-subtab-btn ' + (licensesSubTab !== 'devices' ? 'is-active' : '') + '" onclick="licensesSubTab=\'list\'; renderLicensesWorkspace();">Lisensi Saya</button>' +
+                '<button type="button" class="tw-subtab-btn ' + (licensesSubTab === 'devices' ? 'is-active' : '') + '" onclick="licensesSubTab=\'devices\'; renderPortalDevices();">Perangkat Saya</button>' +
+            '</div>';
+        }
+
         // ====================================================================
         // ADMIN: KELAS PAKET (MULTI APLIKASI: WD TWEAK & ORTHO COLOR BALANCE)
         // ====================================================================
@@ -2474,11 +3494,63 @@
                 '</div>';
             }).join('');
 
-            document.getElementById('workspace-content').innerHTML = blocksHtml;
+            document.getElementById('workspace-content').innerHTML =
+                renderLicensesSubTabsHtml(true) +
+                blocksHtml;
         }
 
         // ====================================================================
-        // ADMIN: PENGGUNA & LISENSI MELEKAT (1 Tab Terpusat, Klik Pengguna)
+        // MODE PENGGUNA: TAB 2 ATUR AKUN & PROFIL SAYA
+        // ====================================================================
+        function renderUserAccountOverview() {
+            const lvl = getLevelInfo(currentUser.total_points);
+            const lics = getCurrentUserLicenses();
+            const activeCount = lics.filter(function (l) { return !l.is_locked; }).length;
+            const remotes = Array.isArray(currentUser.remotes) ? currentUser.remotes : [];
+            const drones = Array.isArray(currentUser.drones) ? currentUser.drones : [];
+            const allGear = remotes.concat(drones);
+            const gearHtml = allGear.length
+                ? allGear.map(function (g) { return '<span class="tw-chip">' + esc(g) + '</span>'; }).join('')
+                : '<span style="font-size:0.8rem; color:var(--muted); font-style:italic;">Belum ada remote / drone dipilih di profil.</span>';
+
+            document.getElementById('workspace-content').innerHTML =
+                '<div class="tw-card">' +
+                    '<div class="tw-card-head">' +
+                        '<div style="display:flex; align-items:center; gap:0.85rem; min-width:0;">' +
+                            renderUserAvatar(currentUser.avatar_url, currentUser.full_name, currentUser.username, 52) +
+                            '<div style="min-width:0;">' +
+                                '<h2 style="margin:0; font-size:1.2rem;">' + esc(currentUser.full_name || currentUser.username) + '</h2>' +
+                                '<div style="font-family:var(--mono); font-size:0.8rem; color:var(--teal-deep);">@' + esc(currentUser.username) + ' &bull; ' + esc(currentUser.contact_info || '-') + '</div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="tw-row-actions">' +
+                            '<button type="button" class="tw-btn tw-pill" onclick="openUserProfileModal(\'profile\')">Buka Profil &amp; Edit Akun</button>' +
+                            '<button type="button" class="tw-btn-2 tw-pill" onclick="openUserProfileModal(\'activity\')">Riwayat Forum</button>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="tw-profile-stats-grid" style="margin-top:0.85rem;">' +
+                        '<div class="tw-profile-stat-box"><div class="tw-profile-stat-num" style="color:var(--teal-deep);">' + (Number(currentUser.total_points) || 5) + '</div><div class="tw-profile-stat-lbl">Poin Forum</div></div>' +
+                        '<div class="tw-profile-stat-box"><div class="tw-profile-stat-num" style="color:var(--ink);">Level ' + lvl.level + '</div><div class="tw-profile-stat-lbl">' + esc(lvl.title) + '</div></div>' +
+                        '<div class="tw-profile-stat-box"><div class="tw-profile-stat-num" style="color:#166534;">' + activeCount + '/' + lics.length + '</div><div class="tw-profile-stat-lbl">Lisensi Aktif</div></div>' +
+                    '</div>' +
+                    '<div style="margin-top:0.9rem; padding-top:0.85rem; border-top:1px solid var(--line-soft); display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">' +
+                        '<div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">' +
+                            '<span style="font-size:0.78rem; font-weight:700; color:var(--slate);">Perangkat Pilot:</span>' + gearHtml +
+                        '</div>' +
+                        '<a href="tanya-jawab.html" class="tw-btn-2 tw-btn-sm">Buka Forum Tanya Jawab &rarr;</a>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="tw-card">' +
+                    '<div class="tw-card-head">' +
+                        '<h3>Pengaturan Akun WanDrone</h3>' +
+                        '<button type="button" class="tw-btn tw-btn-sm" onclick="openUserProfileModal(\'profile\')">Atur Profil &amp; Sandi</button>' +
+                    '</div>' +
+                    '<p style="font-size:0.84rem; color:var(--slate); margin-bottom:0;">Satu Akun WanDrone berlaku untuk aplikasi WD Tweak, WanDrone Ortho Color Balance, halaman Lisensi WanDrone, dan Forum Tanya Jawab. Klik tombol <strong>Profil</strong> untuk mengubah foto/avatar, nama, kontak privat, daftar drone/remote, username, atau kata sandi.</p>' +
+                '</div>';
+        }
+
+        // ====================================================================
+        // ADMIN: KELOLA AKUN TERPADU (FORUM + LISENSI MELEKAT)
         // ====================================================================
         let filterUsersVal = '';
         let filterUsersMode = 'all';
@@ -2490,12 +3562,31 @@
             renderAdminUsers();
         }
 
+        function closeAllUserActionMenus() {
+            document.querySelectorAll('.user-action-dropdown-menu.is-open').forEach(function (el) {
+                el.classList.remove('is-open');
+            });
+        }
+
+        function toggleUserActionMenu(event, menuId) {
+            if (event) event.stopPropagation();
+            const target = document.getElementById(menuId);
+            if (!target) return;
+            const willOpen = !target.classList.contains('is-open');
+            closeAllUserActionMenus();
+            if (willOpen) target.classList.add('is-open');
+        }
+
+        document.addEventListener('click', function () {
+            closeAllUserActionMenus();
+        });
+
         async function refreshAdminAllData() {
             if (!currentUser.authenticated || !currentUser.isAdmin) return;
             await syncAdminDatabaseFromSupabase();
             updateTabCounts();
             switchSection(currentSection);
-            showToast('Data pengguna & lisensi disegarkan.');
+            showToast('Data akun & lisensi disegarkan.');
         }
 
         function renderRoleBadgeForUser(role) {
@@ -2510,8 +3601,10 @@
             const users = getCombinedAccountsList();
             const evs = getEvaluatedLicenses();
             const activeSubs = evs.filter(function (l) { return !l.is_locked; });
-            const activeDevs = (state.devices || []).filter(function (d) { return d.status === 'active'; });
-            const lockedCount = evs.filter(function (l) { return l.is_locked; }).length;
+            const adminCount = users.filter(function (u) {
+                return u.role === 'owner' || u.role === 'superadmin' || u.role === 'admin';
+            }).length;
+            const licensedUsersCount = users.filter(function (u) { return findLicensesForUser(u).length > 0; }).length;
             const q = String(filterUsersVal || '').trim().toLowerCase();
 
             const filtered = users.filter(function (u) {
@@ -2519,11 +3612,13 @@
                 const hasAny = userLics.length > 0;
                 const hasActive = userLics.some(function (l) { return !l.is_locked; });
                 const hasLocked = userLics.some(function (l) { return l.is_locked; });
+                const isAdmRole = u.role === 'owner' || u.role === 'superadmin' || u.role === 'admin';
 
                 if (filterUsersMode === 'licensed' && !hasAny) return false;
                 if (filterUsersMode === 'active' && !hasActive) return false;
                 if (filterUsersMode === 'locked' && !hasLocked) return false;
                 if (filterUsersMode === 'unlicensed' && hasAny) return false;
+                if (filterUsersMode === 'admins' && !isAdmRole) return false;
                 if (filterUsersMode === 'unmatched') return false;
 
                 if (q) {
@@ -2541,19 +3636,32 @@
             const unmatchedFiltered = unmatchedAll.filter(function (l) {
                 if (filterUsersMode === 'active' && l.is_locked) return false;
                 if (filterUsersMode === 'locked' && !l.is_locked) return false;
-                if (filterUsersMode === 'unlicensed') return false;
+                if (filterUsersMode === 'unlicensed' || filterUsersMode === 'admins') return false;
                 if (!q) return true;
                 const devMatch = getDevicesForLicense(l.id).some(function (d) { return (d.device_id || '').toLowerCase().includes(q); });
                 return [l.license_key, l.tier_slug, l.customer_name, l.customer_contact].join(' ').toLowerCase().includes(q) || devMatch;
             });
 
+            const isOwner = isOwnerAccountActive();
+            const isSuper = isSuperAdminActive();
+
             const listHtml = filtered.length === 0 && filterUsersMode !== 'unmatched'
-                ? '<div class="tw-card" style="text-align:center; color:var(--muted); padding:1.75rem;">Tidak ada pengguna yang cocok dengan filter.</div>'
+                ? '<div class="tw-card" style="text-align:center; color:var(--muted); padding:1.75rem;">Tidak ada akun yang cocok dengan filter.</div>'
                 : filtered.map(function (u) {
                     const unameLower = String(u.username || '').trim().toLowerCase();
                     const isExpanded = selectedAdminUsername === unameLower;
                     const userLics = findLicensesForUser(u);
                     const safeName = u.full_name || u.username;
+                    const lvl = getLevelInfo(u.total_points);
+
+                    const isTargetOwner = isOwnerUsername(u.username);
+                    const isTargetSuper = !isTargetOwner && u.role === 'superadmin';
+                    const isTargetAdmin = !isTargetOwner && !isTargetSuper && u.role === 'admin';
+                    const isSelf = unameLower === String(currentUser.username || '').trim().toLowerCase();
+                    const canManageTarget = !isTargetOwner && (!isTargetSuper || isOwner || isSelf) && (!isTargetAdmin || isSuper || isSelf);
+                    const numericForumId = /^\d+$/.test(String(u.id || '')) ? Number(u.id) : 0;
+                    const resetType = (isTargetOwner || isTargetSuper || isTargetAdmin) && u.adminId ? 'admin' : 'pilot';
+                    const resetId = resetType === 'admin' ? u.adminId : u.id;
 
                     let summaryHtml = '<span style="font-size:0.78rem; color:var(--muted);">Belum berlisensi</span>';
                     if (userLics.length > 0) {
@@ -2561,6 +3669,78 @@
                         const extra = userLics.length > 1 ? '<span class="tw-tab-badge">+' + (userLics.length - 1) + '</span>' : '';
                         summaryHtml = renderTierBadge(first.tier_slug, first.app_slug) + ' ' + renderStatusBadge(first) + ' ' + extra;
                     }
+
+                    let quickBtnsHtml = '';
+                    const menuItems = [];
+                    const encUsername = encodeURIComponent(String(u.username || ''));
+                    menuItems.push(
+                        '<button type="button" class="user-action-item" onclick="closeAllUserActionMenus(); openSubscriptionDialogForUser(\'' + encUsername + '\')">' +
+                            '<span>+ ' + (userLics.length ? 'Tambah Lisensi' : 'Beri Lisensi') + '</span>' +
+                        '</button>'
+                    );
+
+                    if (isTargetOwner) {
+                        if (isOwner) {
+                            quickBtnsHtml += '<button type="button" class="tw-btn-2 tw-btn-sm" onclick="openAdminAdjustPointsModal(' + numericForumId + ', \'' + esc(u.username) + '\', ' + (Number(u.total_points) || 0) + ')">Poin (' + (Number(u.total_points) || 0) + ')</button>';
+                        }
+                        quickBtnsHtml += '<span class="tw-badge tw-badge-vip">Dilindungi</span>';
+                    } else if (isTargetSuper) {
+                        if (isOwner || isSelf) {
+                            if (numericForumId) {
+                                quickBtnsHtml += '<button type="button" class="tw-btn-2 tw-btn-sm" onclick="openAdminAdjustPointsModal(' + numericForumId + ', \'' + esc(u.username) + '\', ' + (Number(u.total_points) || 0) + ')">Poin (' + (Number(u.total_points) || 0) + ')</button>';
+                            }
+                            if (resetId) {
+                                quickBtnsHtml += '<button type="button" class="tw-btn-2 tw-btn-sm" onclick="openAdminResetPassModal(\'' + resetType + '\', ' + Number(resetId) + ', \'' + esc(u.username) + '\', \'' + esc(safeName) + '\')">Sandi</button>';
+                            }
+                        }
+                        if (isOwner && !isSelf) {
+                            menuItems.push('<button type="button" class="user-action-item" onclick="closeAllUserActionMenus(); handleDemoteSuperAdmin(\'' + esc(u.username) + '\', \'admin\')"><span>Cabut Super Admin</span></button>');
+                            menuItems.push('<hr class="user-action-divider"/>');
+                            menuItems.push('<button type="button" class="user-action-item is-danger" onclick="closeAllUserActionMenus(); handleAdminDeleteAccount(\'' + esc(u.username) + '\', \'' + esc(safeName) + '\', true)"><span>Hapus Akun</span></button>');
+                        }
+                    } else if (isTargetAdmin) {
+                        if (isSuper || isSelf) {
+                            if (isSuper && numericForumId) {
+                                quickBtnsHtml += '<button type="button" class="tw-btn-2 tw-btn-sm" onclick="openAdminAdjustPointsModal(' + numericForumId + ', \'' + esc(u.username) + '\', ' + (Number(u.total_points) || 0) + ')">Poin (' + (Number(u.total_points) || 0) + ')</button>';
+                            }
+                            if (resetId) {
+                                quickBtnsHtml += '<button type="button" class="tw-btn-2 tw-btn-sm" onclick="openAdminResetPassModal(\'' + resetType + '\', ' + Number(resetId) + ', \'' + esc(u.username) + '\', \'' + esc(safeName) + '\')">Sandi</button>';
+                            }
+                        }
+                        if (isSuper && !isSelf) {
+                            if (isOwner && numericForumId) {
+                                menuItems.push('<button type="button" class="user-action-item" onclick="closeAllUserActionMenus(); openAdminPromoteSuperModal(' + numericForumId + ', \'' + esc(u.username) + '\', \'' + esc(safeName) + '\')"><span>Jadikan Super Admin</span></button>');
+                            }
+                            menuItems.push('<button type="button" class="user-action-item" onclick="closeAllUserActionMenus(); handleDemoteUserFromAdmin(\'' + esc(u.username) + '\')"><span>Cabut Akses Admin</span></button>');
+                            menuItems.push('<hr class="user-action-divider"/>');
+                            menuItems.push('<button type="button" class="user-action-item is-danger" onclick="closeAllUserActionMenus(); handleAdminDeleteAccount(\'' + esc(u.username) + '\', \'' + esc(safeName) + '\', true)"><span>Hapus Akun</span></button>');
+                        }
+                    } else {
+                        if (isSuper && numericForumId) {
+                            quickBtnsHtml += '<button type="button" class="tw-btn-2 tw-btn-sm" onclick="openAdminAdjustPointsModal(' + numericForumId + ', \'' + esc(u.username) + '\', ' + (Number(u.total_points) || 0) + ')">Poin (' + (Number(u.total_points) || 0) + ')</button>';
+                        }
+                        if (resetId) {
+                            quickBtnsHtml += '<button type="button" class="tw-btn-2 tw-btn-sm" onclick="openAdminResetPassModal(\'' + resetType + '\', ' + Number(resetId) + ', \'' + esc(u.username) + '\', \'' + esc(safeName) + '\')">Sandi</button>';
+                        }
+                        if (isSuper && numericForumId) {
+                            menuItems.push('<button type="button" class="user-action-item" onclick="closeAllUserActionMenus(); openAdminPromoteModal(' + numericForumId + ', \'' + esc(u.username) + '\', \'' + esc(safeName) + '\')"><span>Jadikan Admin</span></button>');
+                            if (isOwner) {
+                                menuItems.push('<button type="button" class="user-action-item" onclick="closeAllUserActionMenus(); openAdminPromoteSuperModal(' + numericForumId + ', \'' + esc(u.username) + '\', \'' + esc(safeName) + '\')"><span>Jadikan Super Admin</span></button>');
+                            }
+                        }
+                        if (canManageTarget && !isSelf) {
+                            menuItems.push('<hr class="user-action-divider"/>');
+                            menuItems.push('<button type="button" class="user-action-item is-danger" onclick="closeAllUserActionMenus(); handleAdminDeleteAccount(\'' + esc(u.username) + '\', \'' + esc(safeName) + '\', false)"><span>Hapus Akun</span></button>');
+                        }
+                    }
+
+                    const menuId = 'u-menu-' + unameLower.replace(/[^a-z0-9_-]/g, '_');
+                    const dropdownHtml = menuItems.length
+                        ? '<div class="user-action-dropdown-wrap">' +
+                            '<button type="button" class="tw-btn-user-dropdown" onclick="toggleUserActionMenu(event, \'' + menuId + '\')">Kelola &#9662;</button>' +
+                            '<div id="' + menuId + '" class="user-action-dropdown-menu" onclick="event.stopPropagation()">' + menuItems.join('') + '</div>' +
+                          '</div>'
+                        : '';
 
                     let detailHtml = '';
                     if (isExpanded) {
@@ -2577,29 +3757,39 @@
                             '<div class="tw-user-detail">' +
                                 '<div style="display:flex; justify-content:space-between; align-items:center; gap:0.65rem; flex-wrap:wrap; margin-bottom:0.75rem;">' +
                                     '<div style="font-size:0.8rem; color:var(--slate);">' +
-                                        '<strong>Lisensi Melekat (' + userLics.length + ')</strong> &bull; Kontak: ' + esc(u.contact_info || '-') + ' &bull; Poin Forum: <strong>' + (Number(u.total_points) || 0) + '</strong>' +
+                                        '<strong>Lisensi Melekat (' + userLics.length + ')</strong> &bull; Kontak: ' + esc(u.contact_info || '-') + ' &bull; Poin Forum: <strong>' + (Number(u.total_points) || 0) + '</strong> (' + esc(lvl.title) + ')' +
                                     '</div>' +
-                                    '<button type="button" class="tw-btn tw-btn-sm" onclick="openSubscriptionDialogForUser(\'' + encodeURIComponent(String(u.username || '')) + '\')">+ Tambah Lisensi</button>' +
+                                    '<button type="button" class="tw-btn tw-btn-sm" onclick="openSubscriptionDialogForUser(\'' + encUsername + '\')">+ Tambah Lisensi</button>' +
                                 '</div>' +
                                 cardsHtml +
                             '</div>';
                     }
 
-                    return '<div class="tw-user-item ' + (isExpanded ? 'is-expanded' : '') + '">' +
-                        '<button type="button" class="tw-user-head" aria-expanded="' + (isExpanded ? 'true' : 'false') + '" onclick="toggleSelectedAdminUser(\'' + encodeURIComponent(String(u.username || '')) + '\')">' +
-                            '<div style="min-width:0;">' +
-                                '<div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">' +
-                                    '<span style="font-weight:700; font-size:0.95rem; color:var(--ink);">' + esc(safeName) + '</span>' +
-                                    '<span style="font-family:var(--mono); font-size:0.76rem; color:var(--teal-deep);">@' + esc(u.username) + '</span>' +
-                                    renderRoleBadgeForUser(u.role) +
+                    return '<div class="tw-account-row-card ' + (isExpanded ? 'is-expanded' : '') + '">' +
+                        '<div class="tw-account-row-head">' +
+                            '<button type="button" class="tw-account-row-toggle" aria-expanded="' + (isExpanded ? 'true' : 'false') + '" onclick="toggleSelectedAdminUser(\'' + encUsername + '\')">' +
+                                renderUserAvatar(u.avatar_url, safeName, u.username, 38) +
+                                '<div style="min-width:0;">' +
+                                    '<div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">' +
+                                        '<span style="font-weight:700; font-size:0.95rem; color:var(--ink);">' + esc(safeName) + '</span>' +
+                                        '<span style="font-family:var(--mono); font-size:0.76rem; color:var(--teal-deep);">@' + esc(u.username) + '</span>' +
+                                        renderRoleBadgeForUser(u.role) +
+                                        summaryHtml +
+                                    '</div>' +
+                                    '<div style="font-size:0.78rem; color:var(--muted); margin-top:0.2rem; display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">' +
+                                        '<span>' + esc(u.contact_info || '-') + '</span>' +
+                                        '<span>&bull;</span>' +
+                                        renderStarSvg(lvl.level, 5) +
+                                        '<span>' + (Number(u.total_points) || 0) + ' Poin</span>' +
+                                        '<span style="color:var(--teal-deep); font-weight:700; margin-left:0.2rem;">' + (isExpanded ? 'Tutup &#9652;' : 'Lisensi &#9662;') + '</span>' +
+                                    '</div>' +
                                 '</div>' +
-                                '<div style="font-size:0.78rem; color:var(--muted); margin-top:0.15rem;">' + esc(u.contact_info || '-') + '</div>' +
+                            '</button>' +
+                            '<div class="tw-account-row-actions">' +
+                                quickBtnsHtml +
+                                dropdownHtml +
                             '</div>' +
-                            '<div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">' +
-                                summaryHtml +
-                                '<span style="font-size:0.75rem; font-weight:700; color:var(--teal-deep); margin-left:0.25rem;">' + (isExpanded ? 'Tutup &#9652;' : 'Lihat &#9662;') + '</span>' +
-                            '</div>' +
-                        '</button>' +
+                        '</div>' +
                         detailHtml +
                     '</div>';
                 }).join('');
@@ -2620,24 +3810,26 @@
 
             document.getElementById('workspace-content').innerHTML =
                 '<div class="tw-stats-grid">' +
-                    '<div class="tw-stat-card"><div class="tw-stat-lbl">Pengguna</div><div class="tw-stat-val">' + users.length + '</div><div class="tw-stat-sub">Akun WanDrone</div></div>' +
-                    '<div class="tw-stat-card"><div class="tw-stat-lbl">Aktif</div><div class="tw-stat-val" style="color:var(--teal-deep);">' + activeSubs.length + '</div><div class="tw-stat-sub">Lisensi aktif</div></div>' +
-                    '<div class="tw-stat-card"><div class="tw-stat-lbl">Perangkat</div><div class="tw-stat-val">' + activeDevs.length + '</div><div class="tw-stat-sub">Terikat aktif</div></div>' +
-                    '<div class="tw-stat-card"><div class="tw-stat-lbl">Terkunci</div><div class="tw-stat-val" style="color:#991B1B;">' + lockedCount + '</div><div class="tw-stat-sub">Habis / Nonaktif</div></div>' +
+                    '<div class="tw-stat-card"><div class="tw-stat-lbl">Total Akun</div><div class="tw-stat-val">' + users.length + '</div><div class="tw-stat-sub">Forum &amp; Lisensi terpadu</div></div>' +
+                    '<div class="tw-stat-card"><div class="tw-stat-lbl">Berlisensi</div><div class="tw-stat-val" style="color:var(--teal-deep);">' + licensedUsersCount + '</div><div class="tw-stat-sub">Punya lisensi terikat</div></div>' +
+                    '<div class="tw-stat-card"><div class="tw-stat-lbl">Lisensi Aktif</div><div class="tw-stat-val">' + activeSubs.length + '</div><div class="tw-stat-sub">Berjalan saat ini</div></div>' +
+                    '<div class="tw-stat-card"><div class="tw-stat-lbl">Tim Admin</div><div class="tw-stat-val">' + adminCount + '</div><div class="tw-stat-sub">Owner / Super / Admin</div></div>' +
                 '</div>' +
 
                 '<div class="tw-toolbar">' +
-                    '<input type="search" class="form-control" placeholder="Cari pengguna, @username, kontak, atau kunci lisensi..." value="' + esc(filterUsersVal) + '" oninput="filterUsersVal=this.value; renderAdminUsers();"/>' +
-                    '<select class="form-select" onchange="filterUsersMode=this.value; renderAdminUsers();" aria-label="Filter pengguna dan lisensi">' +
-                        '<option value="all" ' + (filterUsersMode === 'all' ? 'selected' : '') + '>Semua Pengguna</option>' +
+                    '<input type="search" class="form-control" placeholder="Cari akun, @username, kontak, peran, atau kunci lisensi..." value="' + esc(filterUsersVal) + '" oninput="filterUsersVal=this.value; renderAdminUsers();"/>' +
+                    '<select class="form-select" onchange="filterUsersMode=this.value; renderAdminUsers();" aria-label="Filter akun dan lisensi">' +
+                        '<option value="all" ' + (filterUsersMode === 'all' ? 'selected' : '') + '>Semua Akun</option>' +
                         '<option value="licensed" ' + (filterUsersMode === 'licensed' ? 'selected' : '') + '>Sudah Berlisensi</option>' +
                         '<option value="active" ' + (filterUsersMode === 'active' ? 'selected' : '') + '>Lisensi Aktif</option>' +
                         '<option value="locked" ' + (filterUsersMode === 'locked' ? 'selected' : '') + '>Terkunci / Habis</option>' +
                         '<option value="unlicensed" ' + (filterUsersMode === 'unlicensed' ? 'selected' : '') + '>Belum Berlisensi</option>' +
+                        '<option value="admins" ' + (filterUsersMode === 'admins' ? 'selected' : '') + '>Admin &amp; Super Admin</option>' +
                         '<option value="unmatched" ' + (filterUsersMode === 'unmatched' ? 'selected' : '') + '>Lisensi Non-Akun (' + unmatchedAll.length + ')</option>' +
                     '</select>' +
                     '<button type="button" class="tw-btn tw-btn-sm" onclick="openCreateUserDialog()">+ Tambah Akun</button>' +
                     '<button type="button" class="tw-btn-2 tw-btn-sm" onclick="refreshAdminAllData()">Segarkan</button>' +
+                    '<a href="tanya-jawab.html?admin=1" class="tw-btn-2 tw-btn-sm">Moderasi Forum &rarr;</a>' +
                 '</div>' +
 
                 '<div class="tw-user-list">' + listHtml + '</div>' +
@@ -2698,7 +3890,7 @@
         }
 
         async function refreshUserOwnLicenses() {
-            if (!currentUser.authenticated || currentUser.isAdmin || !currentUser.password_plain) return;
+            if (!currentUser.authenticated || !currentUser.password_plain) return;
             const client = getSupabaseClient();
             if (!client) {
                 currentUser.serverSyncError = 'Server sedang tidak terhubung.';
@@ -3010,13 +4202,14 @@
                 renderLicensesWorkspace();
                 return;
             }
-            const isAdm = !!currentUser.isAdmin;
+            const isAdm = isAdminView();
             const allLics = isAdm ? getEvaluatedLicenses() : getCurrentUserLicenses();
             box.innerHTML = renderLicensesListHtml(allLics, isAdm);
         }
 
         function renderLicensesWorkspace() {
-            const isAdm = !!currentUser.isAdmin;
+            licensesSubTab = 'list';
+            const isAdm = isAdminView();
             const allLics = isAdm ? getEvaluatedLicenses() : getCurrentUserLicenses();
             const activeCount = allLics.filter(function (l) { return !l.is_locked; }).length;
             const lockedCount = allLics.filter(function (l) { return l.is_locked; }).length;
@@ -3080,6 +4273,7 @@
                 : '';
 
             document.getElementById('workspace-content').innerHTML =
+                renderLicensesSubTabsHtml(isAdm) +
                 serverBannerHtml +
                 statsHtml +
                 userCheckCardHtml +
@@ -3089,9 +4283,11 @@
         }
 
         function renderPortalDevices() {
+            licensesSubTab = 'devices';
             const lics = getCurrentUserLicenses();
             if (lics.length === 0) {
                 document.getElementById('workspace-content').innerHTML =
+                    renderLicensesSubTabsHtml(false) +
                     '<div class="tw-card">' +
                         '<h2 style="font-size:1.2rem; margin-bottom:0.35rem;">Perangkat Saya</h2>' +
                         '<p style="font-size:0.84rem; color:var(--slate); margin-bottom:0;">Belum ada perangkat terdaftar. Masuk di aplikasi WanDrone menggunakan akun ini untuk mengaktifkan perangkat secara otomatis, lalu cek status pada tab Lisensi di atas.</p>' +
@@ -3144,7 +4340,9 @@
                 '</div>';
             }).join('');
 
-            document.getElementById('workspace-content').innerHTML = blocksHtml;
+            document.getElementById('workspace-content').innerHTML =
+                renderLicensesSubTabsHtml(false) +
+                blocksHtml;
         }
 
         // ====================================================================
@@ -4006,6 +5204,845 @@
             }
         }
 
+        // ====================================================================
+        // DASHBOARD PROFIL & ATUR AKUN WANDRONE (#user-dashboard-modal)
+        // ====================================================================
+        function populateChecklistGrid(gridElementId, items, selectedItems) {
+            const container = document.getElementById(gridElementId);
+            if (!container) return;
+            const selSet = new Set(Array.isArray(selectedItems) ? selectedItems : []);
+            container.innerHTML = items.map(function (item, idx) {
+                const isChecked = selSet.has(item);
+                const inputId = gridElementId + '-item-' + idx;
+                return '<label class="tw-check-chip ' + (isChecked ? 'is-checked' : '') + '" for="' + inputId + '">' +
+                    '<input type="checkbox" id="' + inputId + '" value="' + esc(item) + '" ' + (isChecked ? 'checked' : '') + ' onchange="this.parentElement.classList.toggle(\'is-checked\', this.checked)"/>' +
+                    '<span>' + esc(item) + '</span>' +
+                '</label>';
+            }).join('');
+        }
+
+        function getSelectedChecklistValues(gridElementId) {
+            const container = document.getElementById(gridElementId);
+            if (!container) return [];
+            const checked = container.querySelectorAll('input[type="checkbox"]:checked');
+            return Array.from(checked).map(function (c) { return c.value; });
+        }
+
+        function updateAvatarPreview(avatarUrl) {
+            const wrap = document.getElementById('edit-avatar-preview-wrap');
+            if (!wrap) return;
+            const name = currentUser.full_name || currentUser.username || 'Pilot';
+            wrap.innerHTML = renderUserAvatar(avatarUrl, name, currentUser.username, 68);
+        }
+
+        function renderPresetAvatarButtons() {
+            const container = document.getElementById('edit-avatar-presets');
+            if (!container) return;
+            container.innerHTML = PRESET_AVATARS.map(function (p, idx) {
+                const isSel = pendingAvatarDataUrl === p.dataUrl;
+                return '<button type="button" class="preset-avatar-btn ' + (isSel ? 'is-selected' : '') + '" onclick="selectPresetAvatar(' + idx + ')" title="' + esc(p.name) + '">' +
+                    '<img src="' + p.dataUrl + '" alt="' + esc(p.name) + '"/>' +
+                '</button>';
+            }).join('');
+        }
+
+        function selectPresetAvatar(index) {
+            if (PRESET_AVATARS[index]) {
+                pendingAvatarDataUrl = PRESET_AVATARS[index].dataUrl;
+                updateAvatarPreview(pendingAvatarDataUrl);
+                renderPresetAvatarButtons();
+            }
+        }
+
+        function resetToInitialAvatar() {
+            pendingAvatarDataUrl = '';
+            updateAvatarPreview('');
+            renderPresetAvatarButtons();
+        }
+
+        function handleAvatarFileSelect(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showToast('Silakan pilih file gambar (JPG, PNG, atau WebP).');
+                return;
+            }
+            if (file.size > 8 * 1024 * 1024) {
+                showToast('Ukuran file maksimal 8MB.');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 128;
+                    canvas.height = 128;
+                    const ctx = canvas.getContext('2d');
+                    const minDim = Math.min(img.width, img.height);
+                    const sx = (img.width - minDim) / 2;
+                    const sy = (img.height - minDim) / 2;
+                    ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, 128, 128);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                    pendingAvatarDataUrl = dataUrl;
+                    updateAvatarPreview(dataUrl);
+                    renderPresetAvatarButtons();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function openUserProfileModal(initialTab) {
+            if (!currentUser.authenticated) {
+                showToast('Silakan masuk ke Akun WanDrone terlebih dahulu.');
+                return;
+            }
+            const modal = document.getElementById('user-dashboard-modal');
+            if (!modal) return;
+
+            const dashAdminBtn = document.getElementById('dash-btn-open-admin');
+            if (dashAdminBtn) {
+                dashAdminBtn.style.display = currentUser.isAdmin ? 'inline-flex' : 'none';
+            }
+            const editPointsBtn = document.getElementById('dash-btn-edit-points');
+            if (editPointsBtn) {
+                editPointsBtn.style.display = isSuperAdminActive() ? 'inline-flex' : 'none';
+            }
+
+            const lvl = getLevelInfo(currentUser.total_points);
+            const mainAvatarSlot = document.getElementById('dash-avatar-main-wrap');
+            if (mainAvatarSlot) {
+                mainAvatarSlot.innerHTML = renderUserAvatar(currentUser.avatar_url, currentUser.full_name, currentUser.username, 60);
+            }
+
+            pendingAvatarDataUrl = currentUser.avatar_url || null;
+            updateAvatarPreview(pendingAvatarDataUrl);
+            renderPresetAvatarButtons();
+
+            document.getElementById('dash-fullname').textContent = currentUser.full_name || currentUser.username;
+            document.getElementById('dash-username').textContent = '@' + currentUser.username;
+            document.getElementById('dash-star-badges').innerHTML = renderStarSvg(lvl.level, 5);
+            document.getElementById('dash-level-title').textContent = 'Level ' + lvl.level + ' - ' + lvl.title;
+            document.getElementById('dash-total-points-badge').textContent = (Number(currentUser.total_points) || 0) + ' Poin';
+
+            const roleBadge = document.getElementById('dash-role-badge');
+            if (roleBadge) {
+                roleBadge.style.display = 'inline-flex';
+                if (isOwnerUsername(currentUser.username)) {
+                    roleBadge.style.background = '#EFF6FF';
+                    roleBadge.style.color = '#1E40AF';
+                    roleBadge.style.border = '1px solid #BFDBFE';
+                    roleBadge.textContent = 'Status: Akun Utama';
+                } else if (currentUser.role === 'superadmin') {
+                    roleBadge.style.background = '#FEF3C7';
+                    roleBadge.style.color = '#92400E';
+                    roleBadge.style.border = '1px solid #F59E0B';
+                    roleBadge.textContent = 'Status: Super Admin';
+                } else if (currentUser.role === 'admin') {
+                    roleBadge.style.background = '#E6FBF7';
+                    roleBadge.style.color = 'var(--teal-deep)';
+                    roleBadge.style.border = '1px solid var(--teal-hover)';
+                    roleBadge.textContent = 'Status: Admin';
+                } else {
+                    roleBadge.style.background = '#F8FAFC';
+                    roleBadge.style.color = 'var(--slate)';
+                    roleBadge.style.border = '1px solid var(--line)';
+                    roleBadge.textContent = 'Status: Pilot Komunitas';
+                }
+            }
+
+            const myLicsCount = isAdminView()
+                ? findLicensesForUser(currentUser).length
+                : getCurrentUserLicenses().length;
+            document.getElementById('dash-stat-points').textContent = Number(currentUser.total_points) || 0;
+            document.getElementById('dash-stat-comments').textContent = Number(currentUser.comments_count) || 0;
+            document.getElementById('dash-stat-licenses').textContent = myLicsCount;
+
+            const progressLabel = document.getElementById('dash-progress-label');
+            const progressBar = document.getElementById('dash-progress-bar');
+            const pts = Number(currentUser.total_points) || 0;
+            if (lvl.next) {
+                const span = lvl.next - lvl.min;
+                const currentInLevel = pts - lvl.min;
+                const pct = Math.min(100, Math.max(5, Math.round((currentInLevel / span) * 100)));
+                progressLabel.textContent = pts + ' / ' + lvl.next + ' Poin (' + pct + '%) • Kurang ' + (lvl.next - pts) + ' poin lagi ke Level ' + (lvl.level + 1);
+                progressBar.style.width = pct + '%';
+            } else {
+                progressLabel.textContent = pts + ' Poin • Tingkat Tertinggi Tercapai (Legenda)';
+                progressBar.style.width = '100%';
+            }
+
+            const devSummary = document.getElementById('dash-devices-summary');
+            const remotes = Array.isArray(currentUser.remotes) ? currentUser.remotes : [];
+            const drones = Array.isArray(currentUser.drones) ? currentUser.drones : [];
+            const allGear = remotes.concat(drones);
+            devSummary.innerHTML = allGear.length
+                ? allGear.map(function (g) { return '<span class="tw-chip" style="font-size:0.7rem;">' + esc(g) + '</span>'; }).join('')
+                : '<span style="font-size:0.75rem; color:var(--slate); font-style:italic;">Belum ada remote / drone yang dipilih.</span>';
+
+            document.getElementById('edit-fullname').value = currentUser.full_name || '';
+            document.getElementById('edit-contact').value = currentUser.contact_info || '';
+            document.getElementById('edit-username').value = '';
+            document.getElementById('edit-newpass').value = '';
+            document.getElementById('edit-curpass').value = '';
+            const editAlert = document.getElementById('edit-profile-alert');
+            if (editAlert) {
+                editAlert.style.display = 'none';
+                editAlert.textContent = '';
+                editAlert.classList.remove('is-info');
+            }
+
+            populateChecklistGrid('edit-remotes-grid', AVAILABLE_REMOTES, remotes);
+            populateChecklistGrid('edit-drones-grid', AVAILABLE_DRONES, drones);
+
+            switchUserDashboardTab(initialTab || 'profile');
+            modal.classList.add('is-open');
+            const scrollBody = modal.querySelector('.tw-fs-body');
+            if (scrollBody) scrollBody.scrollTop = 0;
+        }
+
+        function closeUserProfileModal() {
+            const modal = document.getElementById('user-dashboard-modal');
+            if (modal) modal.classList.remove('is-open');
+        }
+
+        function switchUserDashboardTab(tab) {
+            const btnProfile = document.getElementById('user-tab-btn-profile');
+            const btnActivity = document.getElementById('user-tab-btn-activity');
+            const paneProfile = document.getElementById('user-pane-profile');
+            const paneActivity = document.getElementById('user-pane-activity');
+            const isProfile = tab !== 'activity';
+            if (btnProfile) {
+                btnProfile.classList.toggle('is-active', isProfile);
+                btnProfile.setAttribute('aria-selected', isProfile ? 'true' : 'false');
+            }
+            if (btnActivity) {
+                btnActivity.classList.toggle('is-active', !isProfile);
+                btnActivity.setAttribute('aria-selected', isProfile ? 'false' : 'true');
+            }
+            if (paneProfile) paneProfile.style.display = isProfile ? 'block' : 'none';
+            if (paneActivity) paneActivity.style.display = isProfile ? 'none' : 'block';
+            if (!isProfile) loadUserActivityList();
+        }
+
+        function handleDashboardEditPoints() {
+            if (!currentUser.authenticated || !isSuperAdminActive()) return;
+            const numId = /^\d+$/.test(String(currentUser.id || '')) ? Number(currentUser.id) : 0;
+            if (!numId) {
+                showToast('ID akun Forum belum tersedia untuk edit poin.');
+                return;
+            }
+            openAdminAdjustPointsModal(numId, currentUser.username, currentUser.total_points || 0);
+        }
+
+        async function handleUpdateUserProfile(e) {
+            e.preventDefault();
+            const client = getSupabaseClient();
+            if (!currentUser.authenticated || !client) return;
+
+            const nameInput = document.getElementById('edit-fullname');
+            const contactInput = document.getElementById('edit-contact');
+            const newUserInput = document.getElementById('edit-username');
+            const newPassInput = document.getElementById('edit-newpass');
+            const curPassInput = document.getElementById('edit-curpass');
+            const alertBox = document.getElementById('edit-profile-alert');
+            const btn = document.getElementById('btn-save-profile');
+
+            const fullName = nameInput ? nameInput.value.trim() : '';
+            const contact = contactInput ? contactInput.value.trim() : '';
+            const newU = newUserInput ? newUserInput.value.trim() : '';
+            const newP = newPassInput ? newPassInput.value.trim() : '';
+            const curP = curPassInput ? curPassInput.value : '';
+            const remotes = getSelectedChecklistValues('edit-remotes-grid');
+            const drones = getSelectedChecklistValues('edit-drones-grid');
+
+            const showEditAlert = function (msg, isOk) {
+                if (!alertBox) return;
+                alertBox.textContent = msg || '';
+                alertBox.classList.toggle('is-info', !!isOk);
+                alertBox.style.display = msg ? 'block' : 'none';
+            };
+
+            if (!curP) {
+                showEditAlert('Kata sandi saat ini wajib diisi untuk menyimpan perubahan.', false);
+                if (curPassInput) curPassInput.focus();
+                return;
+            }
+            if (!currentUser.id) {
+                showEditAlert('Profil ini belum memiliki ID akun Forum. Keluar lalu masuk kembali dengan akun WanDrone.', false);
+                return;
+            }
+
+            if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
+            showEditAlert('');
+
+            const avatarToSend = pendingAvatarDataUrl === undefined ? (currentUser.avatar_url || null) : (pendingAvatarDataUrl || null);
+
+            try {
+                const { data, error } = await client.rpc('user_update_profile', {
+                    p_user_id: currentUser.id,
+                    p_password_check: curP,
+                    p_new_username: newU || null,
+                    p_new_password: newP || null,
+                    p_name: fullName,
+                    p_contact: contact,
+                    p_remotes: remotes,
+                    p_drones: drones,
+                    p_avatar_url: avatarToSend
+                });
+
+                if (error || !data) {
+                    showEditAlert((error && error.message) || 'Gagal menyimpan perubahan profil.', false);
+                    return;
+                }
+
+                const updated = normalizeProfilePayload(data) || {};
+                const finalPass = newP || curP;
+                persistProfileSession(updated, finalPass);
+
+                currentUser.username = String(updated.username || currentUser.username).trim();
+                currentUser.full_name = updated.full_name || fullName || currentUser.username;
+                currentUser.contact_info = updated.contact_info || contact;
+                currentUser.password_plain = finalPass;
+                currentUser.avatar_url = updated.avatar_url !== undefined ? updated.avatar_url : avatarToSend;
+                currentUser.remotes = Array.isArray(updated.remotes) ? updated.remotes : remotes;
+                currentUser.drones = Array.isArray(updated.drones) ? updated.drones : drones;
+                if (updated.total_points !== undefined) currentUser.total_points = Number(updated.total_points);
+
+                if (currentUser.isAdmin) {
+                    await syncAdminDatabaseFromSupabase();
+                } else {
+                    await loadUserOwnLicensesFromServer();
+                }
+                updateHeaderForAuth(true);
+                updateTabCounts();
+                switchSection(currentSection);
+
+                if (curPassInput) curPassInput.value = '';
+                if (newPassInput) newPassInput.value = '';
+                if (newUserInput) newUserInput.value = '';
+
+                openUserProfileModal('profile');
+                const freshAlert = document.getElementById('edit-profile-alert');
+                if (freshAlert) {
+                    freshAlert.textContent = 'Profil & kredensial berhasil diperbarui dan tersinkron ke Forum & Lisensi!';
+                    freshAlert.classList.add('is-info');
+                    freshAlert.style.display = 'block';
+                }
+                showToast('Profil Akun WanDrone diperbarui.');
+            } catch (err) {
+                showEditAlert((err && err.message) || 'Terjadi kesalahan sistem.', false);
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = 'Simpan Perubahan Profil'; }
+            }
+        }
+
+        async function loadUserActivityList() {
+            const container = document.getElementById('user-activity-list');
+            const client = getSupabaseClient();
+            if (!container || !currentUser.authenticated || !client) return;
+            if (!currentUser.id) {
+                container.innerHTML = '<div style="color:var(--slate); font-size:0.84rem; text-align:center; padding:1.25rem;">Riwayat forum tidak tersedia untuk akun ini.</div>';
+                return;
+            }
+            container.innerHTML = '<div style="color:var(--slate); font-size:0.875rem; text-align:center; padding:1.5rem;">Memuat riwayat kontribusi Forum...</div>';
+
+            try {
+                const { data, error } = await client.rpc('get_user_contributions', {
+                    p_user_id: currentUser.id
+                });
+                if (error || !Array.isArray(data) || data.length === 0) {
+                    container.innerHTML =
+                        '<div style="background:#F8FAFC; border:1px dashed var(--line); border-radius:10px; padding:1.6rem; text-align:center; color:var(--slate);">' +
+                            '<p style="margin-bottom:0.35rem; font-weight:600; color:var(--ink);">Belum ada riwayat tanggapan di Forum.</p>' +
+                            '<p style="font-size:0.8125rem; margin-bottom:0.85rem;">Mulailah berbagi solusi di Forum Tanya Jawab untuk mengumpulkan poin reputasi!</p>' +
+                            '<a href="tanya-jawab.html" class="tw-btn tw-btn-sm tw-pill">Kunjungi Forum &rarr;</a>' +
+                        '</div>';
+                    return;
+                }
+                container.innerHTML = data.map(function (item) {
+                    const dateStr = item.created_at ? new Date(item.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-';
+                    const qTitle = item.question_title || 'Topik Diskusi Forum';
+                    return '<div class="tw-activity-card">' +
+                        '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;">' +
+                            '<strong style="color:var(--ink); font-size:0.95rem; font-family:var(--display); line-height:1.3;">' + esc(qTitle) + '</strong>' +
+                            '<span style="font-size:0.72rem; color:#64748B;">' + esc(dateStr) + '</span>' +
+                        '</div>' +
+                        '<div style="background:#F0FDF9; border:1px solid rgba(45,212,191,0.4); border-left:3px solid var(--teal-deep); border-radius:10px; padding:0.65rem 0.85rem; margin-bottom:0.6rem;">' +
+                            '<div style="font-size:0.7rem; font-weight:700; color:var(--teal-deep); text-transform:uppercase; margin-bottom:0.2rem;">Balasan Anda</div>' +
+                            '<div style="font-size:0.86rem; color:var(--ink); line-height:1.5; white-space:pre-wrap;">' + esc(item.comment_text || '') + '</div>' +
+                        '</div>' +
+                        '<div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">' +
+                            '<span style="font-family:var(--mono); font-weight:700; color:var(--teal-deep); font-size:0.76rem;">' + (item.helpful_votes || 0) + ' Terbantu &bull; +' + (5 + (item.helpful_votes || 0) * 10) + ' Poin</span>' +
+                            '<a href="tanya-jawab.html?post=' + encodeURIComponent(String(item.question_id)) + '" class="tw-btn tw-btn-sm tw-pill">Lihat di Forum &rarr;</a>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+            } catch (_) {
+                container.innerHTML = '<div style="color:#991B1B; font-size:0.82rem;">Gagal memuat riwayat aktivitas Forum.</div>';
+            }
+        }
+
+        // ====================================================================
+        // ADMIN: KELOLA AKUN PENGGUNA & ADMIN (RESET SANDI, POIN, ROLE, HAPUS)
+        // ====================================================================
+        function generateRandomResetPass() {
+            const chars = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$';
+            let pass = 'Pilot';
+            for (let i = 0; i < 4; i++) {
+                pass += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            pass += '2026';
+            const input = document.getElementById('reset-new-password');
+            if (input) input.value = pass;
+        }
+
+        function openAdminResetPassModal(type, targetId, username, displayName) {
+            if (!currentUser.authenticated || !currentUser.isAdmin) {
+                showToast('Akses ditolak.');
+                return;
+            }
+            const isOwner = isOwnerAccountActive();
+            const isSuper = isSuperAdminActive();
+            if (isOwnerUsername(username) && !isOwner) {
+                showToast('Akun Utama dilindungi penuh.');
+                return;
+            }
+            const isSelfTarget = String(username || '').toLowerCase() === String(currentUser.username || '').toLowerCase();
+            if (type === 'admin') {
+                const targetAdm = getCombinedAccountsList().find(function (u) {
+                    return String(u.username || '').toLowerCase() === String(username || '').toLowerCase();
+                });
+                const isTargetSuper = targetAdm && targetAdm.role === 'superadmin';
+                if (isTargetSuper && !isOwner && !isSelfTarget) {
+                    showToast('Hanya Akun Utama yang dapat mereset sandi Super Admin lain.');
+                    return;
+                }
+                if (!isSuper && !isSelfTarget) {
+                    showToast('Admin hanya dapat mereset sandi akun sendiri atau pengguna biasa.');
+                    return;
+                }
+            }
+
+            document.getElementById('reset-target-type').value = type;
+            document.getElementById('reset-target-id').value = targetId;
+            document.getElementById('reset-modal-title').textContent = type === 'admin' ? 'Reset Sandi Admin' : 'Reset Sandi Akun';
+            document.getElementById('reset-modal-subtitle').textContent = 'Atur kata sandi baru untuk ' + (displayName || username) + ' (@' + username + ')';
+            const alertBox = document.getElementById('reset-modal-alert');
+            if (alertBox) { alertBox.style.display = 'none'; alertBox.textContent = ''; alertBox.classList.remove('is-info'); }
+            generateRandomResetPass();
+            document.getElementById('admin-reset-pass-dialog').showModal();
+        }
+
+        async function submitAdminResetPassword(e) {
+            e.preventDefault();
+            const client = getSupabaseClient();
+            if (!currentUser.authenticated || !currentUser.isAdmin || !client) return;
+            const type = document.getElementById('reset-target-type').value;
+            const targetId = Number(document.getElementById('reset-target-id').value);
+            const newPass = document.getElementById('reset-new-password').value.trim();
+            const alertBox = document.getElementById('reset-modal-alert');
+            const btn = document.getElementById('btn-submit-reset-pass');
+            if (!targetId || newPass.length < 6) return;
+
+            const showRstAlert = function (msg, isOk) {
+                if (!alertBox) return;
+                alertBox.textContent = msg || '';
+                alertBox.classList.toggle('is-info', !!isOk);
+                alertBox.style.display = msg ? 'block' : 'none';
+            };
+            if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
+            showRstAlert('');
+
+            try {
+                let res;
+                let resetUsername = '';
+                if (type === 'admin') {
+                    const matchedAdm = (legacyAdminAccountsList || []).find(function (a) { return Number(a.id) === targetId; });
+                    resetUsername = matchedAdm ? matchedAdm.username : '';
+                    res = await client.rpc('admin_reset_admin_password', {
+                        admin_user: currentUser.username,
+                        admin_pass: currentUser.password_plain,
+                        target_admin_id: targetId,
+                        new_password: newPass
+                    });
+                    if (!res.error && resetUsername) {
+                        const matchedForum = (forumAccountsList || []).find(function (u) {
+                            return String(u.username || '').toLowerCase() === String(resetUsername).toLowerCase();
+                        });
+                        if (matchedForum && matchedForum.id) {
+                            try {
+                                await client.rpc('admin_reset_user_password', {
+                                    admin_user: currentUser.username,
+                                    admin_pass: currentUser.password_plain,
+                                    target_user_id: matchedForum.id,
+                                    new_password: newPass
+                                });
+                            } catch (_) {}
+                        }
+                    }
+                } else {
+                    const matchedPilot = (forumAccountsList || []).find(function (u) { return Number(u.id) === targetId; });
+                    resetUsername = matchedPilot ? matchedPilot.username : '';
+                    res = await client.rpc('admin_reset_user_password', {
+                        admin_user: currentUser.username,
+                        admin_pass: currentUser.password_plain,
+                        target_user_id: targetId,
+                        new_password: newPass
+                    });
+                    if (!res.error && resetUsername) {
+                        const matchedAdmin = (legacyAdminAccountsList || []).find(function (a) {
+                            return String(a.username || '').toLowerCase() === String(resetUsername).toLowerCase();
+                        });
+                        if (matchedAdmin && matchedAdmin.id) {
+                            try {
+                                await client.rpc('admin_reset_admin_password', {
+                                    admin_user: currentUser.username,
+                                    admin_pass: currentUser.password_plain,
+                                    target_admin_id: matchedAdmin.id,
+                                    new_password: newPass
+                                });
+                            } catch (_) {}
+                        }
+                    }
+                }
+
+                if (res.error) {
+                    showRstAlert(res.error.message || 'Gagal mereset kata sandi.', false);
+                    return;
+                }
+
+                if (resetUsername && String(currentUser.username || '').toLowerCase() === String(resetUsername).toLowerCase()) {
+                    currentUser.password_plain = newPass;
+                    persistProfileSession({
+                        id: currentUser.id,
+                        username: currentUser.username,
+                        full_name: currentUser.full_name,
+                        contact_info: currentUser.contact_info,
+                        role: currentUser.role,
+                        avatar_url: currentUser.avatar_url,
+                        total_points: currentUser.total_points,
+                        remotes: currentUser.remotes,
+                        drones: currentUser.drones
+                    }, newPass);
+                }
+
+                showRstAlert('Sandi baru tersimpan: ' + newPass, true);
+                await syncAdminDatabaseFromSupabase();
+                setTimeout(function () {
+                    document.getElementById('admin-reset-pass-dialog').close();
+                    if (currentSection === 'accounts') renderAdminUsers();
+                }, 1400);
+            } catch (err) {
+                showRstAlert((err && err.message) || 'Terjadi kesalahan server.', false);
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = 'Simpan Kata Sandi'; }
+            }
+        }
+
+        function openAdminAdjustPointsModal(userId, username, currentPoints) {
+            if (!isSuperAdminActive()) {
+                showToast('Hak akses edit poin hanya untuk Akun Utama & Super Admin.');
+                return;
+            }
+            if (isOwnerUsername(username) && !isOwnerAccountActive()) {
+                showToast('Poin Akun Utama dilindungi.');
+                return;
+            }
+            document.getElementById('adjust-points-user-id').value = userId;
+            document.getElementById('points-modal-subtitle').textContent = 'Sesuaikan poin reputasi Forum untuk @' + username;
+            document.getElementById('adjust-points-input').value = Number(currentPoints) || 0;
+            const alertBox = document.getElementById('adjust-points-alert');
+            if (alertBox) { alertBox.style.display = 'none'; alertBox.textContent = ''; alertBox.classList.remove('is-info'); }
+            document.getElementById('admin-adjust-points-dialog').showModal();
+        }
+
+        async function submitAdminAdjustPoints(e) {
+            e.preventDefault();
+            const client = getSupabaseClient();
+            if (!isSuperAdminActive() || !client) return;
+            const userId = Number(document.getElementById('adjust-points-user-id').value);
+            const newPoints = Number(document.getElementById('adjust-points-input').value);
+            const alertBox = document.getElementById('adjust-points-alert');
+            const btn = document.getElementById('btn-submit-adjust-points');
+            if (!userId || isNaN(newPoints)) return;
+
+            const showPtsAlert = function (msg, isOk) {
+                if (!alertBox) return;
+                alertBox.textContent = msg || '';
+                alertBox.classList.toggle('is-info', !!isOk);
+                alertBox.style.display = msg ? 'block' : 'none';
+            };
+            if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
+            showPtsAlert('');
+
+            try {
+                const { data, error } = await client.rpc('admin_adjust_user_points', {
+                    admin_user: currentUser.username,
+                    admin_pass: currentUser.password_plain,
+                    target_user_id: userId,
+                    new_points: newPoints
+                });
+                if (error) {
+                    showPtsAlert(error.message || 'Gagal mengubah poin.', false);
+                    return;
+                }
+                const updatedStar = (data && data.star_level !== undefined) ? Number(data.star_level) : getLevelInfo(newPoints).level;
+                if (Number(currentUser.id) === userId) {
+                    currentUser.total_points = newPoints;
+                    currentUser.star_level = updatedStar;
+                    persistProfileSession(Object.assign({}, currentUser), currentUser.password_plain);
+                    updateHeaderForAuth(true);
+                    const pBadge = document.getElementById('dash-total-points-badge');
+                    const pStat = document.getElementById('dash-stat-points');
+                    if (pBadge) pBadge.textContent = newPoints + ' Poin';
+                    if (pStat) pStat.textContent = newPoints;
+                }
+                await syncAdminDatabaseFromSupabase();
+                if (currentSection === 'accounts') renderAdminUsers();
+                showPtsAlert('Poin diperbarui menjadi ' + newPoints + ' (Level ' + updatedStar + ').', true);
+                setTimeout(function () {
+                    document.getElementById('admin-adjust-points-dialog').close();
+                }, 900);
+            } catch (err) {
+                showPtsAlert((err && err.message) || 'Terjadi kesalahan.', false);
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = 'Simpan Poin'; }
+            }
+        }
+
+        function openAdminPromoteModal(userId, username, fullName) {
+            if (!isSuperAdminActive()) {
+                showToast('Hanya Akun Utama / Super Admin yang dapat mengangkat Admin.');
+                return;
+            }
+            document.getElementById('promote-target-user-id').value = userId;
+            document.getElementById('promote-pilot-name').textContent = fullName || username;
+            document.getElementById('promote-pilot-username').textContent = '@' + username;
+            const alertBox = document.getElementById('promote-modal-alert');
+            if (alertBox) { alertBox.style.display = 'none'; alertBox.textContent = ''; alertBox.classList.remove('is-info'); }
+            document.getElementById('admin-promote-dialog').showModal();
+        }
+
+        async function submitAdminPromoteUser(e) {
+            e.preventDefault();
+            const client = getSupabaseClient();
+            if (!isSuperAdminActive() || !client) return;
+            const targetUserId = Number(document.getElementById('promote-target-user-id').value);
+            const alertBox = document.getElementById('promote-modal-alert');
+            const btn = document.getElementById('btn-submit-promote');
+            if (!targetUserId) return;
+
+            const showPrmAlert = function (msg, isOk) {
+                if (!alertBox) return;
+                alertBox.textContent = msg || '';
+                alertBox.classList.toggle('is-info', !!isOk);
+                alertBox.style.display = msg ? 'block' : 'none';
+            };
+            if (btn) { btn.disabled = true; btn.textContent = 'Memproses...'; }
+            showPrmAlert('');
+
+            try {
+                const { data, error } = await client.rpc('admin_promote_user_to_admin', {
+                    admin_user: currentUser.username,
+                    admin_pass: currentUser.password_plain,
+                    target_user_id: targetUserId,
+                    custom_password: null
+                });
+                if (error || (data && !data.success)) {
+                    showPrmAlert((data && data.message) || (error && error.message) || 'Gagal menjadikan admin.', false);
+                    return;
+                }
+                showPrmAlert((data && data.message) || 'Pengguna berhasil dijadikan Admin.', true);
+                await syncAdminDatabaseFromSupabase();
+                updateTabCounts();
+                if (currentSection === 'accounts') renderAdminUsers();
+                setTimeout(function () {
+                    document.getElementById('admin-promote-dialog').close();
+                }, 1100);
+            } catch (err) {
+                showPrmAlert((err && err.message) || 'Terjadi kesalahan.', false);
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = '+ Konfirmasi Jadikan Admin'; }
+            }
+        }
+
+        async function handleDemoteUserFromAdmin(targetUsername) {
+            const client = getSupabaseClient();
+            if (!isSuperAdminActive() || !client) {
+                showToast('Hanya Akun Utama / Super Admin yang dapat mencabut akses admin.');
+                return;
+            }
+            if (isOwnerUsername(targetUsername)) {
+                showToast('Akun Utama dilindungi penuh.');
+                return;
+            }
+            if (!confirm('Cabut akses Admin untuk @' + targetUsername + '? Akun pengguna miliknya tetap aman.')) return;
+            try {
+                const { data, error } = await client.rpc('admin_demote_user_from_admin', {
+                    admin_user: currentUser.username,
+                    admin_pass: currentUser.password_plain,
+                    target_username: targetUsername
+                });
+                if (!error && data && data.success) {
+                    await syncAdminDatabaseFromSupabase();
+                    updateTabCounts();
+                    if (currentSection === 'accounts') renderAdminUsers();
+                    showToast('Akses admin @' + targetUsername + ' dicabut.');
+                } else {
+                    showToast((data && data.message) || (error && error.message) || 'Gagal mencabut akses admin.');
+                }
+            } catch (err) {
+                showToast((err && err.message) || 'Terjadi kesalahan.');
+            }
+        }
+
+        function openAdminPromoteSuperModal(userId, username, fullName) {
+            if (!isOwnerAccountActive()) {
+                showToast('Hanya Akun Utama yang dapat menunjuk Super Admin.');
+                return;
+            }
+            if (isOwnerUsername(username)) return;
+            document.getElementById('promote-super-target-user-id').value = userId;
+            document.getElementById('promote-super-pilot-name').textContent = fullName || username;
+            document.getElementById('promote-super-pilot-username').textContent = '@' + username;
+            const alertBox = document.getElementById('promote-super-modal-alert');
+            if (alertBox) { alertBox.style.display = 'none'; alertBox.textContent = ''; alertBox.classList.remove('is-info'); }
+            document.getElementById('admin-promote-superadmin-dialog').showModal();
+        }
+
+        async function submitAdminPromoteSuperAdmin(e) {
+            e.preventDefault();
+            const client = getSupabaseClient();
+            if (!isOwnerAccountActive() || !client) return;
+            const targetUserId = Number(document.getElementById('promote-super-target-user-id').value);
+            const rawUsername = (document.getElementById('promote-super-pilot-username').textContent || '').replace(/^@/, '').trim();
+            const alertBox = document.getElementById('promote-super-modal-alert');
+            const btn = document.getElementById('btn-submit-promote-super');
+            if (!targetUserId) return;
+
+            const showSupAlert = function (msg, isOk) {
+                if (!alertBox) return;
+                alertBox.textContent = msg || '';
+                alertBox.classList.toggle('is-info', !!isOk);
+                alertBox.style.display = msg ? 'block' : 'none';
+            };
+            if (btn) { btn.disabled = true; btn.textContent = 'Memproses...'; }
+            showSupAlert('');
+
+            try {
+                const { data, error } = await client.rpc('admin_promote_user_to_superadmin', {
+                    admin_user: currentUser.username,
+                    admin_pass: currentUser.password_plain,
+                    target_user_id: targetUserId
+                });
+                if (error || (data && !data.success)) {
+                    const msg = (data && data.message) || (error && error.message) || 'Gagal menunjuk Super Admin.';
+                    if (/admin_promote_user_to_superadmin|404|PGRST202|does not exist/i.test(msg)) {
+                        try {
+                            await client.rpc('admin_promote_user_to_admin', {
+                                admin_user: currentUser.username,
+                                admin_pass: currentUser.password_plain,
+                                target_user_id: targetUserId,
+                                custom_password: null
+                            });
+                        } catch (_) {}
+                        if (rawUsername) addAppointedSuperAdminLocal(rawUsername);
+                    } else {
+                        showSupAlert(msg, false);
+                        return;
+                    }
+                } else if (rawUsername) {
+                    addAppointedSuperAdminLocal(rawUsername);
+                }
+                showSupAlert((data && data.message) || ('Akun @' + rawUsername + ' ditunjuk sebagai Super Admin.'), true);
+                await syncAdminDatabaseFromSupabase();
+                updateTabCounts();
+                if (currentSection === 'accounts') renderAdminUsers();
+                setTimeout(function () {
+                    document.getElementById('admin-promote-superadmin-dialog').close();
+                }, 1100);
+            } catch (err) {
+                showSupAlert((err && err.message) || 'Terjadi kesalahan.', false);
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = '+ Konfirmasi Tunjuk Super Admin'; }
+            }
+        }
+
+        async function handleDemoteSuperAdmin(targetUsername, defaultRole) {
+            const client = getSupabaseClient();
+            if (!isOwnerAccountActive() || !client) {
+                showToast('Hanya Akun Utama yang dapat mencabut status Super Admin.');
+                return;
+            }
+            if (isOwnerUsername(targetUsername)) return;
+            if (!confirm('Cabut status Super Admin untuk @' + targetUsername + ' dan turunkan menjadi Admin biasa?')) return;
+
+            try {
+                removeAppointedSuperAdminLocal(targetUsername);
+                const { data, error } = await client.rpc('admin_demote_superadmin', {
+                    admin_user: currentUser.username,
+                    admin_pass: currentUser.password_plain,
+                    target_username: targetUsername,
+                    downgrade_to_role: defaultRole || 'admin'
+                });
+                if (!error && data && data.success) {
+                    await syncAdminDatabaseFromSupabase();
+                    updateTabCounts();
+                    if (currentSection === 'accounts') renderAdminUsers();
+                    showToast('Status Super Admin @' + targetUsername + ' dicabut.');
+                } else {
+                    showToast((data && data.message) || (error && error.message) || 'Gagal mencabut Super Admin.');
+                }
+            } catch (err) {
+                showToast((err && err.message) || 'Terjadi kesalahan.');
+            }
+        }
+
+        async function handleAdminDeleteAccount(targetUsername, targetFullName, isAdminTarget) {
+            const client = getSupabaseClient();
+            if (!currentUser.authenticated || !currentUser.isAdmin || !client) return;
+            if (isOwnerUsername(targetUsername)) {
+                showToast('Akun Utama dilindungi penuh dan tidak dapat dihapus.');
+                return;
+            }
+            const targetObj = getCombinedAccountsList().find(function (u) {
+                return String(u.username || '').toLowerCase() === String(targetUsername || '').toLowerCase();
+            });
+            if (targetObj && targetObj.role === 'superadmin' && !isOwnerAccountActive()) {
+                showToast('Hanya Akun Utama yang berhak menghapus Super Admin.');
+                return;
+            }
+            if (isAdminTarget && !isSuperAdminActive()) {
+                showToast('Hanya Akun Utama / Super Admin yang dapat menghapus akun Admin.');
+                return;
+            }
+            const cleanName = targetFullName || targetUsername;
+            if (!confirm('Yakin ingin menghapus akun ' + cleanName + ' (@' + targetUsername + ') dari sistem?')) return;
+
+            try {
+                const { data, error } = await client.rpc('admin_delete_account', {
+                    admin_user: currentUser.username,
+                    admin_pass: currentUser.password_plain,
+                    target_username: targetUsername
+                });
+                if (error) {
+                    showToast('Gagal menghapus akun: ' + error.message);
+                    return;
+                }
+                const lowerTarget = String(targetUsername).toLowerCase();
+                forumAccountsList = (forumAccountsList || []).filter(function (u) { return String(u.username || '').toLowerCase() !== lowerTarget; });
+                legacyAdminAccountsList = (legacyAdminAccountsList || []).filter(function (u) { return String(u.username || '').toLowerCase() !== lowerTarget; });
+                await syncAdminDatabaseFromSupabase();
+                updateTabCounts();
+                if (currentSection === 'accounts') renderAdminUsers();
+                showToast((data && data.message) || ('Akun @' + targetUsername + ' dihapus.'));
+            } catch (err) {
+                showToast((err && err.message) || 'Kendala saat menghapus akun.');
+            }
+        }
+
         function readStoredCredentialsForBoot() {
             let pUser = null;
             try {
@@ -4033,6 +6070,7 @@
             const stored = readStoredCredentialsForBoot();
             if (!stored || !stored.username) {
                 if (currentUser.authenticated) {
+                    closeUserProfileModal();
                     currentUser.authenticated = false;
                     currentUser.username = '';
                     currentUser.password_plain = '';
@@ -4042,10 +6080,13 @@
                 return;
             }
             if (!stored.password_plain) return;
-            const sameUser = currentUser.authenticated &&
+            const sameCredentials = currentUser.authenticated &&
                 currentUser.username.toLowerCase() === String(stored.username).toLowerCase() &&
-                currentUser.password_plain === stored.password_plain;
-            if (sameUser) return;
+                currentUser.password_plain === stored.password_plain &&
+                currentUser.full_name === (stored.full_name || stored.username) &&
+                currentUser.contact_info === (stored.contact_info || '') &&
+                (currentUser.avatar_url || '') === (stored.avatar_url || '');
+            if (sameCredentials) return;
 
             try {
                 const verified = await verifyPilotProfileCredentials(stored.username, stored.password_plain);
@@ -4059,7 +6100,7 @@
         }
 
         window.addEventListener('storage', function (e) {
-            if (e.key === PILOT_STORAGE_KEY || e.key === 'wan_appointed_superadmins_v1' || e.key === null) {
+            if (e.key === PILOT_STORAGE_KEY || e.key === APPOINTED_SUPERADMINS_KEY || e.key === null) {
                 syncConsoleSessionFromStorage();
             }
         });
@@ -4068,12 +6109,27 @@
             if (document.visibilityState === 'visible') syncConsoleSessionFromStorage();
         });
 
+        function getBootRouteOptions() {
+            const hash = String(window.location.hash || '').toLowerCase();
+            let params;
+            try { params = new URLSearchParams(window.location.search || ''); } catch (_) { params = null; }
+            const tabParam = params ? String(params.get('tab') || '').toLowerCase() : '';
+            const modeParam = params ? String(params.get('mode') || '').toLowerCase() : '';
+            const viewParam = params ? String(params.get('view') || '').toLowerCase() : '';
+            return {
+                initialSection: (tabParam === 'accounts' || tabParam === 'users' || tabParam === 'account') ? 'accounts' : 'licenses',
+                mode: modeParam === 'user' ? 'user' : (modeParam === 'admin' ? 'admin' : ''),
+                openProfile: viewParam === 'profile' || hash === '#profil' || hash === '#profile'
+            };
+        }
+
         (async function bootConsoleAuth() {
             ['auth-username', 'auth-password', 'reg-fullname', 'reg-contact', 'reg-username', 'reg-password'].forEach(function (id) {
                 const el = document.getElementById(id);
                 if (el) el.addEventListener('input', function () { showAuthAlert(''); });
             });
 
+            const routeOpts = getBootRouteOptions();
             const stored = readStoredCredentialsForBoot();
             if (stored && stored.username && stored.password_plain) {
                 const btn = document.getElementById('auth-submit');
@@ -4083,7 +6139,7 @@
                 }
                 try {
                     const verified = await verifyPilotProfileCredentials(stored.username, stored.password_plain);
-                    await enterAuthenticatedProfile(verified, stored.password_plain);
+                    await enterAuthenticatedProfile(verified, stored.password_plain, routeOpts);
                     return;
                 } catch (err) {
                     if (err && err.isAuthRejected) {
@@ -4093,8 +6149,7 @@
                         sessionStorage.removeItem('wandrone_admin_role');
                         showAuthAlert('Sesi Akun WanDrone berakhir. Silakan masuk ulang.');
                     } else {
-                        // Gangguan jaringan / CDN: tetap buka dari profil tersimpan tanpa menghapus sesi Forum
-                        await enterAuthenticatedProfile(stored, stored.password_plain);
+                        await enterAuthenticatedProfile(stored, stored.password_plain, routeOpts);
                         showToast('Mode offline: gagal menyinkronkan ke server.');
                         return;
                     }

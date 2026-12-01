@@ -406,44 +406,9 @@
             }
         }
 
-        const mobileSlot = document.getElementById('mobile-nav-drawer');
-        if (mobileSlot) {
-            const tabButtons = state.mode === 'admin'
-                ? [
-                    `<button type="button" class="mobile-nav-item ${state.adminTab === 'lisensi' ? 'is-active' : ''}" onclick="switchAdminTab('lisensi'); toggleMobileNav(false)">Kelola Lisensi</button>`,
-                    `<button type="button" class="mobile-nav-item ${state.adminTab === 'forum' ? 'is-active' : ''}" onclick="switchAdminTab('forum'); toggleMobileNav(false)">Moderasi Forum</button>`,
-                    `<button type="button" class="mobile-nav-item ${state.adminTab === 'akun' ? 'is-active' : ''}" onclick="switchAdminTab('akun'); toggleMobileNav(false)">Kelola Akun</button>`,
-                    isSup ? `<button type="button" class="mobile-nav-item ${state.adminTab === 'statistik' ? 'is-active' : ''}" onclick="switchAdminTab('statistik'); toggleMobileNav(false)">Statistik &amp; Log</button>` : ''
-                ].join('')
-                : [
-                    `<button type="button" class="mobile-nav-item ${state.userTab === 'forum' ? 'is-active' : ''}" onclick="switchMainTab('forum'); toggleMobileNav(false)">Forum Tanya Jawab</button>`,
-                    `<button type="button" class="mobile-nav-item ${state.userTab === 'lisensi' ? 'is-active' : ''}" onclick="switchMainTab('lisensi'); toggleMobileNav(false)">Lisensi Saya</button>`,
-                    `<button type="button" class="mobile-nav-item ${state.userTab === 'akun' ? 'is-active' : ''}" onclick="switchMainTab('akun'); toggleMobileNav(false)">Profil &amp; Akun</button>`
-                ].join('');
-
-            const mobileActions = `
-                <div style="border-top:1px solid rgba(232,238,244,0.12); margin-top:0.45rem; padding-top:0.45rem; display:flex; flex-direction:column; gap:0.35rem;">
-                    ${isAdm ? `<button type="button" class="mobile-nav-item ${state.mode === 'admin' ? 'is-active' : ''}" onclick="toggleAdminMode(); toggleMobileNav(false)">${state.mode === 'admin' ? 'Kembali ke Mode Pilot' : 'Masuk Console Admin'}</button>` : ''}
-                    ${user
-                        ? `<button type="button" class="mobile-nav-item" onclick="openProfileTab(); toggleMobileNav(false)">Profil (@${escapeHtml(user.username)})</button>
-                           <button type="button" class="mobile-nav-item is-danger" onclick="handleUserLogout(); toggleMobileNav(false)">Keluar Akun</button>`
-                        : `<button type="button" class="mobile-nav-item is-accent" onclick="openUserAuthModal('login'); toggleMobileNav(false)">Masuk / Daftar Akun</button>`}
-                    <a href="index.html" class="mobile-nav-item">Kembali ke Beranda</a>
-                </div>
-            `;
-            mobileSlot.innerHTML = tabButtons + mobileActions;
-        }
-
         if (typeof global.updateAdminNavCounters === 'function') {
             global.updateAdminNavCounters();
         }
-    }
-
-    function toggleMobileNav(forceState) {
-        const dd = document.getElementById('mobile-nav-drawer');
-        if (!dd) return;
-        const shouldOpen = forceState !== undefined ? forceState : !dd.classList.contains('is-open');
-        dd.classList.toggle('is-open', shouldOpen);
     }
 
     function openProfileTab() {
@@ -932,7 +897,6 @@
     global.switchAdminTab = switchAdminTab;
     global.toggleAdminMode = toggleAdminMode;
     global.openProfileTab = openProfileTab;
-    global.toggleMobileNav = toggleMobileNav;
     global.openUserAuthModal = openUserAuthModal;
     global.closeUserAuthModal = closeUserAuthModal;
     global.switchAuthTab = switchAuthTab;

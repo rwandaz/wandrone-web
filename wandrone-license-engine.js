@@ -78,7 +78,7 @@
           features: allFeatureKeys.slice(),
           auto_lock_on_expire: true,
           sort_order: 1,
-          description: 'Membuka seluruh fitur penuh selama 3 hari untuk 1 PC Windows. Otomatis terkunci saat masa uji coba selesai.'
+          description: 'Semua fitur penuh aktif 3 hari untuk 1 PC Windows (0x pindah perangkat, mode offline maks. 24 jam).'
         },
         {
           id: app.app_slug + '__pro',
@@ -92,7 +92,7 @@
           features: allFeatureKeys.slice(),
           auto_lock_on_expire: true,
           sort_order: 2,
-          description: 'Paket Pro lengkap dengan seluruh fitur WanDrone Ortho Color Balance terbuka (mengunci 1 PC aktif hingga dilepas di portal).'
+          description: 'Paket Pro lengkap dengan sertifikat elektronik otomatis (1 PC aktif, maks. 3x pindah/30 hari, offline maks. 7 hari).'
         }
       ];
     }
@@ -465,6 +465,17 @@
       lockReason = 'Lisensi telah dicabut permanen (Revoked).';
     }
 
+    const isTrialTier = String(lic.tier_slug || '').toLowerCase() === 'trial';
+    const offlineGraceHours = Number(lic.offline_grace_hours) || (isTrialTier ? 24 : 168);
+    const maxUnbinds30d = typeof lic.max_unbinds_30d === 'number' ? lic.max_unbinds_30d : (isTrialTier ? 0 : 3);
+    const unbindsUsed30d = typeof lic.unbinds_used_30d === 'number' ? lic.unbinds_used_30d : 0;
+    const unbindsRemaining30d = typeof lic.unbinds_remaining_30d === 'number'
+      ? lic.unbinds_remaining_30d
+      : Math.max(0, maxUnbinds30d - unbindsUsed30d);
+    const canUnbind = typeof lic.can_unbind === 'boolean'
+      ? lic.can_unbind
+      : (!isTrialTier && unbindsRemaining30d > 0);
+
     return Object.assign({}, lic, {
       status: effectiveStatus,
       is_expired: isTimeExpired || effectiveStatus === 'expired',
@@ -472,6 +483,11 @@
       lock_reason: lockReason,
       remaining_days: remainingDays,
       remaining_hours: remainingHours,
+      offline_grace_hours: offlineGraceHours,
+      max_unbinds_30d: maxUnbinds30d,
+      unbinds_used_30d: unbindsUsed30d,
+      unbinds_remaining_30d: unbindsRemaining30d,
+      can_unbind: canUnbind,
       active_device_count: typeof activeDeviceCount === 'number' ? activeDeviceCount : (lic.active_device_count || 0),
       configured_features: configuredFeatures,
       effective_features: effectiveFeatures
@@ -562,6 +578,9 @@
       String(nowSec),
       String(expiresSec)
     ];
+    if (params.grace_until_unix) {
+      payloadLines.push(String(params.grace_until_unix));
+    }
     const payloadStr = payloadLines.join('\n');
     const payloadBytes = new TextEncoder().encode(payloadStr);
 

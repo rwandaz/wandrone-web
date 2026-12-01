@@ -1307,7 +1307,7 @@
             <div id="auth-view" class="tw-auth-wrap">
                 <div id="auth-card" class="tw-auth-card">
                     <h2 id="auth-card-title">Akun WanDrone</h2>
-                    <p class="tw-auth-sub">1 akun untuk Konsol Lisensi WanDrone (WD Tweak &amp; WanDrone Ortho Color Balance) dan Forum Komunitas.</p>
+                    <p class="tw-auth-sub">1 akun untuk aktivasi otomatis aplikasi WanDrone dan Forum Komunitas.</p>
 
                     <div class="tw-auth-tabs" role="tablist" aria-label="Mode Akun WanDrone">
                         <button type="button" id="auth-tab-login" class="tw-auth-tab is-active" role="tab" aria-selected="true" onclick="switchAuthMode('login')">Masuk</button>
@@ -1490,10 +1490,10 @@
         </form>
     </dialog>
 
-    <!-- MODAL 2: PERANGKAT & TOKEN -->
+    <!-- MODAL 2: PERANGKAT TERIKAT -->
     <dialog id="customer-devices-dialog" closedby="any" aria-labelledby="customer-devices-title">
         <div class="modal-head">
-            <h2 id="customer-devices-title">Perangkat &amp; Token</h2>
+            <h2 id="customer-devices-title">Perangkat Terikat</h2>
             <button type="button" class="tw-btn-2 tw-btn-sm" onclick="document.getElementById('customer-devices-dialog').close()">Tutup &times;</button>
         </div>
         <div class="modal-body" id="customer-devices-content"></div>
@@ -1649,7 +1649,9 @@
             isAdmin: false,
             password_plain: '',
             activeLicenseId: null,
-            checkedLicenses: []
+            checkedLicenses: [],
+            accountLicenses: [],
+            serverSyncError: ''
         };
 
         let state = WanLicenseEngine.loadLocalDb();
@@ -1840,6 +1842,7 @@
             ]);
 
             if (licRes.status === 'fulfilled' && !licRes.value.error && licRes.value.data && licRes.value.data.success) {
+                currentUser.serverSyncError = '';
                 const d = licRes.value.data;
                 if (Array.isArray(d.applications) && d.applications.length) {
                     state.applications = typeof WanLicenseEngine.normalizeApplicationsList === 'function'
@@ -1851,6 +1854,13 @@
                 if (Array.isArray(d.devices)) state.devices = d.devices;
                 if (Array.isArray(d.audit_logs)) state.audit_logs = d.audit_logs;
                 WanLicenseEngine.saveLocalDb(state);
+            } else {
+                const rpcErr = licRes.status === 'fulfilled'
+                    ? (licRes.value && licRes.value.error && licRes.value.error.message)
+                    : (licRes.reason && licRes.reason.message);
+                currentUser.serverSyncError = 'Database lisensi Supabase belum tersinkron' +
+                    (rpcErr ? ' (' + rpcErr + ')' : '') +
+                    '. Jalankan supabase_license_console.sql di Supabase SQL Editor agar data live aktif.';
             }
             if (forumRes.status === 'fulfilled' && !forumRes.value.error && Array.isArray(forumRes.value.data)) {
                 forumAccountsList = forumRes.value.data;
@@ -1968,7 +1978,8 @@
                 password_plain: passwordPlain,
                 activeLicenseId: null,
                 checkedLicenses: [],
-                accountLicenses: []
+                accountLicenses: [],
+                serverSyncError: ''
             };
             selectedLicenseKeyOrId = '';
             syncSessionStorageFromProfile(norm, passwordPlain);
@@ -1987,6 +1998,7 @@
                             p_password: passwordPlain
                         });
                         if (!myRes.error && myRes.data && myRes.data.success) {
+                            currentUser.serverSyncError = '';
                             if (Array.isArray(myRes.data.applications) && myRes.data.applications.length) {
                                 state.applications = typeof WanLicenseEngine.normalizeApplicationsList === 'function'
                                     ? WanLicenseEngine.normalizeApplicationsList(myRes.data.applications)
@@ -1996,8 +2008,15 @@
                                 state.tiers = myRes.data.tiers;
                             }
                             currentUser.accountLicenses = Array.isArray(myRes.data.licenses) ? myRes.data.licenses : [];
+                        } else if (myRes.error) {
+                            currentUser.serverSyncError = 'Gagal memuat lisensi akun dari server' +
+                                (myRes.error.message ? ' (' + myRes.error.message + ')' : '') + '.';
                         }
-                    } catch (_) {}
+                    } catch (err) {
+                        currentUser.serverSyncError = 'Tidak dapat terhubung ke server lisensi: ' + ((err && err.message) || 'network error');
+                    }
+                } else {
+                    currentUser.serverSyncError = 'Koneksi server lisensi belum siap.';
                 }
                 const savedKeys = loadSavedLicenseKeysForUser(lowerU);
                 if (client && savedKeys.length) {
@@ -2619,8 +2638,13 @@
 
             accountList.forEach(pushUnique);
             remoteList.forEach(pushUnique);
-            findLicensesForUser(currentUser).forEach(pushUnique);
+            if (!currentUser.serverSyncError && accountList.length === 0) {
+                findLicensesForUser(currentUser).forEach(function (l) {
+                    if (!String(l.id || '').startsWith('lic-')) pushUnique(l);
+                });
+            }
             evs.forEach(function (l) {
+                if (String(l.id || '').startsWith('lic-')) return;
                 const lKey = String(l.license_key || '').trim().toUpperCase();
                 const hasSavedDev = getDevicesForLicense(l.id).some(function (d) {
                     return savedKeys.includes(String(d.device_id || '').trim().toUpperCase());
@@ -2637,6 +2661,7 @@
             if (!currentUser.authenticated || currentUser.isAdmin || !currentUser.password_plain) return;
             const client = getSupabaseClient();
             if (!client) {
+                currentUser.serverSyncError = 'Server sedang tidak terhubung.';
                 showToast('Server sedang tidak terhubung.');
                 return;
             }
@@ -2646,6 +2671,7 @@
                     p_password: currentUser.password_plain
                 });
                 if (!myRes.error && myRes.data && myRes.data.success) {
+                    currentUser.serverSyncError = '';
                     if (Array.isArray(myRes.data.applications) && myRes.data.applications.length) {
                         state.applications = typeof WanLicenseEngine.normalizeApplicationsList === 'function'
                             ? WanLicenseEngine.normalizeApplicationsList(myRes.data.applications)
@@ -2657,10 +2683,16 @@
                     currentUser.accountLicenses = Array.isArray(myRes.data.licenses) ? myRes.data.licenses : [];
                     updateTabCounts();
                     switchSection(currentSection);
-                    showToast('Data lisensi & perangkat akun disegarkan.');
+                    showToast('Data akun & perangkat disegarkan.');
+                } else if (myRes.error) {
+                    currentUser.serverSyncError = 'Gagal memuat data akun (' + myRes.error.message + ').';
+                    renderLicensesWorkspace();
+                    showToast(myRes.error.message || 'Gagal menyegarkan data akun.');
                 }
             } catch (err) {
-                showToast((err && err.message) || 'Gagal menyegarkan data akun.');
+                currentUser.serverSyncError = (err && err.message) || 'Gagal menyegarkan data akun.';
+                renderLicensesWorkspace();
+                showToast(currentUser.serverSyncError);
             }
         }
 
@@ -2800,11 +2832,21 @@
                     '</span>';
                 }).join('');
 
+            const isTrialLic = String(lic.tier_slug || '').toLowerCase() === 'trial';
+            const graceHours = Number(lic.offline_grace_hours) || (isTrialLic ? 24 : 168);
+            const graceLabel = graceHours >= 48 ? Math.round(graceHours / 24) + ' Hari' : graceHours + ' Jam';
+            const unbindRem = typeof lic.unbinds_remaining_30d === 'number' ? lic.unbinds_remaining_30d : (isTrialLic ? 0 : 3);
+            const unbindRuleText = isTrialLic
+                ? 'Terkunci permanen (0x pindah)'
+                : 'Maks. 3x / 30 hari (Sisa ' + unbindRem + 'x)';
+
             return '<div class="tw-user-detail">' +
                 '<div style="display:flex; justify-content:space-between; align-items:center; gap:0.65rem; flex-wrap:wrap; margin-bottom:0.85rem;">' +
                     '<div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">' +
-                        '<button type="button" class="copy-chip" onclick="copyText(\'' + esc(lic.license_key) + '\')">' + esc(lic.license_key) + ' &#x29C9;</button>' +
-                        '<span style="font-size:0.78rem; color:var(--slate);">Kuota: <strong>' + devs.length + ' / ' + (lic.max_devices || 1) + '</strong> unit</span>' +
+                        (includeAdminControls
+                            ? '<button type="button" class="copy-chip" onclick="copyText(\'' + esc(lic.license_key) + '\')">' + esc(lic.license_key) + ' &#x29C9;</button>'
+                            : '<span style="font-family:var(--mono); font-size:0.78rem; color:var(--teal-deep); font-weight:700;">' + esc(lic.license_key) + '</span>') +
+                        '<span style="font-size:0.78rem; color:var(--slate);">Perangkat: <strong>' + devs.length + ' / ' + (lic.max_devices || 1) + '</strong></span>' +
                     '</div>' +
                     '<div class="tw-row-actions">' +
                         '<button type="button" class="tw-btn tw-btn-sm" onclick="openCustomerDevicesDialog(\'' + esc(lic.id) + '\')">Kelola Perangkat (' + devs.length + '/' + (lic.max_devices || 1) + ')</button>' +
@@ -2825,8 +2867,9 @@
                         '<div class="tw-card-head"><h3>Ringkasan Lisensi</h3></div>' +
                         '<div class="tw-detail-row"><span>Aplikasi</span><strong>' + esc(resolveLicenseAppName(lic)) + '</strong></div>' +
                         '<div class="tw-detail-row"><span>Pemilik</span><strong>' + esc(lic.customer_name || currentUser.full_name || '-') + '</strong></div>' +
-                        '<div class="tw-detail-row"><span>Kontak</span><strong>' + esc(lic.customer_contact || currentUser.contact_info || '-') + '</strong></div>' +
-                        '<div class="tw-detail-row"><span>Kunci Lisensi</span><strong style="font-family:var(--mono); font-size:0.8rem;">' + esc(lic.license_key) + '</strong></div>' +
+                        '<div class="tw-detail-row"><span>Aktivasi</span><strong>Otomatis + Sertifikat Elektronik</strong></div>' +
+                        '<div class="tw-detail-row"><span>Pindah Perangkat</span><strong>' + esc(unbindRuleText) + '</strong></div>' +
+                        '<div class="tw-detail-row"><span>Mode Offline</span><strong>Maks. ' + esc(graceLabel) + '</strong></div>' +
                         '<div class="tw-detail-row"><span>Berlaku Hingga</span><strong>' + esc(validUntilText) + '</strong></div>' +
                         '<div class="tw-detail-row"><span>Sisa Masa Aktif</span><strong>' + esc(sisaText) + '</strong></div>' +
                         '<div class="tw-progress"><div class="tw-progress-bar ' + (lic.is_locked ? 'is-expired' : '') + '" style="width:' + pct + '%;"></div></div>' +
@@ -2950,22 +2993,21 @@
                     '<div class="tw-stat-card"><div class="tw-stat-lbl">Perangkat</div><div class="tw-stat-val">' + totalDevs + '</div><div class="tw-stat-sub">Terikat aktif</div></div>' +
                 '</div>';
 
+            const serverBannerHtml = currentUser.serverSyncError
+                ? '<div class="tw-alert" style="display:block; margin-bottom:1rem;"><strong>Peringatan Sinkron Server:</strong> ' + esc(currentUser.serverSyncError) + '</div>'
+                : '';
+
             const userCheckCardHtml = !isAdm
                 ? '<div class="tw-card" style="margin-bottom:1rem;">' +
                     '<div class="tw-card-head">' +
                         '<div>' +
-                            '<h2>Lisensi Akun @' + esc(currentUser.username) + '</h2>' +
-                            '<p style="font-size:0.82rem; color:var(--slate); margin:0.2rem 0 0;">Login di aplikasi <strong>WanDrone Ortho Color Balance</strong> atau <strong>WD Tweak</strong> otomatis mengenali ID perangkat dan mengunci 1 perangkat pada akun Anda hingga dilepas di sini.</p>' +
+                            '<h2>Akun @' + esc(currentUser.username) + '</h2>' +
+                            '<p style="font-size:0.82rem; color:var(--slate); margin:0.2rem 0 0;">Cukup login di aplikasi. ID perangkat dan sertifikat elektronik aktif otomatis di latar belakang (Trial: terkunci permanen &amp; 24j offline &bull; Pro: maks. 3x pindah/30 hari &amp; 7h offline).</p>' +
                         '</div>' +
                         '<div class="tw-row-actions">' +
-                            '<button type="button" class="tw-btn-2 tw-btn-sm" onclick="refreshUserOwnLicenses()">Segarkan Akun</button>' +
+                            '<button type="button" class="tw-btn-2 tw-btn-sm" onclick="refreshUserOwnLicenses()">Segarkan</button>' +
                         '</div>' +
                     '</div>' +
-                    '<form id="portal-self-check-form" class="tw-check-row" onsubmit="handlePortalLicenseCheck(event)">' +
-                        '<label for="portal-license-query" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">Cari manual Kunci Lisensi atau Device ID</label>' +
-                        '<input type="text" id="portal-license-query" class="form-control" placeholder="Opsional: Cari manual Kunci Lisensi / Device ID..." value="' + esc(portalLastQuery) + '" required autocorrect="off" autocapitalize="none" spellcheck="false"/>' +
-                        '<button type="submit" class="tw-btn">Periksa</button>' +
-                    '</form>' +
                     (portalCheckError
                         ? '<div class="tw-alert" style="display:block; margin-top:0.75rem; margin-bottom:0;">' + esc(portalCheckError) + '</div>'
                         : '') +
@@ -3001,6 +3043,7 @@
                 : '';
 
             document.getElementById('workspace-content').innerHTML =
+                serverBannerHtml +
                 statsHtml +
                 userCheckCardHtml +
                 toolbarHtml +
@@ -3014,29 +3057,37 @@
                 document.getElementById('workspace-content').innerHTML =
                     '<div class="tw-card">' +
                         '<h2 style="font-size:1.2rem; margin-bottom:0.35rem;">Perangkat Saya</h2>' +
-                        '<p style="font-size:0.84rem; color:var(--slate); margin-bottom:0.9rem;">Masukkan Kunci Lisensi atau Device ID terlebih dahulu di tab Lisensi.</p>' +
-                        '<button type="button" class="tw-btn" onclick="switchSection(\'licenses\')">Buka Tab Lisensi &rarr;</button>' +
+                        '<p style="font-size:0.84rem; color:var(--slate); margin-bottom:0.9rem;">Belum ada perangkat terdaftar. Masuk di aplikasi WanDrone menggunakan akun ini untuk mengaktifkan perangkat secara otomatis.</p>' +
+                        '<button type="button" class="tw-btn" onclick="switchSection(\'licenses\')">Kembali ke Lisensi &rarr;</button>' +
                     '</div>';
                 return;
             }
 
             const blocksHtml = lics.map(function (lic) {
                 const devs = getLicenseDevicesList(lic);
+                const isTrialLic = String(lic.tier_slug || '').toLowerCase() === 'trial';
+                const unbindRem = typeof lic.unbinds_remaining_30d === 'number' ? lic.unbinds_remaining_30d : (isTrialLic ? 0 : 3);
+                const canUnbind = !isTrialLic && (lic.can_unbind !== false) && unbindRem > 0;
+                const policyNote = isTrialLic
+                    ? 'Trial: terkunci permanen (0x pindah &bull; offline maks. 24 jam)'
+                    : 'Pro: sisa pindah ' + unbindRem + '/3 per 30 hari &bull; offline maks. 7 hari';
+
                 const devRows = devs.length === 0
-                    ? '<div style="font-size:0.82rem; color:var(--muted); padding:0.5rem 0;">Belum ada perangkat terkunci pada lisensi ini. Login di aplikasi untuk mengikat perangkat secara otomatis.</div>'
+                    ? '<div style="font-size:0.82rem; color:var(--muted); padding:0.5rem 0;">Belum ada perangkat terkunci. Login di aplikasi untuk mengikat perangkat secara otomatis.</div>'
                     : devs.map(function (d) {
+                        const actionHtml = isTrialLic
+                            ? '<span class="tw-badge tw-badge-locked">Terkunci Permanen (Trial)</span>'
+                            : (canUnbind
+                                ? '<button type="button" class="tw-btn-danger tw-btn-sm" onclick="removeDeviceSlot(\'' + esc(lic.id) + '\', \'' + esc(d.device_id) + '\')">Lepas Perangkat (Sisa ' + unbindRem + '/3)</button>'
+                                : '<button type="button" class="tw-btn-2 tw-btn-sm" disabled>Batas Pindah 3x/30 Hari Habis</button>');
+
                         return '<div class="tw-lic-box" style="margin-top:0.5rem; margin-bottom:0;">' +
                             '<div style="display:flex; justify-content:space-between; align-items:center; gap:0.65rem; flex-wrap:wrap;">' +
                                 '<div>' +
                                     '<div style="font-weight:700; color:var(--ink); font-size:0.9rem;">' + esc(d.device_name || 'Perangkat') + '</div>' +
                                     '<div style="font-family:var(--mono); font-size:0.78rem; color:var(--teal-deep);">ID: ' + esc(d.device_id) + '</div>' +
                                 '</div>' +
-                                '<div class="tw-row-actions">' +
-                                    (d.offline_token
-                                        ? '<button type="button" class="copy-chip" onclick="copyText(\'' + esc(d.offline_token) + '\')">Salin Token &#x29C9;</button>'
-                                        : '') +
-                                    '<button type="button" class="tw-btn-danger tw-btn-sm" onclick="removeDeviceSlot(\'' + esc(lic.id) + '\', \'' + esc(d.device_id) + '\')">Lepas Perangkat</button>' +
-                                '</div>' +
+                                '<div class="tw-row-actions">' + actionHtml + '</div>' +
                             '</div>' +
                         '</div>';
                     }).join('');
@@ -3048,10 +3099,10 @@
                             '<div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">' +
                                 renderTierBadge(lic.tier_slug, lic.app_slug) +
                                 renderStatusBadge(lic) +
-                                '<span style="font-family:var(--mono); font-size:0.78rem; color:var(--teal-deep);">' + esc(lic.license_key) + '</span>' +
+                                '<span style="font-size:0.76rem; color:var(--slate);">' + policyNote + '</span>' +
                             '</div>' +
                         '</div>' +
-                        '<button type="button" class="tw-btn tw-btn-sm" onclick="openCustomerDevicesDialog(\'' + esc(lic.id) + '\')">Kelola Perangkat (' + devs.length + '/' + (lic.max_devices || 1) + ')</button>' +
+                        '<button type="button" class="tw-btn tw-btn-sm" onclick="openCustomerDevicesDialog(\'' + esc(lic.id) + '\')">Detail (' + devs.length + '/' + (lic.max_devices || 1) + ')</button>' +
                     '</div>' +
                     devRows +
                 '</div>';
@@ -3757,62 +3808,59 @@
             }
             const lic = resolved.lic;
             const devs = resolved.devs;
-            document.getElementById('customer-devices-title').textContent = 'Perangkat • ' + lic.customer_name + ' (' + devs.length + '/' + lic.max_devices + ')';
+            const isAdm = !!currentUser.isAdmin;
+            const isTrialLic = String(lic.tier_slug || '').toLowerCase() === 'trial';
+            const unbindRem = typeof lic.unbinds_remaining_30d === 'number' ? lic.unbinds_remaining_30d : (isTrialLic ? 0 : 3);
+            const canUserUnbind = isAdm || (!isTrialLic && lic.can_unbind !== false && unbindRem > 0);
+
+            document.getElementById('customer-devices-title').textContent = 'Perangkat Terikat • ' + lic.customer_name + ' (' + devs.length + '/' + lic.max_devices + ')';
 
             let listHtml = '';
             if (devs.length === 0) {
-                listHtml = '<div style="padding:0.85rem; color:var(--muted); background:var(--surface); border:1px solid var(--line-soft); border-radius:8px; margin-bottom:0.85rem; font-size:0.84rem;">Belum ada perangkat terdaftar.</div>';
+                listHtml = '<div style="padding:0.85rem; color:var(--muted); background:var(--surface); border:1px solid var(--line-soft); border-radius:8px; margin-bottom:0.85rem; font-size:0.84rem;">Belum ada perangkat terdaftar. Masuk di aplikasi dengan Akun WanDrone untuk aktivasi otomatis.</div>';
             } else {
                 for (const d of devs) {
-                    let token = d.offline_token;
-                    if (!token) {
-                        try {
-                            const res = await WanLicenseEngine.generateOfflineToken({
-                                app_slug: lic.app_slug,
-                                tier_slug: lic.tier_slug,
-                                device_id: d.device_id,
-                                customer_name: lic.customer_name,
-                                customer_contact: lic.customer_contact,
-                                license_key: lic.license_key,
-                                expires_at: lic.expires_at
-                            });
-                            token = res.token;
-                            d.offline_token = token;
-                        } catch (_) {}
+                    let actionHtml = '';
+                    if (isAdm) {
+                        actionHtml = '<button type="button" class="tw-btn-danger tw-btn-sm" onclick="removeDeviceSlot(\'' + esc(lic.id) + '\', \'' + esc(d.device_id) + '\')">Lepas Perangkat</button>';
+                    } else if (isTrialLic) {
+                        actionHtml = '<span class="tw-badge tw-badge-locked">Terkunci Permanen (Trial)</span>';
+                    } else if (canUserUnbind) {
+                        actionHtml = '<button type="button" class="tw-btn-danger tw-btn-sm" onclick="removeDeviceSlot(\'' + esc(lic.id) + '\', \'' + esc(d.device_id) + '\')">Lepas Perangkat (Sisa ' + unbindRem + '/3)</button>';
+                    } else {
+                        actionHtml = '<button type="button" class="tw-btn-2 tw-btn-sm" disabled>Batas 3x/30 Hari Habis</button>';
                     }
+
                     listHtml +=
                         '<div style="background:var(--surface); border:1px solid var(--line-soft); border-radius:10px; padding:0.85rem; margin-bottom:0.7rem;">' +
                             '<div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">' +
                                 '<div>' +
-                                    '<div style="font-weight:700; color:var(--ink); font-size:0.9rem;">' + esc(d.device_name) + '</div>' +
+                                    '<div style="font-weight:700; color:var(--ink); font-size:0.9rem;">' + esc(d.device_name || 'Perangkat') + '</div>' +
                                     '<div style="font-family:var(--mono); font-size:0.76rem; color:var(--teal-deep);">ID: ' + esc(d.device_id) + '</div>' +
+                                    '<div style="font-size:0.74rem; color:var(--slate); margin-top:0.15rem;">Sertifikat elektronik &amp; enkripsi akun aktif otomatis</div>' +
                                 '</div>' +
-                                '<div class="tw-row-actions">' +
-                                    '<button type="button" class="tw-btn-2 tw-btn-sm" onclick="copyText(\'' + esc(token) + '\')">Salin Token</button>' +
-                                    ((currentUser.isAdmin && !resolved.isRemote) || resolved.isAccountLinked || !resolved.isRemote
-                                        ? '<button type="button" class="tw-btn-danger tw-btn-sm" onclick="removeDeviceSlot(\'' + esc(lic.id) + '\', \'' + esc(d.device_id) + '\')">Lepas Perangkat</button>'
-                                        : '') +
-                                '</div>' +
+                                '<div class="tw-row-actions">' + actionHtml + '</div>' +
                             '</div>' +
-                            '<div style="margin-top:0.5rem; font-family:var(--mono); font-size:0.7rem; color:var(--slate); word-break:break-all; background:var(--white); border:1px solid var(--line-soft); padding:0.45rem 0.6rem; border-radius:6px;">' + esc(token) + '</div>' +
                         '</div>';
                 }
             }
 
-            const canBind = (currentUser.isAdmin && !resolved.isRemote) || (!lic.is_locked && devs.length < lic.max_devices);
+            const canBind = isAdm && !resolved.isRemote;
             const bindBoxHtml = canBind
                 ? '<div style="background:var(--mist); border:1px solid var(--line); border-radius:10px; padding:0.9rem;">' +
-                    '<div style="font-weight:700; font-size:0.85rem; color:var(--ink); margin-bottom:0.5rem;">+ Daftarkan Perangkat (Sisa Slot: ' + Math.max(0, lic.max_devices - devs.length) + ')</div>' +
+                    '<div style="font-weight:700; font-size:0.85rem; color:var(--ink); margin-bottom:0.5rem;">+ Daftarkan Perangkat (Admin &bull; Sisa Slot: ' + Math.max(0, lic.max_devices - devs.length) + ')</div>' +
                     '<div class="tw-check-row" style="margin-top:0;">' +
                         '<input type="text" id="modal-new-dev-id" class="form-control" placeholder="Device ID (PC Windows / DJI RC)" autocorrect="off" autocapitalize="none" spellcheck="false"/>' +
                         '<input type="text" id="modal-new-dev-name" class="form-control" style="font-family:var(--body);" placeholder="Nama Perangkat (cth: Laptop Kerja / RC 2)"/>' +
                         '<button type="button" class="tw-btn" onclick="bindDeviceFromModal(\'' + esc(lic.id) + '\')">Aktifkan</button>' +
                     '</div>' +
                   '</div>'
-                : '<div class="tw-alert" style="display:block; margin-bottom:0;">' +
+                : '<div class="tw-alert is-info" style="display:block; margin-bottom:0;">' +
                     (lic.is_locked
                         ? 'Lisensi terkunci atau habis masa aktif.'
-                        : 'Slot penuh (' + devs.length + '/' + lic.max_devices + '). Hubungi Admin untuk reset slot.') +
+                        : (isTrialLic
+                            ? 'Paket Trial terkunci permanen pada perangkat pertama (0x pindah, offline maks. 24 jam).'
+                            : 'Login langsung dari aplikasi menggunakan Akun WanDrone ini untuk mengikat perangkat dan sertifikat elektronik secara otomatis.')) +
                   '</div>';
 
             document.getElementById('customer-devices-content').innerHTML = listHtml + bindBoxHtml;
@@ -3928,6 +3976,16 @@
             if (!currentUser.isAdmin && !resolved) {
                 showToast('Lisensi bukan milik akun Anda.');
                 return;
+            }
+            if (!currentUser.isAdmin && resolved && resolved.lic) {
+                if (String(resolved.lic.tier_slug || '').toLowerCase() === 'trial') {
+                    showToast('Paket Trial terkunci permanen pada perangkat pertama (0x pindah).');
+                    return;
+                }
+                if (resolved.lic.can_unbind === false || resolved.lic.unbinds_remaining_30d === 0) {
+                    showToast('Batas pindah perangkat tercapai (maks. 3x dalam 30 hari).');
+                    return;
+                }
             }
 
             const client = getSupabaseClient();
@@ -4152,6 +4210,13 @@
             }
 
             switchToLoginScreen();
+            try {
+                const hash = String(window.location.hash || '').toLowerCase();
+                const params = new URLSearchParams(window.location.search || '');
+                if (hash === '#register' || hash === '#daftar' || params.get('mode') === 'register') {
+                    switchAuthMode('register');
+                }
+            } catch (_) {}
         })();
     </script>
 </body>

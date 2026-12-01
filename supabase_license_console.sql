@@ -1056,6 +1056,7 @@ GRANT EXECUTE ON FUNCTION public.public_check_or_activate_license(TEXT, TEXT, TE
 -- ============================================================================
 -- RPC 6: KLAIM TRIAL 3 HARI OTOMATIS UNTUK WANDRONE ORTHO COLOR BALANCE (1 PC = 1x)
 -- ============================================================================
+-- Klaim Trial anonim dinonaktifkan: semua Trial wajib melalui login Akun WanDrone.
 CREATE OR REPLACE FUNCTION public.public_claim_wdortho_trial(
     p_device_id TEXT,
     p_device_name TEXT DEFAULT 'Windows PC'
@@ -1064,88 +1065,8 @@ LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = public
 AS $$
-DECLARE
-    v_clean_dev TEXT := UPPER(REGEXP_REPLACE(COALESCE(p_device_id, ''), '[^0-9A-Za-z\-]', '', 'g'));
-    v_existing_key TEXT;
-    v_new_key TEXT;
-    v_lic RECORD;
-    v_features JSONB;
 BEGIN
-    IF LENGTH(v_clean_dev) < 6 THEN
-        RAISE EXCEPTION 'Device ID Windows tidak valid.';
-    END IF;
-
-    PERFORM public._wan_sync_expired_licenses();
-
-    -- Cek apakah PC ini pernah memakai trial wdortho sebelumnya
-    SELECT l.license_key INTO v_existing_key
-    FROM public.license_devices d
-    JOIN public.licenses l ON l.id = d.license_id
-    WHERE UPPER(d.device_id) = v_clean_dev
-      AND l.app_slug = 'wdortho'
-      AND l.tier_slug = 'trial'
-    ORDER BY l.created_at DESC
-    LIMIT 1;
-
-    IF v_existing_key IS NOT NULL THEN
-        RETURN jsonb_build_object(
-            'already_claimed', true,
-            'license', public.public_check_or_activate_license(v_existing_key, v_clean_dev, p_device_name, 'check')
-        );
-    END IF;
-
-    SELECT features INTO v_features
-    FROM public.license_tiers
-    WHERE app_slug = 'wdortho' AND tier_slug = 'trial';
-    IF v_features IS NULL THEN
-        v_features := '["ortho_adjust", "auto_balance", "highres_zoom", "full_export"]'::jsonb;
-    END IF;
-
-    v_new_key := 'WDO-TRI-' || TO_CHAR(NOW(), 'YY') || '-' ||
-                 UPPER(SUBSTRING(encode(gen_random_bytes(4), 'hex') FROM 1 FOR 4)) || '-' ||
-                 UPPER(SUBSTRING(encode(gen_random_bytes(4), 'hex') FROM 1 FOR 4));
-
-    INSERT INTO public.licenses (
-        license_key, app_slug, tier_slug, customer_name, customer_contact,
-        organization, duration_plan, duration_days, activation_trigger,
-        issued_at, activated_at, expires_at, max_devices, features, status, notes, created_by
-    ) VALUES (
-        v_new_key,
-        'wdortho',
-        'trial',
-        COALESCE(NULLIF(trim(p_device_name), ''), 'Trial PC'),
-        '-',
-        'Trial 3 Hari Otomatis',
-        'trial',
-        3,
-        'on_first_device',
-        NOW(),
-        NOW(),
-        NOW() + INTERVAL '3 days',
-        1,
-        v_features,
-        'active',
-        'Klaim otomatis Trial 3 Hari dari aplikasi WanDrone Ortho Color Balance',
-        'system_trial'
-    )
-    RETURNING * INTO v_lic;
-
-    INSERT INTO public.license_devices (license_id, device_id, device_name, platform, status)
-    VALUES (
-        v_lic.id,
-        v_clean_dev,
-        COALESCE(NULLIF(trim(p_device_name), ''), 'Windows PC'),
-        'windows',
-        'active'
-    );
-
-    INSERT INTO public.license_audit_logs (actor_username, actor_role, action_type, license_key, app_slug, summary, meta)
-    VALUES ('system_trial', 'system', 'CLAIM_TRIAL', v_new_key, 'wdortho', format('Aktivasi Trial 3 Hari otomatis untuk PC %s', v_clean_dev), jsonb_build_object('device_id', v_clean_dev));
-
-    RETURN jsonb_build_object(
-        'already_claimed', false,
-        'license', public.public_check_or_activate_license(v_new_key, v_clean_dev, p_device_name, 'check')
-    );
+    RAISE EXCEPTION 'Aktifkan Trial 3 Hari langsung dengan masuk menggunakan Akun WanDrone di aplikasi.';
 END;
 $$;
 
@@ -1192,6 +1113,12 @@ DECLARE
     v_active_count INTEGER := 0;
     v_devices JSONB := '[]'::jsonb;
     v_msg TEXT := '';
+    v_grace_hours INTEGER := 168;
+    v_unbind_used INTEGER := 0;
+    v_max_unbinds INTEGER := 3;
+    v_unbind_rem INTEGER := 3;
+    v_can_unbind BOOLEAN := FALSE;
+    v_now_unix BIGINT := EXTRACT(EPOCH FROM NOW())::bigint;
 BEGIN
     v_user := public._wan_verify_user_login_json(p_username, p_password);
     v_username := LOWER(trim(COALESCE(v_user->>'username', p_username)));
@@ -1446,9 +1373,27 @@ BEGIN
     FROM public.license_devices d
     WHERE d.license_id = v_lic.id AND d.status = 'active';
 
+    v_grace_hours := CASE WHEN LOWER(COALESCE(v_lic.tier_slug, '')) = 'trial' THEN 24 ELSE 168 END;
+    IF LOWER(COALESCE(v_lic.tier_slug, '')) = 'trial' THEN
+        v_unbind_used := 0;
+        v_max_unbinds := 0;
+        v_unbind_rem := 0;
+        v_can_unbind := FALSE;
+    ELSE
+        SELECT COUNT(*)::int INTO v_unbind_used
+        FROM public.license_audit_logs lg
+        WHERE lg.action_type = 'USER_UNBIND_DEVICE'
+          AND (LOWER(lg.actor_username) = v_username OR lg.license_key = v_lic.license_key)
+          AND lg.created_at >= NOW() - INTERVAL '30 days';
+        v_max_unbinds := 3;
+        v_unbind_rem := GREATEST(0, 3 - v_unbind_used);
+        v_can_unbind := (v_unbind_used < 3);
+    END IF;
+
     RETURN jsonb_build_object(
         'authenticated', true,
         'found', true,
+        'license_id', v_lic.id,
         'message', COALESCE(NULLIF(v_msg, ''), 'Lisensi ditemukan.'),
         'device_conflict', v_device_conflict,
         'locked_on_other_device', v_device_conflict,
@@ -1470,10 +1415,17 @@ BEGIN
         'is_locked', v_is_locked,
         'trial_already_used', (v_trial_used_account OR v_trial_used_device),
         'trial_eligible', v_trial_eligible,
+        'offline_grace_hours', v_grace_hours,
+        'last_verified_unix', v_now_unix,
+        'grace_until_unix', v_now_unix + (v_grace_hours * 3600),
+        'can_unbind', v_can_unbind,
+        'max_unbinds_30d', v_max_unbinds,
+        'unbinds_used_30d', v_unbind_used,
+        'unbinds_remaining_30d', v_unbind_rem,
         'lock_reason', CASE
             WHEN v_device_conflict THEN v_conflict_msg
-            WHEN v_is_expired AND v_lic.tier_slug = 'trial' THEN format('Masa uji coba Trial %s Hari telah berakhir. Seluruh fitur kini terkunci.', COALESCE(v_lic.duration_days, 3))
-            WHEN v_is_expired THEN 'Masa berlaku lisensi telah kedaluwarsa. Seluruh fitur dikunci hingga diperpanjang.'
+            WHEN v_is_expired AND v_lic.tier_slug = 'trial' THEN format('Masa uji coba Trial %s Hari telah berakhir.', COALESCE(v_lic.duration_days, 3))
+            WHEN v_is_expired THEN 'Masa berlaku lisensi telah habis. Perpanjang Pro untuk lanjut.'
             WHEN v_lic.status = 'suspended' THEN 'Lisensi dibekukan sementara oleh administrator.'
             WHEN v_lic.status = 'revoked' THEN 'Lisensi telah dicabut.'
             ELSE NULL
@@ -1546,6 +1498,38 @@ BEGIN
             'app_name', COALESCE(a.app_name, l.app_slug),
             'is_expired', ((l.status = 'expired') OR (l.expires_at IS NOT NULL AND l.expires_at <= NOW())),
             'is_locked', (l.status <> 'active' OR (l.expires_at IS NOT NULL AND l.expires_at <= NOW())),
+            'offline_grace_hours', CASE WHEN LOWER(l.tier_slug) = 'trial' THEN 24 ELSE 168 END,
+            'max_unbinds_30d', CASE WHEN LOWER(l.tier_slug) = 'trial' THEN 0 ELSE 3 END,
+            'unbinds_used_30d', CASE
+                WHEN LOWER(l.tier_slug) = 'trial' THEN 0
+                ELSE (
+                    SELECT COUNT(*)::int
+                    FROM public.license_audit_logs lg
+                    WHERE lg.action_type = 'USER_UNBIND_DEVICE'
+                      AND (LOWER(lg.actor_username) = v_username OR lg.license_key = l.license_key)
+                      AND lg.created_at >= NOW() - INTERVAL '30 days'
+                )
+            END,
+            'unbinds_remaining_30d', CASE
+                WHEN LOWER(l.tier_slug) = 'trial' THEN 0
+                ELSE GREATEST(0, 3 - (
+                    SELECT COUNT(*)::int
+                    FROM public.license_audit_logs lg
+                    WHERE lg.action_type = 'USER_UNBIND_DEVICE'
+                      AND (LOWER(lg.actor_username) = v_username OR lg.license_key = l.license_key)
+                      AND lg.created_at >= NOW() - INTERVAL '30 days'
+                ))
+            END,
+            'can_unbind', (
+                LOWER(l.tier_slug) <> 'trial'
+                AND (
+                    SELECT COUNT(*)::int
+                    FROM public.license_audit_logs lg
+                    WHERE lg.action_type = 'USER_UNBIND_DEVICE'
+                      AND (LOWER(lg.actor_username) = v_username OR lg.license_key = l.license_key)
+                      AND lg.created_at >= NOW() - INTERVAL '30 days'
+                ) < 3
+            ),
             'effective_features', CASE
                 WHEN l.status <> 'active' OR (l.expires_at IS NOT NULL AND l.expires_at <= NOW()) THEN '[]'::jsonb
                 ELSE l.features
@@ -1559,7 +1543,6 @@ BEGIN
                     'platform', d.platform,
                     'first_activated_at', d.first_activated_at,
                     'last_seen_at', d.last_seen_at,
-                    'offline_token', d.offline_token,
                     'status', d.status
                 ) ORDER BY d.first_activated_at ASC)
                 FROM public.license_devices d
@@ -1611,11 +1594,14 @@ DECLARE
     v_clean_dev TEXT := UPPER(REGEXP_REPLACE(COALESCE(p_device_id, ''), '[^0-9A-Za-z\-]', '', 'g'));
     v_lic RECORD;
     v_is_owner_match BOOLEAN := FALSE;
+    v_unbind_count INTEGER := 0;
+    v_is_admin BOOLEAN := FALSE;
 BEGIN
     v_user := public._wan_verify_user_login_json(p_username, p_password);
     v_username := LOWER(trim(COALESCE(v_user->>'username', p_username)));
     v_contact := COALESCE(trim(v_user->>'contact_info'), '');
     v_role := LOWER(COALESCE(v_user->>'role', 'user'));
+    v_is_admin := (v_username = 'rwandaz' OR v_role IN ('owner', 'superadmin', 'admin'));
 
     SELECT * INTO v_lic FROM public.licenses WHERE id = p_license_id;
     IF NOT FOUND THEN
@@ -1628,12 +1614,29 @@ BEGIN
         OR LOWER(COALESCE(v_lic.organization, '')) = v_username
         OR LOWER(COALESCE(v_lic.customer_contact, '')) = v_username
         OR (v_contact <> '' AND LOWER(COALESCE(v_lic.customer_contact, '')) = LOWER(v_contact))
-        OR v_username = 'rwandaz'
-        OR v_role IN ('owner', 'superadmin', 'admin')
+        OR v_is_admin
     );
 
     IF NOT v_is_owner_match THEN
         RAISE EXCEPTION 'Lisensi ini bukan milik akun Anda.';
+    END IF;
+
+    -- ATURAN KETAT: Trial tidak boleh lepas perangkat (0x)
+    IF LOWER(COALESCE(v_lic.tier_slug, '')) = 'trial' AND NOT v_is_admin THEN
+        RAISE EXCEPTION 'Paket Trial terkunci permanen pada perangkat pertama dan tidak dapat dilepas.';
+    END IF;
+
+    -- ATURAN PRO: Maksimal 3x lepas perangkat dalam 30 hari
+    IF NOT v_is_admin THEN
+        SELECT COUNT(*)::int INTO v_unbind_count
+        FROM public.license_audit_logs lg
+        WHERE lg.action_type = 'USER_UNBIND_DEVICE'
+          AND (LOWER(lg.actor_username) = v_username OR lg.license_key = v_lic.license_key)
+          AND lg.created_at >= NOW() - INTERVAL '30 days';
+
+        IF v_unbind_count >= 3 THEN
+            RAISE EXCEPTION 'Batas pindah perangkat tercapai (maks. 3x dalam 30 hari).';
+        END IF;
     END IF;
 
     DELETE FROM public.license_devices

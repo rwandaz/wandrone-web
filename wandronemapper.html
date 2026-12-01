@@ -2085,6 +2085,79 @@
             display: block;
             border-radius: 4px;
         }
+        .tw-qris-trigger {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: none;
+            background: transparent;
+            cursor: zoom-in;
+            border-radius: 4px;
+            transition: transform 140ms ease, opacity 140ms ease;
+        }
+        .tw-qris-trigger:hover {
+            transform: scale(1.015);
+            opacity: 0.96;
+        }
+        .tw-qris-zoom-hint {
+            margin-top: 0.45rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--teal-deep);
+        }
+        dialog#qris-zoom-dialog {
+            margin: auto;
+            padding: 0;
+            border: 1px solid #CBD5E1;
+            border-radius: 14px;
+            background: #FFFFFF;
+            max-width: min(92vw, 480px);
+            width: 100%;
+            box-shadow: 0 24px 48px rgba(10, 14, 22, 0.45);
+        }
+        dialog#qris-zoom-dialog::backdrop {
+            background: rgba(10, 14, 22, 0.78);
+            backdrop-filter: blur(4px);
+        }
+        .tw-qris-dlg-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--line);
+        }
+        .tw-qris-dlg-title {
+            font-family: var(--display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 0;
+        }
+        .tw-qris-dlg-close {
+            background: var(--mist);
+            border: 1px solid var(--line);
+            color: var(--ink);
+            border-radius: 8px;
+            min-width: 34px;
+            min-height: 34px;
+            font-size: 1.15rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .tw-qris-dlg-body {
+            padding: 1rem;
+            background: #FFFFFF;
+            text-align: center;
+        }
+        .tw-qris-dlg-body img {
+            width: 100%;
+            max-height: 75vh;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+            border-radius: 6px;
+        }
         .tw-qris-info {
             flex: 1 1 280px;
         }
@@ -2789,7 +2862,10 @@
                             <div class="tw-qris-layout">
                                 <div class="tw-qris-box">
                                     <div style="font-family: var(--mono); font-size: 0.72rem; font-weight: 600; color: var(--ink); letter-spacing: 0.03em; margin-bottom: 0.5rem;">SCAN QRIS INI UNTUK MENTRAKTIR</div>
-                                    <img src="images/qris-traktir.png" alt="QRIS Traktir WanDrone" width="600" height="680" loading="lazy"/>
+                                    <button type="button" class="tw-qris-trigger" aria-label="Perbesar foto QRIS" onclick="openQrisZoom()">
+                                        <img src="images/qris-traktir.png" alt="QRIS Traktir WanDrone" width="600" height="680" loading="lazy"/>
+                                    </button>
+                                    <div class="tw-qris-zoom-hint">Klik gambar untuk memperbesar</div>
                                 </div>
                                 <div class="tw-qris-info">
                                     <div style="font-family: var(--display); font-size: 1.25rem; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem;">
@@ -3025,7 +3101,32 @@
         </div>
     </footer>
 
+    <dialog id="qris-zoom-dialog" closedby="any" aria-labelledby="qris-zoom-title">
+        <div class="tw-qris-dlg-head">
+            <h2 id="qris-zoom-title" class="tw-qris-dlg-title">QRIS Traktir WanDrone</h2>
+            <button type="button" class="tw-qris-dlg-close" aria-label="Tutup" onclick="document.getElementById('qris-zoom-dialog').close()">&times;</button>
+        </div>
+        <div class="tw-qris-dlg-body">
+            <img src="images/qris-traktir.png" alt="QRIS Traktir WanDrone" width="600" height="680"/>
+        </div>
+    </dialog>
+
     <script>
+        function openQrisZoom() {
+            const dlg = document.getElementById('qris-zoom-dialog');
+            if (dlg && !dlg.open) dlg.showModal();
+        }
+        (function initQrisZoomDismiss() {
+            const dlg = document.getElementById('qris-zoom-dialog');
+            if (!dlg || ('closedBy' in HTMLDialogElement.prototype)) return;
+            dlg.addEventListener('click', function (e) {
+                if (e.target !== dlg) return;
+                const r = dlg.getBoundingClientRect();
+                const inside = r.top <= e.clientY && e.clientY <= r.top + r.height && r.left <= e.clientX && e.clientX <= r.left + r.width;
+                if (!inside) dlg.close();
+            });
+        })();
+
         function toggleMobileNav(forceState) {
             const dd = document.getElementById('tw-mobile-dropdown');
             const icon = document.getElementById('tw-nav-icon');

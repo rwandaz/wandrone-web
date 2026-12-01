@@ -3961,8 +3961,8 @@
                         <div style="font-size: 0.84375rem; color: var(--slate); line-height: 1.45;">Jawab pertanyaan pilot yang masuk, kelola topik yang sudah tayang, atur akun pengguna, dan pantau audit log sistem.</div>
                     </div>
                     <a id="admin-console-lisensi-link" href="console-lisensi.html" style="display: none; align-items: center; gap: 0.5rem; background: #0A0E16; color: #2DD4BF; border: 1px solid rgba(45, 212, 191, 0.45); padding: 0.55rem 0.95rem; border-radius: 8px; font-family: var(--display); font-size: 0.88rem; font-weight: 700; text-decoration: none; letter-spacing: 0.02em; white-space: nowrap; box-shadow: none;">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                        <span>Console Admin Lisensi &nearr;</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        <span>Kelola Lisensi WanDrone &nearr;</span>
                     </a>
                 </div>
 
@@ -4046,7 +4046,7 @@
                     <span>Masuk Akun WanDrone &rarr;</span>
                 </button>
                 <div style="text-align: center; font-size: 0.8125rem; color: var(--slate); margin-top: 0.5rem;">
-                    Belum punya akun? <a href="javascript:void(0)" onclick="switchAuthTab('register')" style="color: var(--teal-deep); font-weight: 600; text-decoration: underline;">Daftar di sini</a> (Bonus 5 poin &amp; akses Konsol Lisensi!)
+                    Belum punya akun? <a href="javascript:void(0)" onclick="switchAuthTab('register')" style="color: var(--teal-deep); font-weight: 600; text-decoration: underline;">Daftar di sini</a> (Bonus 5 poin &amp; akses Lisensi WanDrone!)
                 </div>
             </form>
 
@@ -4183,18 +4183,18 @@
                     </div>
                 </div>
 
-                <!-- Akses Portal Lisensi Pengguna / Console Admin (Hanya di Profil Login) -->
+                <!-- Akses Lisensi WanDrone (Hanya di Profil Login) -->
                 <div id="dash-license-access-card" style="background: #0A0E16; color: #F1F5F9; border: 1px solid #1E293B; border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.9rem; flex-wrap: wrap;">
                     <div style="min-width: 0; flex: 1 1 240px;">
                         <div style="display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.2rem;">
                             <span style="display: inline-flex; width: 8px; height: 8px; border-radius: 50%; background: #2DD4BF; flex-shrink: 0;"></span>
-                            <span id="dash-license-card-title" style="font-family: var(--display); font-size: 1rem; font-weight: 700; color: #FFFFFF;">Lisensi Saya</span>
+                            <span id="dash-license-card-title" style="font-family: var(--display); font-size: 1rem; font-weight: 700; color: #FFFFFF;">Lisensi WanDrone</span>
                         </div>
-                        <div id="dash-license-card-desc" style="font-size: 0.8rem; color: #94A3B8; line-height: 1.4;">Cek masa aktif, fitur terbuka, dan daftarkan perangkat.</div>
+                        <div id="dash-license-card-desc" style="font-size: 0.8rem; color: #94A3B8; line-height: 1.4;">Cek masa aktif &amp; perangkat WD Tweak &amp; Ortho.</div>
                     </div>
                     <a id="dash-license-card-link" href="console-lisensi.html" style="display: inline-flex; align-items: center; gap: 0.45rem; background: #2DD4BF; color: #041311; border: 1px solid #2DD4BF; padding: 0.5rem 1rem; border-radius: 999px; font-family: var(--sans); font-size: 0.8rem; font-weight: 700; text-decoration: none; white-space: nowrap;">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                        <span id="dash-license-card-btn-text">Buka Portal Lisensi &rarr;</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        <span id="dash-license-card-btn-text">Lisensi WanDrone &rarr;</span>
                     </a>
                 </div>
 
@@ -4337,8 +4337,9 @@
                         <li><a href="index.html">&larr; Halaman Utama</a></li>
                         <li><a href="#forum-komunitas">Forum Tanya Jawab Komunitas</a></li>
                         <li><a href="index.html#faq">Pertanyaan Umum (FAQ)</a></li>
-                        <li><a href="lisensi.html">Informasi Lisensi</a></li>
-                        <li><a href="https://fly.arkana.co.id/tweaker/" target="_blank" rel="noopener">Halaman Akun Lisensi &rarr;</a></li>
+                        <li><a href="lisensi.html">Info Lisensi</a></li>
+                        <li><a href="console-lisensi.html" style="color: var(--teal); font-weight: 600;">Lisensi WanDrone &rarr;</a> <span style="color: var(--muted-dark); font-size: 0.78rem;">(WD Tweaks &amp; Ortho)</span></li>
+                        <li><a href="https://fly.arkana.co.id/tweaker/" target="_blank" rel="noopener" style="color: #FBBF24; font-weight: 600;">Lisensi TW &nearr;</a> <span style="color: var(--muted-dark); font-size: 0.78rem;">(TW-Mapper)</span></li>
                     </ul>
                 </div>
 
@@ -5139,7 +5140,7 @@
                     alertBox.style.background = '#EFF6FF';
                     alertBox.style.border = '1px solid #BFDBFE';
                     alertBox.style.color = '#1E40AF';
-                    alertBox.innerHTML = '<div style="font-weight: 700; margin-bottom: 0.25rem;">Akun WanDrone Diperlukan</div><div>Untuk mengajukan pertanyaan ke forum teknis WanDrone, silakan masuk dengan Akun WanDrone Anda atau daftar baru (Bonus 5 poin &amp; akses Konsol Lisensi).</div>';
+                    alertBox.innerHTML = '<div style="font-weight: 700; margin-bottom: 0.25rem;">Akun WanDrone Diperlukan</div><div>Untuk mengajukan pertanyaan ke forum teknis WanDrone, silakan masuk dengan Akun WanDrone Anda atau daftar baru (Bonus 5 poin &amp; akses Lisensi WanDrone).</div>';
                 }
                 return;
             }
@@ -5987,10 +5988,10 @@
             dl_tw_mapper: 'Aplikasi TW-Mapper (Unduh Coba Gratis)',
             watch_tutorial: 'Video Tutorial Instalasi & Terbang',
             dl_tw_tweaks: 'TW Tweaks Modul (Unduh Modul)',
-            dl_wandrone_tweaks: 'WanDrone Tweaks (Unduh Modul)',
+            dl_wandrone_tweaks: 'WD Tweaks (Unduh Modul)',
             open_docs: 'Buku Panduan Teknis (Docs)',
             click_nav_lisensi: 'Klik Menu / Tautan ke Halaman Lisensi',
-            click_license_portal: 'Portal Akun Lisensi (fly.arkana.co.id)',
+            click_license_portal: 'Lisensi TW (fly.arkana.co.id)',
             wa_paket_hobby: 'Konsultasi Paket Hobby (WA Ian)',
             wa_paket_pro: 'Konsultasi Paket Pro (WA Ian)',
             wa_jejen_lisensi: 'Hubungi Jejen (Informasi Lisensi)',
@@ -6138,13 +6139,13 @@
                 { key: 'dl_tw_mapper', title: 'Aplikasi TW-Mapper', sub: 'Unduh Coba Gratis (Google Drive)' },
                 { key: 'watch_tutorial', title: 'Video Tutorial Instalasi & Terbang', sub: 'Tonton Tutorial (YouTube)' },
                 { key: 'dl_tw_tweaks', title: 'TW Tweaks Modul', sub: 'Unduh Modul Flash Inject (Google Drive)' },
-                { key: 'dl_wandrone_tweaks', title: 'WanDrone Tweaks', sub: 'Unduh Modul Pendukung (Google Drive)' },
+                { key: 'dl_wandrone_tweaks', title: 'WD Tweaks', sub: 'Unduh Modul Pendukung (Google Drive)' },
                 { key: 'open_docs', title: 'Buku Panduan Teknis', sub: 'Dokumentasi Resmi TW-Mapper' }
             ];
 
             const licenseAndContactItems = [
                 { key: 'page_lisensi', title: 'Kunjungan Halaman Lisensi', sub: 'Pengunjung membuka lisensi.html', group: 'Lisensi' },
-                { key: 'click_license_portal', title: 'Portal Akun Lisensi', sub: 'Klik fly.arkana.co.id/tweaker/', group: 'Lisensi' },
+                { key: 'click_license_portal', title: 'Lisensi TW', sub: 'Klik fly.arkana.co.id/tweaker/', group: 'Lisensi' },
                 { key: 'wa_paket_hobby', title: 'Konsultasi Paket Hobby', sub: 'Tombol WA Paket Hobby (Ian)', group: 'Lisensi' },
                 { key: 'wa_paket_pro', title: 'Konsultasi Paket Pro', sub: 'Tombol WA Paket Pro (Ian)', group: 'Lisensi' },
                 { key: 'wa_jejen_lisensi', title: 'Kontak Jejen (Informasi Lisensi)', sub: 'Tombol WA Aktivasi & Lisensi', group: 'Kontak' },
@@ -6481,14 +6482,14 @@
                             </div>
                             <div style="font-size: 0.8rem; color: var(--slate);">
                                 ${isOwner
-                                    ? 'Kelola peran pengguna, Admin Moderasi, dan Super Admin. 1 Akun WanDrone terpadu dan sinkron dengan Konsol Lisensi.'
-                                    : 'Seluruh akun WanDrone terpadu dengan Konsol Lisensi, dilengkapi tag peran dan kontrol keamanan.'}
+                                    ? 'Kelola peran pengguna, Admin Moderasi, dan Super Admin. 1 Akun WanDrone terpadu dan sinkron dengan Lisensi WanDrone.'
+                                    : 'Seluruh akun WanDrone terpadu dengan Lisensi WanDrone, dilengkapi tag peran dan kontrol keamanan.'}
                             </div>
                         </div>
                         <div class="tw-admin-user-search-wrap">
                             <input type="text" id="filter-user-input" oninput="renderAdminUnifiedUsersView(this.value)" placeholder="Cari nama, user, kontak, role..." value="${escapeHtml(filterText)}" class="form-control" style="font-size: 0.8125rem; padding: 0.35rem 0.75rem; height: 36px; border-radius: 999px;"/>
                             <button type="button" onclick="refreshAllUsersData()" class="tw-btn-2" style="padding: 0 0.85rem; font-size: 0.78rem; height: 36px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;">Segarkan</button>
-                            <a href="console-lisensi.html" class="tw-btn" style="padding: 0 0.9rem; font-size: 0.78rem; height: 36px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; white-space: nowrap;">Konsol Lisensi &rarr;</a>
+                            <a href="console-lisensi.html" class="tw-btn" style="padding: 0 0.9rem; font-size: 0.78rem; height: 36px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; white-space: nowrap;">Kelola Lisensi WanDrone &rarr;</a>
                         </div>
                     </div>
 
@@ -7916,8 +7917,8 @@
                                     <span>Admin</span>
                                 </button>
                             ` : ''}
-                            <a href="console-lisensi.html" class="tw-btn-2" style="height: 34px; padding: 0 0.9rem; font-size: 0.8rem; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;" title="Buka Portal &amp; Console Lisensi WanDrone">
-                                <span>Konsol Lisensi &rarr;</span>
+                            <a href="console-lisensi.html" class="tw-btn-2" style="height: 34px; padding: 0 0.9rem; font-size: 0.8rem; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;" title="Buka Lisensi WanDrone (WD Tweak &amp; Ortho)">
+                                <span>Lisensi WanDrone &rarr;</span>
                             </a>
                             <button type="button" onclick="openUserDashboardModal()" class="${isAdminRole ? 'tw-btn-2' : 'tw-btn'}" style="height: 34px; padding: 0 0.9rem; font-size: 0.8rem; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center;">
                                 <span>Profil</span>
@@ -7958,7 +7959,7 @@
                     composerAvatarSlot.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>';
                 }
                 if (bannerTitle) bannerTitle.textContent = 'Komunitas Pilot';
-                if (bannerDesc) bannerDesc.textContent = 'Masuk dengan Akun WanDrone untuk berdiskusi, mengumpulkan poin reputasi, dan akses Konsol Lisensi.';
+                if (bannerDesc) bannerDesc.textContent = 'Masuk dengan Akun WanDrone untuk berdiskusi, mengumpulkan poin reputasi, dan akses Lisensi WanDrone.';
                 if (bannerAction) {
                     bannerAction.innerHTML = `
                         <button type="button" onclick="openUserAuthModal('login')" class="tw-btn" style="height: 36px; padding: 0 1rem; font-size: 0.8125rem; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center;">
@@ -8609,15 +8610,15 @@
             const licBtnText = document.getElementById('dash-license-card-btn-text');
             if (licTitle && licDesc && licLink && licBtnText) {
                 if (isAdminProfile) {
-                    licTitle.textContent = 'Console Lisensi';
-                    licDesc.textContent = 'Kelola lisensi pengguna, paket, dan perangkat aktif.';
+                    licTitle.textContent = 'Lisensi WanDrone';
+                    licDesc.textContent = 'Kelola lisensi & perangkat WD Tweak & Ortho.';
                     licLink.href = 'console-lisensi.html';
-                    licBtnText.innerHTML = 'Buka Console Admin &rarr;';
+                    licBtnText.innerHTML = 'Kelola Lisensi WanDrone &rarr;';
                 } else {
-                    licTitle.textContent = 'Lisensi Saya';
-                    licDesc.textContent = 'Cek masa aktif, fitur terbuka, dan daftarkan perangkat.';
+                    licTitle.textContent = 'Lisensi WanDrone';
+                    licDesc.textContent = 'Cek masa aktif & perangkat WD Tweak & Ortho.';
                     licLink.href = 'console-lisensi.html';
-                    licBtnText.innerHTML = 'Buka Portal Lisensi &rarr;';
+                    licBtnText.innerHTML = 'Lisensi WanDrone &rarr;';
                 }
             }
             const isMainAccount = user.role === 'superadmin' || isOwnerUsername(user.username);

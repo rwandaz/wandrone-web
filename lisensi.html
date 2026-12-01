@@ -473,7 +473,7 @@
             align-items: center;
         }
 
-        .tw-btn, .tw-btn-2, .tw-btn-wa {
+        .tw-btn, .tw-btn-2, .tw-btn-wa, .tw-btn-tw {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -536,6 +536,31 @@
 
         .tw-btn-wa:hover {
             background: #20BA5A !important;
+        }
+
+        .tw-btn-tw {
+            background: #FEF3C7 !important;
+            border-color: #D97706 !important;
+            color: #78350F !important;
+            font-weight: 600;
+        }
+
+        .tw-btn-tw:hover {
+            background: #FDE68A !important;
+            border-color: #B45309 !important;
+            color: #451A03 !important;
+        }
+
+        .tw-band .tw-btn-tw {
+            background: #F59E0B !important;
+            border-color: #F59E0B !important;
+            color: #0A0E16 !important;
+        }
+
+        .tw-band .tw-btn-tw:hover {
+            background: #FBBF24 !important;
+            border-color: #FBBF24 !important;
+            color: #0A0E16 !important;
         }
 
         .tw-chips {
@@ -619,7 +644,7 @@
                 justify-content: center !important;
                 text-align: center !important;
             }
-            .tw-btn, .tw-btn-2, .tw-btn-wa {
+            .tw-btn, .tw-btn-2, .tw-btn-wa, .tw-btn-tw {
                 font-size: 0.875rem !important;
                 padding: 0.55rem 0.95rem !important;
                 min-height: 40px !important;
@@ -1294,7 +1319,7 @@
         }
 
         /* Unified 3-Tier Button Scale */
-        .tw-btn, .tw-btn-2, .tw-btn-wa {
+        .tw-btn, .tw-btn-2, .tw-btn-wa, .tw-btn-tw {
             border-radius: 8px;
             font-family: var(--body);
             font-weight: 600;
@@ -1576,7 +1601,7 @@
 
                 <div class="nav-actions">
                     <a href="console-lisensi.html" class="tw-btn tw-nav-btn tw-nav-desktop-only">
-                        Portal Akun &amp; Lisensi &rarr;
+                        Lisensi WanDrone &rarr;
                     </a>
                     <button id="tw-nav-toggle" class="tw-nav-toggle" aria-label="Buka Menu" onclick="toggleMobileNav()">
                         <svg id="tw-nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1598,7 +1623,8 @@
                     <li><a href="#alur-aktivasi" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg><span>Alur Aktivasi Perangkat</span></a></li>
                     <li><a href="#kontak-resmi" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span>Kontak Lisensi &amp; Teknis</span></a></li>
                     <li><a href="tanya-jawab.html" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span>Forum Tanya Jawab</span></a></li>
-                    <li><a href="console-lisensi.html" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link" style="color: var(--teal-deep); font-weight: 700;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Portal Akun &amp; Lisensi &rarr;</span></a></li>
+                    <li><a href="console-lisensi.html" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link" style="color: var(--teal-deep); font-weight: 700;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Lisensi WanDrone &rarr;</span></a></li>
+                    <li><a href="https://fly.arkana.co.id/tweaker/" target="_blank" rel="noopener" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link" style="color: #B45309; font-weight: 700;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14L21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg><span>Lisensi TW &nearr;</span></a></li>
                 </ul>
             </div>
         </div>
@@ -1619,13 +1645,17 @@
                         <h1>Informasi Lisensi Ekosistem WanDrone</h1>
 
                         <p class="tw-standfirst">
-                            Satu <strong>Akun WanDrone</strong> untuk seluruh lisensi aplikasi: <strong>WanDrone Ortho Color Balance</strong> (Windows), <strong>WD Tweak</strong> (DJI RC/Android), dan <strong>TW-Mapper</strong>. Login langsung di aplikasi — ID perangkat dikenali dan dikunci otomatis.
+                            Terdapat 2 sistem lisensi: <strong>Lisensi WanDrone</strong> untuk <strong>WanDrone Ortho Color Balance</strong> &amp; <strong>WD Tweak</strong>, serta <strong>Lisensi TW</strong> untuk <strong>TW-Mapper</strong> &amp; <strong>TW Tweaks</strong>.
                         </p>
 
                         <div class="tw-btns" style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;">
                             <a href="console-lisensi.html" class="tw-btn tw-btn-lg" style="display: inline-flex; align-items: center; gap: 0.45rem;">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                                <span>Masuk Portal Akun &amp; Lisensi &rarr;</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                <span>Lisensi WanDrone &rarr;</span>
+                            </a>
+                            <a href="https://fly.arkana.co.id/tweaker/" target="_blank" rel="noopener" class="tw-btn-tw tw-btn-lg" style="display: inline-flex; align-items: center; gap: 0.45rem;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14L21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+                                <span>Lisensi TW &nearr;</span>
                             </a>
                             <a href="#paket-lisensi" class="tw-btn-2 tw-btn-lg">Pilihan Paket &darr;</a>
                         </div>
@@ -1679,15 +1709,15 @@
                         <div class="tw-app-switcher" role="tablist" aria-label="Pilih Aplikasi Lisensi">
                             <button type="button" class="tw-app-tab-btn is-active" data-app-tab="wdortho" role="tab" aria-selected="true" onclick="switchLicenseProduct('wdortho')">
                                 WanDrone Ortho Color Balance
-                                <small>Windows &bull; Trial 3 Hari &amp; Pro</small>
+                                <small>Windows &bull; <strong style="color:var(--teal-deep);">Lisensi WanDrone</strong></small>
                             </button>
                             <button type="button" class="tw-app-tab-btn" data-app-tab="wdtweak" role="tab" aria-selected="false" onclick="switchLicenseProduct('wdtweak')">
                                 WD Tweak
-                                <small>DJI RC &amp; Android &bull; Hobby &amp; Pro</small>
+                                <small>DJI RC &bull; <strong style="color:var(--teal-deep);">Lisensi WanDrone</strong></small>
                             </button>
                             <button type="button" class="tw-app-tab-btn" data-app-tab="twmapper" role="tab" aria-selected="false" onclick="switchLicenseProduct('twmapper')">
                                 TW-Mapper
-                                <small>Mapping Android &bull; Hobby &amp; Pro</small>
+                                <small>Mapping Android &bull; <strong style="color:#B45309;">Lisensi TW</strong></small>
                             </button>
                         </div>
 
@@ -1737,7 +1767,7 @@
                                     </ul>
                                     <div class="tw-license-btn-wrap" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
                                         <a href="https://wa.me/6285199391551?text=Halo%20Jejen,%20saya%20ingin%20aktivasi%20Paket%20Pro%20WanDrone%20Ortho%20Color%20Balance" class="tw-btn" target="_blank" rel="noopener">Pesan Paket Pro (WA)</a>
-                                        <a href="console-lisensi.html" class="tw-btn-2">Portal Akun</a>
+                                        <a href="console-lisensi.html" class="tw-btn-2">Lisensi WanDrone &rarr;</a>
                                     </div>
                                 </div>
                             </div>
@@ -1787,7 +1817,7 @@
                                     </ul>
                                     <div class="tw-license-btn-wrap" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
                                         <a href="https://wa.me/6285199391551?text=Halo%20Jejen,%20saya%20ingin%20aktivasi%20WD%20Tweak%20Pro" class="tw-btn" target="_blank" rel="noopener">Aktivasi WD Tweak Pro</a>
-                                        <a href="console-lisensi.html" class="tw-btn-2">Portal Akun</a>
+                                        <a href="console-lisensi.html" class="tw-btn-2">Lisensi WanDrone &rarr;</a>
                                     </div>
                                 </div>
                             </div>
@@ -1818,8 +1848,9 @@
                                     <li><span><strong>Bagi Misi &amp; Armada (Fleet Sync):</strong> Terima via Browser</span></li>
                                     <li><span><strong>Audit Foto SD Card &amp; Rute Penambal Otomatis</strong></span></li>
                                 </ul>
-                                <div class="tw-license-btn-wrap">
+                                <div class="tw-license-btn-wrap" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
                                     <a href="https://wa.me/6285199391551?text=Halo%20Ian,%20saya%20ingin%20konsultasi%20mengenai%20Paket%20Hobby%20TW-Mapper" class="tw-btn-2" target="_blank" rel="noopener">Konsultasi Paket Hobby</a>
+                                    <a href="https://fly.arkana.co.id/tweaker/" class="tw-btn-tw" target="_blank" rel="noopener">Lisensi TW &nearr;</a>
                                 </div>
                             </div>
 
@@ -1844,8 +1875,9 @@
                                     <li><span><strong>Follow Terrain 3D</strong> (DEM, GeoTIFF &amp; Kontur)</span></li>
                                     <li><span><strong>Drone Tools:</strong> FCC Boost, Altitude, ATTI, LED</span></li>
                                 </ul>
-                                <div class="tw-license-btn-wrap">
+                                <div class="tw-license-btn-wrap" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
                                     <a href="https://wa.me/6285199391551?text=Halo%20Ian,%20saya%20ingin%20konsultasi%20mengenai%20Paket%20Pro%20TW-Mapper" class="tw-btn" target="_blank" rel="noopener">Konsultasi Paket Pro</a>
+                                    <a href="https://fly.arkana.co.id/tweaker/" class="tw-btn-tw" target="_blank" rel="noopener">Lisensi TW &nearr;</a>
                                 </div>
                             </div>
                         </div>
@@ -1943,7 +1975,7 @@
                     <div class="col-lg-4 tw-side-head">
                         <h2 class="tw-h2">Alur aktivasi lisensi</h2>
                         <p class="tw-standfirst">
-                            Tiga langkah praktis untuk mengaktifkan lisensi TW-Mapper di perangkat remote controller Anda.
+                            Alur aktivasi untuk aplikasi ekosistem WanDrone (WD Tweak &amp; WanDrone Ortho). Untuk TW-Mapper, gunakan <strong>Lisensi TW</strong>.
                         </p>
                     </div>
 
@@ -1953,7 +1985,7 @@
                                 <div>
                                     <div class="tw-step-title">1. Buat / Masuk Akun WanDrone</div>
                                     <div class="tw-step-desc">
-                                        Daftar gratis di <a href="console-lisensi.html#register" style="color:var(--teal-deep); font-weight:600;">Portal Akun WanDrone</a>. Satu akun dipakai untuk semua aplikasi WanDrone.
+                                        Daftar gratis di <a href="console-lisensi.html#register" style="color:var(--teal-deep); font-weight:600;">Lisensi WanDrone</a>. Satu akun dipakai untuk WD Tweak &amp; WanDrone Ortho.
                                     </div>
                                 </div>
                             </li>
@@ -1978,16 +2010,22 @@
                         <div class="tw-info-callout" style="margin-top: 1.5rem; background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
                             <div>
                                 <div style="font-family: var(--display); font-size: 1.05rem; font-weight: 700; color: var(--ink);">
-                                    Portal Akun &amp; Perangkat
+                                    Akses Sistem Lisensi
                                 </div>
                                 <div style="font-size: 0.875rem; color: var(--slate); margin-top: 0.25rem;">
-                                    Buat akun baru, cek masa aktif lisensi, atau lepas kunci perangkat untuk paket Pro.
+                                    <strong>Lisensi WanDrone</strong> untuk WD Tweak &amp; Ortho &bull; <strong>Lisensi TW</strong> untuk TW-Mapper.
                                 </div>
                             </div>
-                            <a href="console-lisensi.html" class="tw-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.6rem 1.25rem; font-size: 0.875rem; min-height: 40px;">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                                <span>Buka Portal Akun Lisensi &rarr;</span>
-                            </a>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                <a href="console-lisensi.html" class="tw-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.6rem 1.15rem; font-size: 0.875rem; min-height: 40px;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                    <span>Lisensi WanDrone &rarr;</span>
+                                </a>
+                                <a href="https://fly.arkana.co.id/tweaker/" target="_blank" rel="noopener" class="tw-btn-tw" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.6rem 1.15rem; font-size: 0.875rem; min-height: 40px;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14L21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+                                    <span>Lisensi TW &nearr;</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2103,7 +2141,8 @@
                         <li><a href="#paket-lisensi">Pilihan Paket Lisensi</a></li>
                         <li><a href="#alur-aktivasi">Alur Aktivasi Perangkat</a></li>
                         <li><a href="tanya-jawab.html">Forum Tanya Jawab Komunitas</a></li>
-                        <li><a href="console-lisensi.html">Portal Akun &amp; Lisensi &rarr;</a></li>
+                        <li><a href="console-lisensi.html" style="color: var(--teal); font-weight: 600;">Lisensi WanDrone &rarr;</a> <span style="color: var(--muted-dark); font-size: 0.78rem;">(WD Tweaks &amp; Ortho)</span></li>
+                        <li><a href="https://fly.arkana.co.id/tweaker/" target="_blank" rel="noopener" style="color: #FBBF24; font-weight: 600;">Lisensi TW &nearr;</a> <span style="color: var(--muted-dark); font-size: 0.78rem;">(TW-Mapper)</span></li>
                         <li><a href="#kontak-resmi">Kontak Narahubung</a></li>
                     </ul>
                 </div>

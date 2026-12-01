@@ -109,7 +109,7 @@ CREATE OR REPLACE FUNCTION public._wan_verify_user_login_json(
 ) RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 DECLARE
     v_res JSONB;
@@ -152,7 +152,7 @@ CREATE OR REPLACE FUNCTION public.admin_upsert_license(
 ) RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 DECLARE
     v_role TEXT;
@@ -368,7 +368,7 @@ CREATE OR REPLACE FUNCTION public.public_check_or_activate_license(
 ) RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 DECLARE
     v_clean_q TEXT := UPPER(trim(COALESCE(p_query, '')));
@@ -389,13 +389,16 @@ BEGIN
 
     SELECT l.* INTO v_lic
     FROM public.licenses l
-    WHERE UPPER(l.license_key) = v_clean_q
-       OR EXISTS (
-           SELECT 1 FROM public.license_devices d
-           WHERE d.license_id = l.id
-             AND UPPER(d.device_id) = v_clean_q
-             AND d.status = 'active'
-       )
+    WHERE l.status <> 'deleted'
+      AND (
+          UPPER(l.license_key) = v_clean_q
+          OR EXISTS (
+              SELECT 1 FROM public.license_devices d
+              WHERE d.license_id = l.id
+                AND UPPER(d.device_id) = v_clean_q
+                AND d.status = 'active'
+          )
+      )
     ORDER BY l.created_at DESC
     LIMIT 1;
 
@@ -519,7 +522,7 @@ CREATE OR REPLACE FUNCTION public.public_claim_wdortho_trial(
 ) RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 BEGIN
     RAISE EXCEPTION 'Aktifkan Trial 3 Hari langsung dengan masuk menggunakan Akun WanDrone di aplikasi.';
@@ -539,7 +542,7 @@ CREATE OR REPLACE FUNCTION public.user_login_and_bind_app_license(
 ) RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 DECLARE
     v_user JSONB;
@@ -619,7 +622,8 @@ BEGIN
 
     SELECT l.* INTO v_lic
     FROM public.licenses l
-    WHERE LOWER(l.app_slug) = v_app_slug
+    WHERE l.status <> 'deleted'
+      AND LOWER(l.app_slug) = v_app_slug
       AND (
           LOWER(COALESCE(l.account_username, '')) = v_username
           OR LOWER(COALESCE(l.organization, '')) = '@' || v_username
@@ -900,7 +904,7 @@ CREATE OR REPLACE FUNCTION public.user_claim_wdortho_trial(
 ) RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 BEGIN
     RETURN public.user_login_and_bind_app_license(p_username, p_password, 'wdortho', p_device_id, p_device_name, TRUE);
@@ -915,7 +919,7 @@ CREATE OR REPLACE FUNCTION public.user_list_my_licenses(
 ) RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 DECLARE
     v_user JSONB;
@@ -1002,13 +1006,16 @@ BEGIN
     INTO v_licenses
     FROM public.licenses l
     LEFT JOIN public.license_applications a ON a.app_slug = l.app_slug
-    WHERE LOWER(COALESCE(l.account_username, '')) = v_username
-       OR LOWER(COALESCE(l.organization, '')) = '@' || v_username
-       OR LOWER(COALESCE(l.organization, '')) = v_username
-       OR LOWER(COALESCE(l.customer_contact, '')) = v_username
-       OR LOWER(COALESCE(l.customer_contact, '')) = '@' || v_username
-       OR (v_contact <> '' AND LOWER(COALESCE(l.customer_contact, '')) = LOWER(v_contact))
-       OR LOWER(COALESCE(l.customer_name, '')) = v_username;
+    WHERE l.status <> 'deleted'
+      AND (
+          LOWER(COALESCE(l.account_username, '')) = v_username
+          OR LOWER(COALESCE(l.organization, '')) = '@' || v_username
+          OR LOWER(COALESCE(l.organization, '')) = v_username
+          OR LOWER(COALESCE(l.customer_contact, '')) = v_username
+          OR LOWER(COALESCE(l.customer_contact, '')) = '@' || v_username
+          OR (v_contact <> '' AND LOWER(COALESCE(l.customer_contact, '')) = LOWER(v_contact))
+          OR LOWER(COALESCE(l.customer_name, '')) = v_username
+      );
 
     RETURN jsonb_build_object(
         'success', true,
@@ -1032,7 +1039,7 @@ CREATE OR REPLACE FUNCTION public.user_unbind_my_device(
 ) RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 DECLARE
     v_user JSONB;
@@ -1085,9 +1092,12 @@ BEGIN
         END IF;
     END IF;
 
-    DELETE FROM public.license_devices
+    UPDATE public.license_devices
+    SET status = 'released',
+        last_seen_at = NOW()
     WHERE license_id = p_license_id
-      AND UPPER(device_id) = v_clean_dev;
+      AND UPPER(device_id) = v_clean_dev
+      AND status = 'active';
 
     INSERT INTO public.license_audit_logs (actor_username, actor_role, action_type, license_key, app_slug, summary, meta)
     VALUES (

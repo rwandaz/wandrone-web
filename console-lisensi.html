@@ -2934,8 +2934,7 @@
                 if (isAdm) {
                     return '<div class="tw-card" style="text-align:center; padding:2rem 1.25rem;">' +
                         '<h3 style="font-size:1.1rem; margin-bottom:0.3rem;">Belum Ada Lisensi Terdaftar</h3>' +
-                        '<p style="font-size:0.84rem; color:var(--slate); margin-bottom:0.9rem;">Buat lisensi pertama untuk pengguna atau sinkronkan data server.</p>' +
-                        '<button type="button" class="tw-btn" onclick="openSubscriptionDialog()">+ Buat Lisensi</button>' +
+                        '<p style="font-size:0.84rem; color:var(--slate); margin-bottom:0;">Gunakan tombol + Buat Lisensi di bagian atas halaman atau segarkan data server.</p>' +
                     '</div>';
                 }
                 return '<div class="tw-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">' +
@@ -2944,7 +2943,6 @@
                         '<p style="font-size:0.84rem; color:var(--slate);">Lisensi WD Tweak maupun WanDrone Ortho Color Balance yang terhubung ke akun Anda tampil otomatis di sini. Untuk Trial 3 Hari WanDrone Ortho Color Balance, cukup login langsung dari aplikasinya.</p>' +
                     '</div>' +
                     '<div class="tw-row-actions">' +
-                        '<button type="button" class="tw-btn-2" onclick="refreshUserOwnLicenses()">Segarkan Akun</button>' +
                         '<a href="lisensi.html#kontak-resmi" class="tw-btn-2">Hubungi Jejen &rarr;</a>' +
                     '</div>' +
                 '</div>';
@@ -3051,8 +3049,7 @@
                         '<option value="expiring" ' + (filterLicensesMode === 'expiring' ? 'selected' : '') + '>Masa Aktif / Trial</option>' +
                     '</select>' +
                     (isAdm
-                        ? '<button type="button" class="tw-btn tw-btn-sm" onclick="openSubscriptionDialog()">+ Buat Lisensi</button>' +
-                          '<button type="button" class="tw-btn-2 tw-btn-sm" onclick="refreshAdminAllData()">Segarkan</button>'
+                        ? '<button type="button" class="tw-btn-2 tw-btn-sm" onclick="refreshAdminAllData()">Segarkan</button>'
                         : '') +
                   '</div>'
                 : '';
@@ -3082,8 +3079,7 @@
                 document.getElementById('workspace-content').innerHTML =
                     '<div class="tw-card">' +
                         '<h2 style="font-size:1.2rem; margin-bottom:0.35rem;">Perangkat Saya</h2>' +
-                        '<p style="font-size:0.84rem; color:var(--slate); margin-bottom:0.9rem;">Belum ada perangkat terdaftar. Masuk di aplikasi WanDrone menggunakan akun ini untuk mengaktifkan perangkat secara otomatis.</p>' +
-                        '<button type="button" class="tw-btn" onclick="switchSection(\'licenses\')">Kembali ke Lisensi &rarr;</button>' +
+                        '<p style="font-size:0.84rem; color:var(--slate); margin-bottom:0;">Belum ada perangkat terdaftar. Masuk di aplikasi WanDrone menggunakan akun ini untuk mengaktifkan perangkat secara otomatis, lalu cek status pada tab Lisensi di atas.</p>' +
                     '</div>';
                 return;
             }

@@ -8977,16 +8977,10 @@
         function handleCrossTabSessionSync() {
             const prevUser = currentPilotUser ? String(currentPilotUser.username || '') : '';
             const prevPass = currentPilotUser ? String(currentPilotUser.password_plain || '') : '';
-            const prevName = currentPilotUser ? String(currentPilotUser.full_name || '') : '';
-            const prevAvatar = currentPilotUser ? String(currentPilotUser.avatar_url || '') : '';
-            const prevRole = currentPilotUser ? String(currentPilotUser.role || '') : '';
             const nextUser = getActivePilotUser();
-            const nextUsername = nextUser ? String(nextUser.username || '') : '';
+            const nextName = nextUser ? String(nextUser.username || '') : '';
             const nextPass = nextUser ? String(nextUser.password_plain || '') : '';
-            const nextName = nextUser ? String(nextUser.full_name || '') : '';
-            const nextAvatar = nextUser ? String(nextUser.avatar_url || '') : '';
-            const nextRole = nextUser ? String(nextUser.role || '') : '';
-            if (prevUser !== nextUsername || prevPass !== nextPass || prevName !== nextName || prevAvatar !== nextAvatar || prevRole !== nextRole) {
+            if (prevUser !== nextName || prevPass !== nextPass) {
                 initPilotUserUI();
                 renderCommunityQuestions(null, true);
                 if (nextUser && nextPass) syncPilotUserStats();

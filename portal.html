@@ -340,6 +340,14 @@
             margin-bottom: 1rem;
         }
 
+        .toolbar-filters-pair {
+            display: grid;
+            grid-template-columns: minmax(150px, auto) minmax(135px, auto);
+            gap: 0.55rem;
+            align-items: center;
+        }
+        .toolbar-filters-pair .portal-select { height: 38px; min-width: 0; }
+
         .search-box {
             display: flex;
             align-items: center;
@@ -865,6 +873,10 @@
             }
             .hdr-btn svg { width: 12px; height: 12px; }
             .hdr-profile-name { max-width: 72px; }
+            .toolbar-row { flex-direction: column; align-items: stretch; }
+            .toolbar-row .search-box { width: 100%; min-width: 0 !important; flex: none !important; }
+            .toolbar-filters-pair { width: 100%; grid-template-columns: 1fr 1fr; }
+            .kpi-strip { grid-template-columns: 1fr 1fr; }
             .mobile-menu-btn, .mobile-nav-drawer { display: none !important; }
             .top-tabs {
                 order: 3;

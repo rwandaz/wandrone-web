@@ -429,6 +429,20 @@
         const willOpen = !dd.classList.contains('is-open');
         closeAllPortalDropdowns(dd);
         dd.classList.toggle('is-open', willOpen);
+        if (willOpen) {
+            const menu = dd.querySelector('.portal-dropdown-menu');
+            if (menu) {
+                const rect = dd.getBoundingClientRect();
+                const menuW = Math.max(menu.offsetWidth || 0, 190);
+                if (rect.right < menuW + 12) {
+                    menu.style.left = '0';
+                    menu.style.right = 'auto';
+                } else {
+                    menu.style.right = '0';
+                    menu.style.left = 'auto';
+                }
+            }
+        }
     }
 
     document.addEventListener('click', (e) => {

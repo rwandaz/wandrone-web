@@ -526,20 +526,21 @@
 
         container.innerHTML = `
             <div class="section-head">
-                <div>
+                <div style="min-width:0;flex:1 1 240px;">
                     <h1 class="section-title">Kelola Lisensi &amp; Aplikasi</h1>
                     <p class="section-sub">Terbitkan, edit, kunci, lepas perangkat, dan pantau kelas paket aplikasi.</p>
                 </div>
-                <div style="display:flex;gap:0.45rem;align-items:center;">
+                <div style="display:flex;gap:0.45rem;align-items:center;margin-left:auto;">
                     <div class="portal-dropdown">
                         <button type="button" class="btn-subtle btn-sm" onclick="togglePortalDropdown(this, event)">Opsi &#9662;</button>
                         <div class="portal-dropdown-menu">
+                            <button type="button" class="portal-dd-item" onclick="openSubscriptionDialog(); closeAllPortalDropdowns();">+ Buat Lisensi</button>
+                            <div class="portal-dd-sep"></div>
                             <button type="button" class="portal-dd-item" onclick="syncAdminDatabaseFromSupabase(true); closeAllPortalDropdowns();">Segarkan Data</button>
                             <button type="button" class="portal-dd-item" onclick="exportDatabaseJson(); closeAllPortalDropdowns();">Backup JSON</button>
                             <button type="button" class="portal-dd-item" onclick="openImportLegacyDialog(); closeAllPortalDropdowns();">Impor JSON</button>
                         </div>
                     </div>
-                    <button type="button" class="btn-teal btn-sm" onclick="openSubscriptionDialog()">+ Buat Lisensi</button>
                 </div>
             </div>
 
@@ -563,17 +564,19 @@
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                         <input type="text" class="search-input" value="${esc(adminLicSearch)}" oninput="handleAdminLicenseSearch(this.value)" placeholder="Cari pemilik, @username, nomor WA, kunci lisensi, atau Device ID...">
                     </div>
-                    <select class="portal-select" style="width:auto;" onchange="setAdminLicenseAppFilter(this.value)">
-                        <option value="all" ${adminLicAppFilter === 'all' ? 'selected' : ''}>Semua Aplikasi</option>
-                        ${getRegisteredApplications().map(a => `<option value="${esc(a.app_slug)}" ${adminLicAppFilter === a.app_slug ? 'selected' : ''}>${esc(a.app_name)}</option>`).join('')}
-                    </select>
-                    <select class="portal-select" style="width:auto;" onchange="setAdminLicenseStatusFilter(this.value)">
-                        <option value="all" ${adminLicStatusFilter === 'all' ? 'selected' : ''}>Semua Status</option>
-                        <option value="active" ${adminLicStatusFilter === 'active' ? 'selected' : ''}>Aktif</option>
-                        <option value="locked" ${adminLicStatusFilter === 'locked' ? 'selected' : ''}>Terkunci</option>
-                        <option value="trial" ${adminLicStatusFilter === 'trial' ? 'selected' : ''}>Trial</option>
-                        <option value="lifetime" ${adminLicStatusFilter === 'lifetime' ? 'selected' : ''}>Permanen</option>
-                    </select>
+                    <div class="toolbar-filters-pair">
+                        <select class="portal-select" onchange="setAdminLicenseAppFilter(this.value)">
+                            <option value="all" ${adminLicAppFilter === 'all' ? 'selected' : ''}>Semua Aplikasi</option>
+                            ${getRegisteredApplications().map(a => `<option value="${esc(a.app_slug)}" ${adminLicAppFilter === a.app_slug ? 'selected' : ''}>${esc(a.app_name)}</option>`).join('')}
+                        </select>
+                        <select class="portal-select" onchange="setAdminLicenseStatusFilter(this.value)">
+                            <option value="all" ${adminLicStatusFilter === 'all' ? 'selected' : ''}>Semua Status</option>
+                            <option value="active" ${adminLicStatusFilter === 'active' ? 'selected' : ''}>Aktif</option>
+                            <option value="locked" ${adminLicStatusFilter === 'locked' ? 'selected' : ''}>Terkunci</option>
+                            <option value="trial" ${adminLicStatusFilter === 'trial' ? 'selected' : ''}>Trial</option>
+                            <option value="lifetime" ${adminLicStatusFilter === 'lifetime' ? 'selected' : ''}>Permanen</option>
+                        </select>
+                    </div>
                 </div>
                 <div id="admin-licenses-list-slot">${renderLicensesRowsHtml(allLics, true)}</div>
             `}

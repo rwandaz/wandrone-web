@@ -1420,14 +1420,17 @@
             <div class="modal-body">
                 <input type="hidden" id="sub-id"/>
                 <div class="form-grid-2">
-                    <div class="form-group">
-                        <label class="form-label" for="sub-customer-name">Nama Pemilik (Akun WanDrone)</label>
-                        <input type="text" id="sub-customer-name" class="form-control" list="sub-account-list" placeholder="Nama pengguna / pilih Akun WanDrone" onchange="onSubAccountPick(this.value)" required/>
-                        <datalist id="sub-account-list"></datalist>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label class="form-label" for="sub-account-select">Pilih Akun WanDrone Pemilik</label>
+                        <select id="sub-account-select" class="form-select" onchange="onSubAccountSelect(this.value)" required></select>
                     </div>
                     <div class="form-group">
-                        <label class="form-label" for="sub-customer-contact">Kontak (WA / Email)</label>
-                        <input type="text" id="sub-customer-contact" class="form-control" placeholder="0812... / email" required/>
+                        <label class="form-label" for="sub-customer-name">Nama Pemilik (Otomatis)</label>
+                        <input type="text" id="sub-customer-name" class="form-control" style="background:var(--surface); cursor:default;" placeholder="Otomatis dari Akun WanDrone" readonly required/>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="sub-customer-contact">Kontak WA / Email (Otomatis)</label>
+                        <input type="text" id="sub-customer-contact" class="form-control" style="background:var(--surface); cursor:default;" placeholder="Otomatis dari Akun WanDrone" readonly required/>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="sub-product">Aplikasi</label>
@@ -1464,13 +1467,9 @@
                         <label class="form-label" for="sub-custom-date">Berlaku Hingga Tanggal</label>
                         <input type="date" id="sub-custom-date" class="form-control" oninput="onSubCustomInput('date')" onchange="onSubCustomInput('date')"/>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label" for="sub-device-limit">Batas Perangkat</label>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label class="form-label" for="sub-device-limit">Batas Perangkat (Otomatis terikat saat login di aplikasi)</label>
                         <input type="number" id="sub-device-limit" class="form-control" min="1" max="999" value="2" required/>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="sub-init-device">Device ID Awal (Opsional)</label>
-                        <input type="text" id="sub-init-device" class="form-control" style="font-family:var(--mono);" placeholder="16-Hex (DJI RC / PC Windows)"/>
                     </div>
                 </div>
 
@@ -1821,13 +1820,39 @@
             });
         }
 
-        function populateForumAccountsDatalist() {
-            const dl = document.getElementById('sub-account-list');
-            if (!dl) return;
-            dl.innerHTML = getCombinedAccountsList().map(function (u) {
+        function populateForumAccountsSelect(preferredUsername, fallbackName, fallbackContact) {
+            const sel = document.getElementById('sub-account-select');
+            if (!sel) return;
+            const accounts = getCombinedAccountsList();
+            let optionsHtml = accounts.map(function (u) {
                 const label = (u.full_name || u.username) + ' (@' + u.username + ') • ' + (u.contact_info || '-');
-                return '<option value="' + esc(u.full_name || u.username) + '" label="' + esc(label) + '"></option>';
+                return '<option value="' + esc(String(u.username || '').toLowerCase()) + '">' + esc(label) + '</option>';
             }).join('');
+
+            const cleanPref = String(preferredUsername || '').trim().replace(/^@/, '').toLowerCase();
+            const matchedAcc = accounts.find(function (u) {
+                const uname = String(u.username || '').trim().toLowerCase();
+                if (cleanPref && uname === cleanPref) return true;
+                if (fallbackContact && String(u.contact_info || '').trim().toLowerCase() === String(fallbackContact).trim().toLowerCase()) return true;
+                if (fallbackName && String(u.full_name || '').trim().toLowerCase() === String(fallbackName).trim().toLowerCase()) return true;
+                return false;
+            });
+
+            if (matchedAcc) {
+                sel.innerHTML = optionsHtml;
+                sel.value = String(matchedAcc.username || '').toLowerCase();
+            } else if (fallbackName) {
+                const legacyLabel = fallbackName + (fallbackContact ? ' (' + fallbackContact + ')' : '');
+                sel.innerHTML = '<option value="__legacy__">' + esc(legacyLabel) + '</option>' + optionsHtml;
+                sel.value = '__legacy__';
+            } else if (accounts.length > 0) {
+                const defUser = accounts.find(function (u) { return String(u.role || 'user').toLowerCase() === 'user'; }) || accounts[0];
+                sel.innerHTML = optionsHtml;
+                sel.value = String(defUser.username || '').toLowerCase();
+            } else {
+                sel.innerHTML = '<option value="">Belum ada Akun WanDrone</option>';
+                sel.value = '';
+            }
         }
 
         async function syncAdminDatabaseFromSupabase() {
@@ -1868,7 +1893,7 @@
             if (admRes.status === 'fulfilled' && !admRes.value.error && Array.isArray(admRes.value.data)) {
                 legacyAdminAccountsList = admRes.value.data;
             }
-            populateForumAccountsDatalist();
+            populateForumAccountsSelect();
         }
 
         function doesLicenseMatchUser(lic, user, includeCreatedBy) {
@@ -3291,13 +3316,39 @@
         }
 
         let subTargetUsername = '';
+        let subLegacyFallbackOwner = { name: '', contact: '', username: '' };
 
-        function openSubscriptionDialog(licId) {
+        function onSubAccountSelect(selectedUsername) {
+            const val = String(selectedUsername || '').trim().toLowerCase();
+            const nameEl = document.getElementById('sub-customer-name');
+            const contactEl = document.getElementById('sub-customer-contact');
+            if (val === '__legacy__') {
+                subTargetUsername = subLegacyFallbackOwner.username || '';
+                if (nameEl) nameEl.value = subLegacyFallbackOwner.name || '';
+                if (contactEl) contactEl.value = subLegacyFallbackOwner.contact || '';
+                return;
+            }
+            const user = getCombinedAccountsList().find(function (u) {
+                return String(u.username || '').trim().toLowerCase() === val;
+            });
+            if (user) {
+                subTargetUsername = String(user.username || '').trim().toLowerCase();
+                if (nameEl) nameEl.value = user.full_name || user.username || '';
+                if (contactEl) contactEl.value = user.contact_info || ('@' + user.username);
+            } else {
+                subTargetUsername = '';
+                if (nameEl) nameEl.value = '';
+                if (contactEl) contactEl.value = '';
+            }
+        }
+
+        function openSubscriptionDialog(licId, preferredUsername) {
             if (!currentUser.authenticated || !currentUser.isAdmin) {
                 showToast('Akses ditolak.');
                 return;
             }
             subTargetUsername = '';
+            subLegacyFallbackOwner = { name: '', contact: '', username: '' };
             const dlg = document.getElementById('subscription-dialog');
             populateProductSelect();
 
@@ -3306,8 +3357,14 @@
                 if (!lic) return;
                 document.getElementById('subscription-title').textContent = 'Edit Lisensi • ' + lic.customer_name;
                 document.getElementById('sub-id').value = lic.id;
-                document.getElementById('sub-customer-name').value = lic.customer_name || '';
-                document.getElementById('sub-customer-contact').value = lic.customer_contact || '';
+                subLegacyFallbackOwner = {
+                    name: lic.customer_name || '',
+                    contact: lic.customer_contact || '',
+                    username: lic.account_username || ''
+                };
+                populateForumAccountsSelect(lic.account_username, lic.customer_name, lic.customer_contact);
+                onSubAccountSelect(document.getElementById('sub-account-select').value);
+
                 document.getElementById('sub-product').value = lic.app_slug || 'wdtweak';
                 syncTierOptionsForSelectedApp(lic.tier_slug || 'pro');
 
@@ -3333,13 +3390,13 @@
                     ? formatIsoDateLocal(Date.parse(lic.expires_at))
                     : formatIsoDateLocal(Date.now() + remDays * 86400000);
                 document.getElementById('sub-device-limit').value = lic.max_devices || 2;
-                document.getElementById('sub-init-device').value = '';
                 document.getElementById('sub-notes').value = lic.notes || '';
             } else {
                 document.getElementById('subscription-title').textContent = 'Buat Lisensi Baru';
                 document.getElementById('sub-id').value = '';
-                document.getElementById('sub-customer-name').value = '';
-                document.getElementById('sub-customer-contact').value = '';
+                populateForumAccountsSelect(preferredUsername || '');
+                onSubAccountSelect(document.getElementById('sub-account-select').value);
+
                 document.getElementById('sub-product').value = 'wdtweak';
                 syncTierOptionsForSelectedApp('pro');
                 document.getElementById('sub-plan').value = 'yearly';
@@ -3347,7 +3404,6 @@
                 document.getElementById('sub-custom-days').value = 30;
                 document.getElementById('sub-custom-date').value = formatIsoDateLocal(Date.now() + 30 * 86400000);
                 document.getElementById('sub-device-limit').value = 2;
-                document.getElementById('sub-init-device').value = '';
                 document.getElementById('sub-notes').value = '';
             }
 
@@ -3360,17 +3416,7 @@
 
         function openSubscriptionDialogForUser(encodedUsername) {
             const targetU = decodeURIComponent(String(encodedUsername || '')).trim().toLowerCase();
-            const user = getCombinedAccountsList().find(function (u) {
-                return String(u.username || '').trim().toLowerCase() === targetU;
-            });
-            openSubscriptionDialog();
-            if (user) {
-                subTargetUsername = user.username || '';
-                document.getElementById('sub-customer-name').value = user.full_name || user.username || '';
-                const cInput = document.getElementById('sub-customer-contact');
-                cInput.value = user.contact_info || ('@' + user.username);
-                cInput.dataset.autofilled = '1';
-            }
+            openSubscriptionDialog(undefined, targetU);
         }
 
         function openCreateUserDialog() {
@@ -3445,22 +3491,6 @@
             }
         }
 
-        function onSubAccountPick(selectedName) {
-            const q = String(selectedName || '').trim().toLowerCase();
-            const list = getCombinedAccountsList();
-            if (!q || !list.length) return;
-            const hit = list.find(function (u) {
-                return String(u.full_name || '').trim().toLowerCase() === q || String(u.username || '').trim().toLowerCase() === q;
-            });
-            if (hit && hit.contact_info) {
-                const contactEl = document.getElementById('sub-customer-contact');
-                if (contactEl && (!contactEl.value.trim() || contactEl.dataset.autofilled === '1')) {
-                    contactEl.value = hit.contact_info;
-                    contactEl.dataset.autofilled = '1';
-                }
-            }
-        }
-
         async function handleSaveSubscription(e) {
             e.preventDefault();
             if (!currentUser.authenticated || !currentUser.isAdmin) {
@@ -3470,6 +3500,10 @@
             const id = document.getElementById('sub-id').value.trim();
             const name = document.getElementById('sub-customer-name').value.trim();
             const contact = document.getElementById('sub-customer-contact').value.trim();
+            if (!name || !contact) {
+                showToast('Pilih Akun WanDrone pemilik lisensi terlebih dahulu.');
+                return;
+            }
             const appSlug = document.getElementById('sub-product').value || 'wdtweak';
             const tier = document.getElementById('sub-tier').value;
             const calcDur = computeDurationFromForm();
@@ -3477,13 +3511,11 @@
             const durationDays = calcDur.durationDays;
             const expiresAt = calcDur.expiresAt;
             const deviceLimit = Math.max(1, Number(document.getElementById('sub-device-limit').value) || 1);
-            const initDev = WanLicenseEngine.sanitizeDeviceId(document.getElementById('sub-init-device').value);
             const notes = document.getElementById('sub-notes').value.trim();
 
             const appList = getRegisteredApplications();
             const matchedApp = appList.find(function (a) { return String(a.app_slug || '').toLowerCase() === String(appSlug).toLowerCase(); });
             const keyPrefix = (matchedApp && matchedApp.key_prefix) || (String(appSlug).toLowerCase() === 'wdortho' ? 'WDO' : 'WDT');
-            const appPlatform = (matchedApp && Array.isArray(matchedApp.platforms) && matchedApp.platforms[0]) || (String(appSlug).toLowerCase() === 'wdortho' ? 'windows' : 'android_rc');
             const matchedTier = (state.tiers || []).find(function (t) {
                 return String(t.app_slug || '').toLowerCase() === String(appSlug).toLowerCase() && t.tier_slug === tier;
             });
@@ -3496,27 +3528,11 @@
                 ? matchedTier.features.slice()
                 : (tier === 'hobby' && String(appSlug).toLowerCase() === 'wdtweak' ? ['waypoint_bridge'] : allAppFeatures);
 
-            let initTokenStr = '';
             const nowIso = new Date().toISOString();
             const tierCode = tier === 'enterprise' ? 'ENT' : (tier === 'trial' ? 'TRI' : (tier === 'hobby' ? 'HOB' : 'PRO'));
             const randHex = function () { return Math.floor(0x1000 + Math.random() * 0xEFFF).toString(16).toUpperCase(); };
             const existingLic = id ? (state.licenses || []).find(function (l) { return l.id === id; }) : null;
             const provisionalKey = existingLic ? existingLic.license_key : (keyPrefix + '-' + tierCode + '-26-' + randHex() + '-' + randHex());
-
-            if (initDev.length >= 6) {
-                try {
-                    const tok = await WanLicenseEngine.generateOfflineToken({
-                        app_slug: appSlug,
-                        tier_slug: tier,
-                        device_id: initDev,
-                        customer_name: name,
-                        customer_contact: contact,
-                        license_key: provisionalKey,
-                        expires_at: expiresAt
-                    });
-                    initTokenStr = tok.token;
-                } catch (_) {}
-            }
 
             const matchedAcc = getCombinedAccountsList().find(function (u) {
                 const nl = name.toLowerCase();
@@ -3560,11 +3576,6 @@
                     if (isUuid(id)) payload.id = id;
                     else payload.license_key = provisionalKey;
                     if (expiresAt) payload.custom_expires_at = expiresAt;
-                    if (initDev.length >= 6) {
-                        payload.initial_device_id = initDev;
-                        payload.initial_device_name = appPlatform === 'windows' ? 'Windows PC' : 'Remote / Perangkat';
-                        payload.initial_offline_token = initTokenStr;
-                    }
                     const { data, error } = await client.rpc('admin_upsert_license', {
                         admin_user: currentUser.username,
                         admin_pass: currentUser.password_plain,
@@ -3580,7 +3591,6 @@
             }
 
             if (!syncedRemote) {
-                let targetLic;
                 if (id) {
                     const idx = (state.licenses || []).findIndex(function (l) { return l.id === id; });
                     if (idx >= 0) {
@@ -3599,10 +3609,9 @@
                             notes: notes,
                             updated_at: nowIso
                         });
-                        targetLic = state.licenses[idx];
                     }
                 } else {
-                    targetLic = {
+                    state.licenses.unshift({
                         id: 'lic-' + Date.now(),
                         license_key: provisionalKey,
                         app_slug: appSlug,
@@ -3623,21 +3632,6 @@
                         created_by: currentUser.username,
                         created_at: nowIso,
                         updated_at: nowIso
-                    };
-                    state.licenses.unshift(targetLic);
-                }
-
-                if (initDev.length >= 6 && targetLic) {
-                    state.devices.push({
-                        id: 'dev-' + Date.now(),
-                        license_id: targetLic.id,
-                        device_id: initDev,
-                        device_name: appPlatform === 'windows' ? 'Windows PC' : 'Remote / Perangkat',
-                        platform: appPlatform,
-                        offline_token: initTokenStr,
-                        first_activated_at: nowIso,
-                        last_seen_at: nowIso,
-                        status: 'active'
                     });
                 }
                 WanLicenseEngine.saveLocalDb(state);
@@ -3845,126 +3839,20 @@
                 }
             }
 
-            const canBind = isAdm && !resolved.isRemote;
-            const bindBoxHtml = canBind
-                ? '<div style="background:var(--mist); border:1px solid var(--line); border-radius:10px; padding:0.9rem;">' +
-                    '<div style="font-weight:700; font-size:0.85rem; color:var(--ink); margin-bottom:0.5rem;">+ Daftarkan Perangkat (Admin &bull; Sisa Slot: ' + Math.max(0, lic.max_devices - devs.length) + ')</div>' +
-                    '<div class="tw-check-row" style="margin-top:0;">' +
-                        '<input type="text" id="modal-new-dev-id" class="form-control" placeholder="Device ID (PC Windows / DJI RC)" autocorrect="off" autocapitalize="none" spellcheck="false"/>' +
-                        '<input type="text" id="modal-new-dev-name" class="form-control" style="font-family:var(--body);" placeholder="Nama Perangkat (cth: Laptop Kerja / RC 2)"/>' +
-                        '<button type="button" class="tw-btn" onclick="bindDeviceFromModal(\'' + esc(lic.id) + '\')">Aktifkan</button>' +
-                    '</div>' +
-                  '</div>'
-                : '<div class="tw-alert is-info" style="display:block; margin-bottom:0;">' +
+            const slotsRemaining = Math.max(0, (lic.max_devices || 1) - devs.length);
+            const bindBoxHtml =
+                '<div class="tw-alert is-info" style="display:block; margin-bottom:0;">' +
                     (lic.is_locked
                         ? 'Lisensi terkunci atau habis masa aktif.'
                         : (isTrialLic
-                            ? 'Paket Trial terkunci permanen pada perangkat pertama (0x pindah, offline maks. 24 jam).'
-                            : 'Login langsung dari aplikasi menggunakan Akun WanDrone ini untuk mengikat perangkat dan sertifikat elektronik secara otomatis.')) +
-                  '</div>';
+                            ? 'Paket Trial otomatis mengunci perangkat pertama saat pengguna login dari aplikasi (0x pindah, offline maks. 24 jam).'
+                            : (slotsRemaining === 0
+                                ? 'Semua slot perangkat terpakai (' + devs.length + '/' + (lic.max_devices || 1) + '). Perangkat didaftarkan otomatis saat login dari aplikasi — lepas salah satu perangkat di atas terlebih dahulu jika ingin memindahkan ke perangkat lain.'
+                                : 'Perangkat dan sertifikat elektronik didaftarkan otomatis saat pengguna login menggunakan Akun WanDrone di aplikasi.'))) +
+                '</div>';
 
             document.getElementById('customer-devices-content').innerHTML = listHtml + bindBoxHtml;
             document.getElementById('customer-devices-dialog').showModal();
-        }
-
-        async function bindDeviceFromModal(licId) {
-            if (!currentUser.authenticated) return;
-            const resolved = resolveAccessibleLicense(licId);
-            if (!resolved) {
-                showToast('Akses ditolak.');
-                return;
-            }
-            const lic = resolved.lic;
-            if (!currentUser.isAdmin && lic.is_locked) {
-                showToast('Lisensi sedang terkunci.');
-                return;
-            }
-            const devId = WanLicenseEngine.sanitizeDeviceId(document.getElementById('modal-new-dev-id').value);
-            const devName = (document.getElementById('modal-new-dev-name').value || '').trim() || 'Remote / Perangkat';
-            if (devId.length < 6) {
-                showToast('Device ID minimal 6 karakter.');
-                return;
-            }
-            const devs = resolved.devs;
-            if (devs.length >= lic.max_devices) {
-                showToast('Kuota perangkat penuh.');
-                return;
-            }
-            let tokStr = '';
-            try {
-                const res = await WanLicenseEngine.generateOfflineToken({
-                    app_slug: lic.app_slug,
-                    tier_slug: lic.tier_slug,
-                    device_id: devId,
-                    customer_name: lic.customer_name,
-                    customer_contact: lic.customer_contact,
-                    license_key: lic.license_key,
-                    expires_at: lic.expires_at
-                });
-                tokStr = res.token;
-            } catch (_) {}
-
-            const client = getSupabaseClient();
-            if (resolved.isRemote && client) {
-                try {
-                    const { data, error } = await client.rpc('public_check_or_activate_license', {
-                        p_query: lic.license_key,
-                        p_device_id: devId,
-                        p_device_name: devName,
-                        p_action: 'activate'
-                    });
-                    if (error) {
-                        showToast(error.message || 'Gagal mengaktifkan perangkat.');
-                        return;
-                    }
-                    if (data && data.found) {
-                        const updated = upsertCheckedRemoteLicense(data);
-                        if (updated) {
-                            selectedLicenseKeyOrId = getLicenseUiKey(updated);
-                        }
-                        saveCheckedLicenseKeyForUser(currentUser.username, data.license_key);
-                    }
-                } catch (err) {
-                    showToast(err.message || 'Gagal menghubungi server.');
-                    return;
-                }
-            } else {
-                state.devices = (state.devices || []).filter(function (d) {
-                    return !(d.license_id === licId && d.device_id === devId);
-                });
-                state.devices.push({
-                    id: 'dev-' + Date.now(),
-                    license_id: licId,
-                    device_id: devId,
-                    device_name: devName,
-                    platform: 'android_rc',
-                    offline_token: tokStr,
-                    first_activated_at: new Date().toISOString(),
-                    last_seen_at: new Date().toISOString(),
-                    status: 'active'
-                });
-                WanLicenseEngine.saveLocalDb(state);
-
-                if (currentUser.isAdmin && isUuid(licId) && client && currentUser.password_plain) {
-                    try {
-                        const { data, error } = await client.rpc('admin_manage_license_action', {
-                            admin_user: currentUser.username,
-                            admin_pass: currentUser.password_plain,
-                            p_action: 'bind_device',
-                            p_license_id: licId,
-                            p_meta: { device_id: devId, device_name: devName, offline_token: tokStr }
-                        });
-                        if (!error && data && data.success) {
-                            await syncAdminDatabaseFromSupabase();
-                        }
-                    } catch (_) {}
-                }
-            }
-
-            updateTabCounts();
-            switchSection(currentSection);
-            openCustomerDevicesDialog(licId);
-            showToast('Perangkat ' + devId + ' diaktifkan.');
         }
 
         async function removeDeviceSlot(licId, deviceId) {

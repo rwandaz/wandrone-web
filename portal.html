@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanDrone — Portal Terpadu Forum, Lisensi &amp; Akun</title>
+    <meta name="description" content="Portal Terpadu WanDrone: forum tanya jawab pilot, manajemen lisensi WD Tweak dan WanDrone Ortho, perangkat terdaftar, serta pengaturan akun.">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="wandrone-analytics.js"></script>
+    <style>
+        :root {
+            --ink: #0A0E16;
+            --slate: #1E293B;
+            --slate-muted: #64748B;
+            --teal: #2DD4BF;
+            --teal-deep: #0F766E;
+            --surface: #F8FAFC;
+            --white: #FFFFFF;
+            --line: #E2E8F0;
+            --line-dark: rgba(232, 238, 244, 0.14);
+            --danger: #B91C1C;
+            --display: 'Barlow Semi Condensed', sans-serif;
+            --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --mono: 'JetBrains Mono', monospace;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            font-family: var(--sans);
+            color: var(--ink);
+            background: #F1F5F9;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; }
+        .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+        /* TOP BAR (TABS LANGSUNG DI HEADER, TANPA HERO BANNER) */
+        .top-header {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            background: var(--ink);
+            color: #E8EEF4;
+            border-bottom: 1px solid rgba(232, 238, 244, 0.12);
+        }
+
+        .top-header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-shrink: 0;
+        }
+
+        .brand-link img {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .brand-text-wrap {
+            display: flex;
+            align-items: baseline;
+            gap: 0.45rem;
+        }
+
+        .brand-title {
+            font-family: var(--display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: #FFFFFF;
+        }
+
+        .brand-sub {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #94A3B8;
+        }
+
+        .top-tabs {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            height: 100%;
+        }
+
+        .top-tab {
+            position: relative;
+            background: transparent;
+            border: none;
+            color: #94A3B8;
+            height: 100%;
+            padding: 0 0.95rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: color 0.15s ease;
+        }
+
+        .top-tab:hover { color: #FFFFFF; }
+        .top-tab.is-active { color: var(--teal); }
+        .top-tab-count { font-family: var(--mono); font-size: 0.72rem; opacity: 0.8; }
+        .top-tab.is-active::after {
+            content: "";
+            position: absolute;
+            left: 0.75rem;
+            right: 0.75rem;
+            bottom: 0;
+            height: 2.5px;
+            background: var(--teal);
+            border-radius: 2px 2px 0 0;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .hdr-btn {
+            height: 34px;
+            padding: 0 0.8rem;
+            border-radius: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: #E8EEF4;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .hdr-btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.28); }
+        .hdr-btn.is-primary { background: var(--teal); color: var(--ink); border-color: var(--teal); font-weight: 700; }
+        .hdr-btn.is-primary:hover { background: #5EEAD4; }
+        .hdr-btn.is-admin-active { background: var(--teal-deep); border-color: var(--teal); color: #FFFFFF; }
+        .hdr-btn.is-logout { color: #FCA5A5; border-color: rgba(248, 113, 113, 0.35); }
+        .hdr-profile-name { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .mobile-menu-btn {
+            display: none;
+            width: 36px;
+            height: 36px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: #FFFFFF;
+            cursor: pointer;
+        }
+
+        .mobile-nav-drawer {
+            display: none;
+            background: #111827;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.75rem 1.25rem;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .mobile-nav-drawer.is-open { display: flex; }
+
+        .mobile-nav-item {
+            background: transparent;
+            border: 1px solid transparent;
+            color: #CBD5E1;
+            padding: 0.55rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+        }
+        .mobile-nav-item.is-active { background: rgba(45, 212, 191, 0.12); color: var(--teal); border-color: rgba(45, 212, 191, 0.3); }
+        .mobile-nav-item.is-accent { background: var(--teal); color: var(--ink); font-weight: 700; }
+        .mobile-nav-item.is-danger { color: #FCA5A5; }
+
+        /* MAIN STAGE */
+        .portal-main {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 3.5rem;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.15rem;
+        }
+
+        .section-title {
+            font-family: var(--display);
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 0;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+        }
+
+        .section-sub {
+            font-size: 0.875rem;
+            color: var(--slate-muted);
+            margin: 0.25rem 0 0;
+        }
+
+        /* CARDS & SURFACES */
+        .portal-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 1.15rem 1.25rem;
+            box-shadow: 0 2px 8px rgba(10, 14, 22, 0.03);
+        }
+
+        .portal-card.is-pending-accent { border-left: 3.5px solid #D97706; }
+
+        .portal-subpanel {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 0.8rem 0.95rem;
+        }
+
+        .portal-empty-card {
+            background: var(--white);
+            border: 1px dashed #CBD5E1;
+            border-radius: 10px;
+            padding: 2.25rem 1.25rem;
+            text-align: center;
+            color: var(--slate-muted);
+        }
+
+        .portal-empty-inline {
+            background: var(--surface);
+            border: 1px dashed #CBD5E1;
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            text-align: center;
+            font-size: 0.84rem;
+            color: var(--slate-muted);
+        }
+
+        .portal-login-nudge {
+            background: #F0FDFA;
+            border: 1px dashed var(--teal-deep);
+            border-radius: 8px;
+            padding: 0.75rem 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            font-size: 0.84rem;
+            color: var(--teal-deep);
+        }
+
+        /* BUTTONS */
+        .btn-teal {
+            background: var(--teal-deep);
+            color: #FFFFFF;
+            border: 1px solid var(--teal-deep);
+            border-radius: 7px;
+            height: 38px;
+            padding: 0 1rem;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            transition: background 0.15s ease;
+        }
+        .btn-teal:hover { background: #0D615B; }
+
+        .btn-subtle {
+            background: var(--white);
+            color: var(--ink);
+            border: 1px solid #CBD5E1;
+            border-radius: 7px;
+            height: 38px;
+            padding: 0 0.9rem;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .btn-subtle:hover { background: var(--surface); border-color: #94A3B8; }
+        .btn-subtle.is-danger { color: var(--danger); border-color: #FCA5A5; }
+        .btn-subtle.is-danger:hover { background: #FEF2F2; border-color: #EF4444; }
+
+        .btn-sm { height: 32px; padding: 0 0.75rem; font-size: 0.78rem; }
+        .btn-xs { height: 28px; padding: 0 0.6rem; font-size: 0.74rem; border-radius: 6px; }
+
+        /* TOOLBAR, SEARCH & SEGMENTED FILTERS */
+        .toolbar-row {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--white);
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            padding: 0 0.75rem;
+            height: 38px;
+            color: var(--slate-muted);
+        }
+        .search-box:focus-within { border-color: var(--teal-deep); box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12); }
+
+        .search-input {
+            border: none;
+            outline: none;
+            background: transparent;
+            width: 100%;
+            font-family: var(--sans);
+            font-size: 0.86rem;
+            color: var(--ink);
+        }
+
+        .search-clear-btn {
+            background: transparent;
+            border: none;
+            color: var(--slate-muted);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0 0.25rem;
+            display: none;
+        }
+
+        .seg-group {
+            display: inline-flex;
+            background: #E2E8F0;
+            padding: 3px;
+            border-radius: 8px;
+            gap: 2px;
+            flex-wrap: wrap;
+        }
+
+        .seg-btn {
+            background: transparent;
+            border: none;
+            color: var(--slate);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.79rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .seg-btn.is-active { background: var(--white); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+
+        .subtabs-bar {
+            display: flex;
+            gap: 1.25rem;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 1rem;
+        }
+        .sub-tab {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 0.55rem 0.1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--slate-muted);
+            cursor: pointer;
+        }
+        .sub-tab.is-active { color: var(--teal-deep); border-bottom-color: var(--teal-deep); }
+
+        /* KPI STRIP */
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+            gap: 0.7rem;
+            margin-bottom: 1rem;
+        }
+        .kpi-box {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 0.75rem 0.95rem;
+        }
+        .kpi-lbl { font-size: 0.74rem; color: var(--slate-muted); font-weight: 600; }
+        .kpi-val { font-family: var(--mono); font-size: 1.4rem; font-weight: 700; color: var(--ink); margin-top: 0.15rem; }
+        .kpi-val.is-teal { color: var(--teal-deep); }
+        .kpi-val.is-red { color: var(--danger); }
+
+        /* FORUM CARDS & COMMENTS */
+        .forum-post-card { margin-bottom: 0.85rem; }
+        .forum-post-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.45rem; }
+        .forum-post-meta { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; font-size: 0.78rem; color: var(--slate-muted); margin-bottom: 0.25rem; }
+        .forum-post-meta strong { color: var(--ink); }
+        .forum-post-title { font-family: var(--display); font-size: 1.15rem; font-weight: 700; color: var(--ink); margin: 0; cursor: pointer; line-height: 1.25; }
+        .forum-post-title:hover { color: var(--teal-deep); }
+        .forum-post-body { font-size: 0.9rem; color: #334155; line-height: 1.55; margin: 0.4rem 0 0.7rem; white-space: pre-wrap; }
+
+        .forum-answer-preview {
+            font-size: 0.85rem;
+            color: #1E293B;
+            background: #F8FAFC;
+            border-left: 3px solid var(--teal-deep);
+            padding: 0.55rem 0.8rem;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 0.7rem;
+            cursor: pointer;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .forum-official-answer {
+            background: #F0FDF9;
+            border: 1px solid rgba(15, 118, 110, 0.25);
+            border-left: 3px solid var(--teal-deep);
+            border-radius: 8px;
+            padding: 0.8rem 0.95rem;
+            margin-top: 0.65rem;
+        }
+
+        .forum-post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            padding-top: 0.6rem;
+            border-top: 1px solid var(--line);
+        }
+
+        .vote-btn {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            height: 29px;
+            padding: 0 0.6rem;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--slate);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .vote-btn:hover { border-color: #94A3B8; }
+        .vote-btn.is-active { background: #E6FBF7; color: var(--teal-deep); border-color: var(--teal-deep); }
+
+        .forum-comments-thread { display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 0.75rem; }
+        .forum-comment-item { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.7rem 0.85rem; }
+        .forum-reply-form { display: flex; gap: 0.6rem; align-items: flex-start; margin-top: 0.6rem; }
+
+        .forum-pagination { display: flex; justify-content: center; gap: 0.35rem; margin-top: 1.25rem; flex-wrap: wrap; }
+        .page-nav-btn {
+            min-width: 34px;
+            height: 34px;
+            border-radius: 7px;
+            border: 1px solid #CBD5E1;
+            background: var(--white);
+            color: var(--ink);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .page-nav-btn.is-active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+        .page-nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        /* CLEAN TEXT STATUS & ROLE MARKS (NO CLUTTER CHIPS) */
+        .status-text { font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+        .status-text.is-ok { color: var(--teal-deep); }
+        .status-text.is-wait { color: #B45309; }
+        .status-text.is-lock { color: var(--danger); }
+
+        .tier-text { font-family: var(--mono); font-size: 0.74rem; font-weight: 700; color: var(--slate); }
+        .tier-text.is-pro { color: #1E40AF; }
+        .tier-text.is-enterprise { color: #92400E; }
+
+        .role-mark {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--teal-deep);
+            background: #E6FBF7;
+            padding: 0.12rem 0.45rem;
+            border-radius: 4px;
+        }
+
+        /* LICENSE & ACCOUNT ROWS */
+        .lic-row-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            margin-bottom: 0.65rem;
+            overflow: hidden;
+        }
+        .lic-row-card.is-expanded { border-color: var(--teal-deep); }
+
+        .lic-row-head {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 0.85rem 1.05rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            cursor: pointer;
+        }
+        .lic-row-head:hover { background: var(--surface); }
+
+        .acc-row-top {
+            padding: 0.8rem 1.05rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .lic-detail-pane {
+            border-top: 1px solid var(--line);
+            background: #FAFBFD;
+            padding: 1rem 1.05rem;
+        }
+
+        .kv-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.32rem 0;
+            font-size: 0.82rem;
+            border-bottom: 1px solid #F1F5F9;
+        }
+        .kv-row:last-child { border-bottom: none; }
+        .kv-row span:first-child { color: var(--slate-muted); }
+
+        .copy-key-btn {
+            background: var(--surface);
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--teal-deep);
+            cursor: pointer;
+        }
+        .copy-key-btn:hover { border-color: var(--teal-deep); }
+
+        /* FORM CONTROLS */
+        .field-lbl {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--slate);
+            margin-bottom: 0.3rem;
+        }
+
+        .portal-input, .portal-select {
+            width: 100%;
+            border: 1px solid #CBD5E1;
+            border-radius: 7px;
+            padding: 0.55rem 0.75rem;
+            font-family: var(--sans);
+            font-size: 0.875rem;
+            color: var(--ink);
+            background: var(--white);
+            outline: none;
+        }
+        .portal-input:focus, .portal-select:focus { border-color: var(--teal-deep); box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12); }
+
+        .inline-alert {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #991B1B;
+            padding: 0.6rem 0.8rem;
+            border-radius: 7px;
+            font-size: 0.82rem;
+        }
+
+        .checklist-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+        .checklist-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            border: 1px solid #CBD5E1;
+            background: var(--surface);
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+        .checklist-pill input { margin: 0; accent-color: var(--teal-deep); }
+
+        .avatar-preset-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1.5px solid #CBD5E1;
+            padding: 0;
+            overflow: hidden;
+            cursor: pointer;
+            background: transparent;
+        }
+        .avatar-preset-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        /* ANALYTICS */
+        .wan-stat-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+        .wan-stat-kpi-card { background: var(--surface); border: 1px solid #CBD5E1; border-radius: 9px; padding: 0.8rem 0.9rem; }
+        .wan-stat-kpi-card.is-accent { background: var(--ink); border-color: var(--slate); color: #F8FAFC; }
+        .wan-stat-kpi-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--slate-muted); }
+        .wan-stat-kpi-card.is-accent .wan-stat-kpi-label { color: #94A3B8; }
+        .wan-stat-kpi-value { font-family: var(--mono); font-size: 1.45rem; font-weight: 700; margin: 0.2rem 0; }
+        .wan-stat-kpi-card.is-accent .wan-stat-kpi-value { color: var(--teal); }
+        .wan-stat-kpi-sub { font-size: 0.74rem; color: var(--slate-muted); }
+        .wan-stat-kpi-card.is-accent .wan-stat-kpi-sub { color: #CBD5E1; }
+        .wan-stat-section-title { font-family: var(--display); font-size: 1.05rem; font-weight: 700; margin: 0 0 0.4rem; }
+        .wan-stat-bar-track { width: 100%; height: 6px; border-radius: 999px; background: #E2E8F0; overflow: hidden; margin-top: 0.25rem; }
+        .wan-stat-bar-fill { height: 100%; background: var(--teal-deep); border-radius: 999px; }
+        .wan-trend-scroll { overflow-x: auto; padding-bottom: 0.35rem; }
+        .wan-trend-grid { display: flex; align-items: flex-end; gap: 0.45rem; min-height: 140px; padding: 0.8rem 0.65rem 0.5rem; background: var(--surface); border: 1px solid #CBD5E1; border-radius: 9px; min-width: max-content; }
+        .wan-trend-col { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; min-width: 38px; }
+        .wan-trend-bars { display: flex; align-items: flex-end; gap: 3px; height: 90px; }
+        .wan-trend-bar { width: 11px; border-radius: 3px 3px 0 0; min-height: 3px; }
+        .wan-trend-bar.is-vis { background: #0F766E; }
+        .wan-trend-bar.is-cta { background: #2DD4BF; }
+        .wan-trend-date, .wan-trend-num { font-family: var(--mono); font-size: 0.65rem; color: var(--slate-muted); }
+        .wan-stat-table-wrap { overflow: auto; max-height: 420px; border: 1px solid #CBD5E1; border-radius: 9px; background: var(--white); }
+        .wan-stat-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+        .wan-stat-table thead th { background: #F1F5F9; padding: 0.6rem 0.8rem; text-align: left; font-size: 0.72rem; text-transform: uppercase; color: var(--slate); border-bottom: 1px solid #CBD5E1; }
+        .wan-stat-table th, .wan-stat-table td { padding: 0.6rem 0.8rem; border-bottom: 1px solid #E2E8F0; text-align: left; }
+        .wan-stat-table th.is-num, .wan-stat-table td.is-num { text-align: right; font-family: var(--mono); }
+
+        /* MODALS & DIALOGS */
+        .portal-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 120;
+            background: rgba(10, 14, 22, 0.68);
+            backdrop-filter: blur(4px);
+            padding: 1rem;
+            overflow-y: auto;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        .portal-modal.is-open { display: flex; }
+
+        .portal-modal-box {
+            width: 100%;
+            max-width: 520px;
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            padding: 1.35rem;
+            margin: 2rem auto;
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.65rem;
+            border-bottom: 1px solid var(--line);
+        }
+        .modal-title { font-family: var(--display); font-size: 1.2rem; font-weight: 700; margin: 0; }
+        .modal-close {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--slate);
+        }
+
+        dialog.portal-dialog {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 1.35rem;
+            width: min(580px, calc(100vw - 2rem));
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+        dialog.portal-dialog::backdrop { background: rgba(10, 14, 22, 0.65); backdrop-filter: blur(4px); }
+
+        .portal-toast {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            z-index: 200;
+            background: var(--ink);
+            color: #FFFFFF;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(45, 212, 191, 0.35);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .portal-toast.show { opacity: 1; transform: translateY(0); }
+        .portal-toast.is-err { background: #7F1D1D; border-color: #FCA5A5; }
+
+        /* FOOTER */
+        .portal-footer {
+            border-top: 1px solid var(--line);
+            background: var(--white);
+            padding: 1.25rem;
+            font-size: 0.82rem;
+            color: var(--slate-muted);
+        }
+        .portal-footer-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .portal-footer-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .portal-footer-links a:hover { color: var(--teal-deep); }
+
+        @media (max-width: 780px) {
+            .top-tabs, .top-actions { display: none; }
+            .mobile-menu-btn { display: inline-flex; }
+            .brand-sub { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="top-header-inner">
+            <a href="index.html" class="brand-link" title="Kembali ke Beranda WanDrone">
+                <img src="logo.png" alt="WanDrone">
+                <div class="brand-text-wrap">
+                    <span class="brand-title">WanDrone</span>
+                    <span class="brand-sub" id="brand-mode-sub">Portal Terpadu</span>
+                </div>
+            </a>
+
+            <nav class="top-tabs" id="top-tabs-slot" aria-label="Navigasi Portal"></nav>
+
+            <div class="top-actions" id="top-actions-slot"></div>
+
+            <button type="button" class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="mobile-nav-drawer" id="mobile-nav-drawer"></div>
+    </header>
+
+    <main class="portal-main">
+        <!-- USER: FORUM TANYA JAWAB -->
+        <section id="view-user-forum" style="display:none;">
+            <div class="section-head">
+                <div>
+                    <h1 class="section-title">Forum Tanya Jawab Pilot</h1>
+                    <p class="section-sub">Diskusi teknis TW-Mapper, WD Tweak, dan WanDrone Ortho langsung bersama tim dan komunitas pilot.</p>
+                </div>
+                <button type="button" class="btn-teal" onclick="openQuestionModal()">+ Tanya Baru</button>
+            </div>
+
+            <div class="toolbar-row">
+                <div class="search-box" style="flex:1;min-width:220px;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="forum-search-input" class="search-input" oninput="handleForumSearch(this.value)" placeholder="Cari pertanyaan, solusi, atau seri drone...">
+                    <button type="button" id="forum-search-clear" class="search-clear-btn" onclick="clearForumSearch()">&times;</button>
+                </div>
+                <div class="seg-group" id="forum-filter-group">
+                    <button type="button" class="seg-btn is-active" data-filter="all" onclick="switchForumFilter('all')">Semua (<span id="forum-count-all">0</span>)</button>
+                    <button type="button" class="seg-btn" data-filter="answered" onclick="switchForumFilter('answered')">Terjawab (<span id="forum-count-answered">0</span>)</button>
+                    <button type="button" class="seg-btn" data-filter="unanswered" onclick="switchForumFilter('unanswered')">Menunggu (<span id="forum-count-unanswered">0</span>)</button>
+                </div>
+            </div>
+            <div id="forum-search-result-info" style="font-size:0.78rem;color:var(--slate-muted);margin-bottom:0.75rem;"></div>
+            <div id="community-qa-list"></div>
+            <div id="forum-pagination-bar"></div>
+        </section>
+
+        <!-- USER: LISENSI & PERANGKAT -->
+        <section id="view-user-lisensi" style="display:none;">
+            <div id="user-lisensi-body"></div>
+        </section>
+
+        <!-- USER: PROFIL & AKUN -->
+        <section id="view-user-akun" style="display:none;">
+            <div id="user-akun-body"></div>
+        </section>
+
+        <!-- ADMIN: KELOLA LISENSI -->
+        <section id="view-admin-lisensi" style="display:none;">
+            <div id="admin-lisensi-body"></div>
+        </section>
+
+        <!-- ADMIN: MODERASI FORUM -->
+        <section id="view-admin-forum" style="display:none;">
+            <div class="section-head">
+                <div>
+                    <h1 class="section-title">Moderasi Forum Tanya Jawab</h1>
+                    <p class="section-sub">Jawab pertanyaan baru dari pilot dan kelola topik diskusi terbit.</p>
+                </div>
+                <button type="button" class="btn-subtle btn-sm" onclick="fetchAdminQuestions()">Segarkan</button>
+            </div>
+
+            <div class="toolbar-row">
+                <div class="search-box" style="flex:1;min-width:220px;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="admin-forum-search-input" class="search-input" oninput="handleAdminForumSearch(this.value)" placeholder="Cari judul, isi pertanyaan, nama penanya, atau jawaban...">
+                </div>
+                <div class="seg-group" id="admin-forum-filter-group">
+                    <button type="button" class="seg-btn is-active" data-sub="pending" onclick="switchAdminForumSubTab('pending')">Menunggu (<span id="admin-forum-count-pending">0</span>)</button>
+                    <button type="button" class="seg-btn" data-sub="approved" onclick="switchAdminForumSubTab('approved')">Diterbitkan (<span id="admin-forum-count-approved">0</span>)</button>
+                    <button type="button" class="seg-btn" data-sub="all" onclick="switchAdminForumSubTab('all')">Semua (<span id="admin-forum-count-all">0</span>)</button>
+                </div>
+            </div>
+            <div id="admin-forum-list"></div>
+        </section>
+
+        <!-- ADMIN: KELOLA AKUN -->
+        <section id="view-admin-akun" style="display:none;">
+            <div id="admin-akun-body"></div>
+        </section>
+
+        <!-- ADMIN: STATISTIK & LOG SISTEM -->
+        <section id="view-admin-statistik" style="display:none;">
+            <div class="section-head">
+                <div>
+                    <h1 class="section-title">Statistik &amp; Log Sistem</h1>
+                    <p class="section-sub">Pantau kunjungan web dan riwayat aktivitas moderasi (khusus Super Admin &amp; Akun Utama).</p>
+                </div>
+            </div>
+            <div class="subtabs-bar" id="admin-statistik-subtabs">
+                <button type="button" class="sub-tab is-active" data-sub="analytics" onclick="switchAdminStatistikSubTab('analytics')">Statistik Web</button>
+                <button type="button" class="sub-tab" data-sub="logs" onclick="switchAdminStatistikSubTab('logs')">Log Sistem</button>
+            </div>
+            <div id="admin-statistik-body"></div>
+        </section>
+    </main>
+
+    <footer class="portal-footer">
+        <div class="portal-footer-inner">
+            <span>&copy; 2026 WanDrone Indonesia &mdash; Portal Terpadu</span>
+            <div class="portal-footer-links">
+                <a href="index.html">Beranda</a>
+                <a href="lisensi.html">Harga Lisensi</a>
+                <a href="twmapper.html">TW-Mapper</a>
+                <a href="wandroneocb.html">WanDrone Ortho</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL AUTH LOGIN & REGISTER -->
+    <div id="user-auth-modal" class="portal-modal">
+        <div class="portal-modal-box">
+            <div class="modal-head">
+                <h2 class="modal-title">Akun WanDrone</h2>
+                <button type="button" class="modal-close" onclick="closeUserAuthModal()">&times;</button>
+            </div>
+            <div class="subtabs-bar" style="margin-bottom:0.9rem;">
+                <button type="button" id="tab-btn-login" class="sub-tab is-active" onclick="switchAuthTab('login')">Masuk</button>
+                <button type="button" id="tab-btn-register" class="sub-tab" onclick="switchAuthTab('register')">Daftar Akun Baru</button>
+            </div>
+
+            <form id="form-user-login" onsubmit="handleUserLogin(event)" style="display:flex;flex-direction:column;gap:0.75rem;">
+                <div id="login-alert" class="inline-alert" style="display:none;"></div>
+                <div>
+                    <label class="field-lbl">Username</label>
+                    <input type="text" id="login-username" class="portal-input" required autocomplete="username">
+                </div>
+                <div>
+                    <label class="field-lbl">Kata Sandi</label>
+                    <input type="password" id="login-password" class="portal-input" required autocomplete="current-password">
+                </div>
+                <button type="submit" id="btn-login-submit" class="btn-teal" style="width:100%;">Masuk Akun WanDrone</button>
+            </form>
+
+            <form id="form-user-register" onsubmit="handleUserRegister(event)" style="display:none;flex-direction:column;gap:0.75rem;">
+                <div id="register-alert" class="inline-alert" style="display:none;"></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
+                    <div>
+                        <label class="field-lbl">Username</label>
+                        <input type="text" id="reg-username" class="portal-input" required>
+                    </div>
+                    <div>
+                        <label class="field-lbl">Kata Sandi</label>
+                        <input type="password" id="reg-password" class="portal-input" minlength="6" required>
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
+                    <div>
+                        <label class="field-lbl">Nama Lengkap</label>
+                        <input type="text" id="reg-fullname" class="portal-input" required>
+                    </div>
+                    <div>
+                        <label class="field-lbl">No. WhatsApp / Kontak</label>
+                        <input type="text" id="reg-contact" class="portal-input" placeholder="0812..." required>
+                    </div>
+                </div>
+                <div>
+                    <label class="field-lbl">Remote Controller</label>
+                    <div id="reg-remotes-grid" class="checklist-grid"></div>
+                </div>
+                <div>
+                    <label class="field-lbl">Drone</label>
+                    <div id="reg-drones-grid" class="checklist-grid"></div>
+                </div>
+                <button type="submit" id="btn-register-submit" class="btn-teal" style="width:100%;">Daftar Akun WanDrone</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL TANYA BARU -->
+    <div id="question-modal" class="portal-modal">
+        <div class="portal-modal-box">
+            <div class="modal-head">
+                <h2 class="modal-title">Ajukan Pertanyaan Baru</h2>
+                <button type="button" class="modal-close" onclick="closeQuestionModal()">&times;</button>
+            </div>
+            <form onsubmit="submitQuestion(event)" style="display:flex;flex-direction:column;gap:0.75rem;">
+                <div id="q-alert" class="inline-alert" style="display:none;"></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
+                    <div>
+                        <label class="field-lbl">Penanya</label>
+                        <input type="text" id="q-author" class="portal-input" readonly>
+                    </div>
+                    <div>
+                        <label class="field-lbl">Kontak</label>
+                        <input type="text" id="q-contact" class="portal-input" readonly>
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
+                    <div>
+                        <label class="field-lbl">Seri Drone</label>
+                        <select id="q-drone" class="portal-select" required>
+                            <option value="DJI Mini 4 Pro">DJI Mini 4 Pro</option>
+                            <option value="DJI Mini 3 Pro">DJI Mini 3 Pro</option>
+                            <option value="DJI Air 3">DJI Air 3</option>
+                            <option value="DJI Air 3S">DJI Air 3S</option>
+                            <option value="DJI Mavic 3">DJI Mavic 3</option>
+                            <option value="DJI Mavic 3 Enterprise">DJI Mavic 3 Enterprise</option>
+                            <option value="DJI Matrice 4E">DJI Matrice 4E</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-lbl">Remote Controller</label>
+                        <select id="q-remote" class="portal-select" required>
+                            <option value="DJI RC 2">DJI RC 2</option>
+                            <option value="DJI RC">DJI RC</option>
+                            <option value="DJI RC Pro">DJI RC Pro</option>
+                            <option value="DJI RC-N1/N2/N3">DJI RC-N1/N2/N3</option>
+                            <option value="DJI RC Plus">DJI RC Plus</option>
+                            <option value="PC / Ortho">PC / Ortho</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="field-lbl">Judul Pertanyaan</label>
+                    <input type="text" id="q-title" class="portal-input" placeholder="Ringkas dan jelas..." required>
+                </div>
+                <div>
+                    <label class="field-lbl">Detail Kendala / Pertanyaan</label>
+                    <textarea id="q-body" class="portal-input" rows="4" placeholder="Jelaskan kronologi atau hal yang ingin ditanyakan..." required></textarea>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+                    <button type="button" class="btn-subtle" onclick="closeQuestionModal()">Batal</button>
+                    <button type="submit" id="q-submit-btn" class="btn-teal">Kirim Pertanyaan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL EDIT PERTANYAAN ADMIN -->
+    <div id="admin-edit-question-modal" class="portal-modal">
+        <div class="portal-modal-box">
+            <div class="modal-head">
+                <h2 class="modal-title">Edit Pertanyaan</h2>
+                <button type="button" class="modal-close" onclick="closeAdminEditQuestionModal()">&times;</button>
+            </div>
+            <form onsubmit="submitAdminEditQuestion(event)" style="display:flex;flex-direction:column;gap:0.75rem;">
+                <input type="hidden" id="edit-question-qid">
+                <div id="edit-question-alert" class="inline-alert" style="display:none;"></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
+                    <div><label class="field-lbl">Nama Penanya</label><input type="text" id="edit-question-author" class="portal-input" required></div>
+                    <div><label class="field-lbl">Perangkat</label><input type="text" id="edit-question-device" class="portal-input"></div>
+                </div>
+                <div><label class="field-lbl">Judul Pertanyaan</label><input type="text" id="edit-question-title" class="portal-input" required></div>
+                <div><label class="field-lbl">Isi Pertanyaan</label><textarea id="edit-question-body" class="portal-input" rows="4" required></textarea></div>
+                <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+                    <button type="button" class="btn-subtle" onclick="closeAdminEditQuestionModal()">Batal</button>
+                    <button type="submit" id="btn-submit-edit-question" class="btn-teal">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL EDIT JAWABAN ADMIN -->
+    <div id="admin-edit-answer-modal" class="portal-modal">
+        <div class="portal-modal-box">
+            <div class="modal-head">
+                <h2 class="modal-title">Edit Jawaban Resmi</h2>
+                <button type="button" class="modal-close" onclick="closeAdminEditAnswerModal()">&times;</button>
+            </div>
+            <form onsubmit="submitAdminEditAnswer(event)" style="display:flex;flex-direction:column;gap:0.75rem;">
+                <input type="hidden" id="edit-answer-qid">
+                <div id="edit-answer-author-label" style="font-size:0.8rem;color:var(--slate-muted);"></div>
+                <div id="edit-answer-question-title" style="font-weight:700;color:var(--ink);"></div>
+                <div id="edit-answer-alert" class="inline-alert" style="display:none;"></div>
+                <div><label class="field-lbl">Jawaban Resmi Tim Teknis</label><textarea id="edit-answer-text" class="portal-input" rows="5" required></textarea></div>
+                <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+                    <button type="button" class="btn-subtle" onclick="closeAdminEditAnswerModal()">Batal</button>
+                    <button type="submit" id="btn-submit-edit-answer" class="btn-teal">Simpan Jawaban</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL EDIT KOMENTAR ADMIN -->
+    <div id="admin-edit-comment-modal" class="portal-modal">
+        <div class="portal-modal-box">
+            <div class="modal-head">
+                <h2 class="modal-title">Edit Tanggapan Pilot</h2>
+                <button type="button" class="modal-close" onclick="closeAdminEditCommentModal()">&times;</button>
+            </div>
+            <form onsubmit="submitAdminEditComment(event)" style="display:flex;flex-direction:column;gap:0.75rem;">
+                <input type="hidden" id="edit-comment-id">
+                <input type="hidden" id="edit-comment-qid">
+                <div id="edit-comment-author-label" style="font-size:0.8rem;color:var(--slate-muted);"></div>
+                <div id="edit-comment-alert" class="inline-alert" style="display:none;"></div>
+                <div><label class="field-lbl">Isi Tanggapan</label><textarea id="edit-comment-text" class="portal-input" rows="4" required></textarea></div>
+                <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+                    <button type="button" class="btn-subtle" onclick="closeAdminEditCommentModal()">Batal</button>
+                    <button type="submit" id="btn-submit-edit-comment" class="btn-teal">Simpan Tanggapan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL RESET SANDI ADMIN -->
+    <div id="admin-reset-pass-modal" class="portal-modal">
+        <div class="portal-modal-box" style="max-width:420px;">
+            <div class="modal-head">
+                <h2 class="modal-title">Reset Kata Sandi</h2>
+                <button type="button" class="modal-close" onclick="closeAdminResetPassModal()">&times;</button>
+            </div>
+            <form onsubmit="submitAdminResetPassword(event)" style="display:flex;flex-direction:column;gap:0.75rem;">
+                <input type="hidden" id="reset-pass-type">
+                <input type="hidden" id="reset-pass-id">
+                <input type="hidden" id="reset-pass-username">
+                <div style="font-size:0.86rem;color:var(--slate-muted);">Akun target: <strong id="reset-pass-target-label" style="color:var(--ink);"></strong></div>
+                <div id="reset-pass-alert" class="inline-alert" style="display:none;"></div>
+                <div><label class="field-lbl">Kata Sandi Baru</label><input type="text" id="reset-pass-new" class="portal-input" minlength="6" required></div>
+                <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+                    <button type="button" class="btn-subtle" onclick="closeAdminResetPassModal()">Batal</button>
+                    <button type="submit" id="btn-submit-reset-pass" class="btn-teal">Simpan Kata Sandi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL POIN REPUTASI ADMIN -->
+    <div id="admin-adjust-points-modal" class="portal-modal">
+        <div class="portal-modal-box" style="max-width:400px;">
+            <div class="modal-head">
+                <h2 class="modal-title">Atur Poin Reputasi</h2>
+                <button type="button" class="modal-close" onclick="closeAdminAdjustPointsModal()">&times;</button>
+            </div>
+            <form onsubmit="submitAdminAdjustPoints(event)" style="display:flex;flex-direction:column;gap:0.75rem;">
+                <input type="hidden" id="adjust-points-user-id">
+                <div style="font-size:0.86rem;color:var(--slate-muted);">Akun: <strong id="adjust-points-username-label" style="color:var(--ink);"></strong></div>
+                <div id="adjust-points-alert" class="inline-alert" style="display:none;"></div>
+                <div><label class="field-lbl">Total Poin Baru</label><input type="number" id="adjust-points-input" class="portal-input" required></div>
+                <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+                    <button type="button" class="btn-subtle" onclick="closeAdminAdjustPointsModal()">Batal</button>
+                    <button type="submit" id="btn-submit-adjust-points" class="btn-teal">Simpan Poin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL PROMOTE ADMIN -->
+    <div id="admin-promote-modal" class="portal-modal">
+        <div class="portal-modal-box" style="max-width:420px;">
+            <div class="modal-head">
+                <h2 class="modal-title">Jadikan Admin Moderasi</h2>
+                <button type="button" class="modal-close" onclick="closeAdminPromoteModal()">&times;</button>
+            </div>
+            <form onsubmit="submitAdminPromoteUser(event)" style="display:flex;flex-direction:column;gap:0.75rem;">
+                <input type="hidden" id="promote-target-user-id">
+                <div style="font-size:0.88rem;color:var(--ink);"><strong id="promote-pilot-name"></strong> (<span id="promote-pilot-username" class="mono"></span>) akan diberi hak Admin untuk mengelola forum &amp; lisensi.</div>
+                <div id="promote-modal-alert" class="inline-alert" style="display:none;"></div>
+                <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+                    <button type="button" class="btn-subtle" onclick="closeAdminPromoteModal()">Batal</button>
+                    <button type="submit" id="btn-submit-promote" class="btn-teal">Konfirmasi Angkat Admin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL PROMOTE SUPER ADMIN -->
+    <div id="admin-promote-superadmin-modal" class="portal-modal">
+        <div class="portal-modal-box" style="max-width:420px;">
+            <div class="modal-head">
+                <h2 class="modal-title">Tunjuk Super Admin</h2>
+                <button type="button" class="modal-close" onclick="closeAdminPromoteSuperModal()">&times;</button>
+            </div>
+            <form onsubmit="submitAdminPromoteSuperAdmin(event)" style="display:flex;flex-direction:column;gap:0.75rem;">
+                <input type="hidden" id="promote-super-target-user-id">
+                <div style="font-size:0.88rem;color:var(--ink);"><strong id="promote-super-pilot-name"></strong> (<span id="promote-super-pilot-username" class="mono"></span>) akan diberi akses Super Admin termasuk Statistik &amp; Log Sistem.</div>
+                <div id="promote-super-modal-alert" class="inline-alert" style="display:none;"></div>
+                <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+                    <button type="button" class="btn-subtle" onclick="closeAdminPromoteSuperModal()">Batal</button>
+                    <button type="submit" id="btn-submit-promote-super" class="btn-teal">Konfirmasi Super Admin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- DIALOG BUAT / EDIT LISENSI -->
+    <dialog id="subscription-dialog" class="portal-dialog">
+        <div class="modal-head">
+            <h2 class="modal-title" id="subscription-title">Buat Lisensi Baru</h2>
+            <button type="button" class="modal-close" onclick="document.getElementById('subscription-dialog').close()">&times;</button>
+        </div>
+        <form onsubmit="handleSaveSubscription(event)" style="display:flex;flex-direction:column;gap:0.75rem;">
+            <input type="hidden" id="sub-id">
+            <div>
+                <label class="field-lbl">Pilih Akun WanDrone Pemilik Lisensi</label>
+                <select id="sub-account-select" class="portal-select" onchange="onSubAccountSelect(this.value)"></select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
+                <div><label class="field-lbl">Nama Pemilik</label><input type="text" id="sub-customer-name" class="portal-input" required></div>
+                <div><label class="field-lbl">Kontak / WhatsApp</label><input type="text" id="sub-customer-contact" class="portal-input" required></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
+                <div><label class="field-lbl">Aplikasi</label><select id="sub-product" class="portal-select" onchange="onSubProductChange()"></select></div>
+                <div><label class="field-lbl">Kelas Paket</label><select id="sub-tier" class="portal-select" onchange="onSubTierChange()"></select></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
+                <div>
+                    <label class="field-lbl">Paket Masa Aktif</label>
+                    <select id="sub-plan" class="portal-select" onchange="onSubTierOrPlanChange()">
+                        <option value="trial">Trial</option>
+                        <option value="monthly">Bulanan (30 Hari)</option>
+                        <option value="yearly" selected>Tahunan (365 Hari)</option>
+                        <option value="custom">Kustom</option>
+                        <option value="lifetime">Permanen</option>
+                    </select>
+                </div>
+                <div id="sub-terms-wrap">
+                    <label class="field-lbl">Jumlah Periode</label>
+                    <input type="number" id="sub-terms" class="portal-input" min="1" value="1" oninput="onSubTierOrPlanChange()">
+                </div>
+                <div id="sub-custom-days-wrap" style="display:none;">
+                    <label class="field-lbl">Durasi (Hari)</label>
+                    <input type="number" id="sub-custom-days" class="portal-input" min="1" value="30" oninput="onSubCustomInput('days')">
+                </div>
+                <div id="sub-custom-date-wrap" style="display:none;">
+                    <label class="field-lbl">Tanggal Berakhir</label>
+                    <input type="date" id="sub-custom-date" class="portal-input" onchange="onSubCustomInput('date')">
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:120px 1fr;gap:0.65rem;">
+                <div><label class="field-lbl">Maks. Perangkat</label><input type="number" id="sub-device-limit" class="portal-input" min="1" value="2" required></div>
+                <div><label class="field-lbl">Catatan</label><input type="text" id="sub-notes" class="portal-input" placeholder="Opsional..."></div>
+            </div>
+            <div id="sub-tier-rule-box" class="portal-subpanel" style="font-size:0.8rem;color:var(--teal-deep);font-weight:600;"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-top:0.25rem;">
+                <button type="button" id="sub-delete-btn" class="btn-subtle btn-sm is-danger" onclick="deleteLicenseRecord(document.getElementById('sub-id').value)">Hapus Lisensi</button>
+                <div style="display:flex;gap:0.5rem;margin-left:auto;">
+                    <button type="button" class="btn-subtle" onclick="document.getElementById('subscription-dialog').close()">Batal</button>
+                    <button type="submit" class="btn-teal">Simpan Lisensi</button>
+                </div>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- DIALOG PERANGKAT LISENSI -->
+    <dialog id="customer-devices-dialog" class="portal-dialog">
+        <div class="modal-head">
+            <h2 class="modal-title" id="customer-devices-title">Perangkat Terikat</h2>
+            <button type="button" class="modal-close" onclick="document.getElementById('customer-devices-dialog').close()">&times;</button>
+        </div>
+        <div id="customer-devices-content"></div>
+    </dialog>
+
+    <!-- DIALOG TAMBAH AKUN BARU (ADMIN) -->
+    <dialog id="create-user-dialog" class="portal-dialog" style="max-width:460px;">
+        <div class="modal-head">
+            <h2 class="modal-title">Buat Akun WanDrone Baru</h2>
+            <button type="button" class="modal-close" onclick="document.getElementById('create-user-dialog').close()">&times;</button>
+        </div>
+        <form id="create-user-form" onsubmit="handleCreateAccountFromConsole(event)" style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div id="cu-alert" class="inline-alert" style="display:none;"></div>
+            <div><label class="field-lbl">Nama Lengkap</label><input type="text" id="cu-fullname" class="portal-input" required></div>
+            <div><label class="field-lbl">No. WhatsApp / Kontak</label><input type="text" id="cu-contact" class="portal-input" required></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
+                <div><label class="field-lbl">Username</label><input type="text" id="cu-username" class="portal-input" required></div>
+                <div><label class="field-lbl">Kata Sandi</label><input type="text" id="cu-password" class="portal-input" minlength="6" required></div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+                <button type="button" class="btn-subtle" onclick="document.getElementById('create-user-dialog').close()">Batal</button>
+                <button type="submit" id="cu-submit" class="btn-teal">Simpan Akun</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- DIALOG IMPOR JSON -->
+    <dialog id="legacy-dialog" class="portal-dialog" style="max-width:500px;">
+        <div class="modal-head">
+            <h2 class="modal-title">Impor Backup JSON Lisensi</h2>
+            <button type="button" class="modal-close" onclick="document.getElementById('legacy-dialog').close()">&times;</button>
+        </div>
+        <form onsubmit="handleImportJson(event)" style="display:flex;flex-direction:column;gap:0.75rem;">
+            <textarea id="import-json-text" class="portal-input mono" rows="7" placeholder="Tempel JSON hasil ekspor di sini..."></textarea>
+            <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+                <button type="button" class="btn-subtle" onclick="document.getElementById('legacy-dialog').close()">Batal</button>
+                <button type="submit" class="btn-teal">Impor Data</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="portalToast" class="portal-toast"></div>
+
+    <script src="wandrone-license-engine.js"></script>
+    <script src="wandrone-portal-shared.js"></script>
+    <script src="wandrone-portal-forum.js"></script>
+    <script src="wandrone-portal-license.js"></script>
+    <script src="wandrone-portal-account.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof window.bootUnifiedPortal === 'function') {
+                window.bootUnifiedPortal();
+            }
+        });
+    </script>
+</body>
+</html>

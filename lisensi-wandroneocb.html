@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="id-ID" dir="ltr">
+<head>
+    <meta charset="UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+    <meta http-equiv="Pragma" content="no-cache"/>
+    <meta http-equiv="Expires" content="0"/>
+    <script>
+        (function () {
+            if (window.location.protocol === 'file:') return;
+            try {
+                var cur = new URL(window.location.href);
+                if (cur.searchParams.has('_t')) {
+                    cur.searchParams.delete('_t');
+                    window.history.replaceState(null, '', cur.pathname + (cur.search || '') + (cur.hash || ''));
+                } else {
+                    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+                    var isReload = nav ? nav.type === 'reload' : (window.performance && performance.navigation && performance.navigation.type === 1);
+                    var lastTs = Number(sessionStorage.getItem('_wan_reload_ts') || '0');
+                    if (isReload && (!lastTs || Date.now() - lastTs > 1500)) {
+                        sessionStorage.setItem('_wan_reload_ts', String(Date.now()));
+                        cur.searchParams.set('_t', Date.now());
+                        window.location.replace(cur.toString());
+                        return;
+                    }
+                }
+            } catch (_) {}
+            window.addEventListener('pageshow', function (e) {
+                if (e.persisted) {
+                    var u = new URL(window.location.href);
+                    u.searchParams.set('_t', Date.now());
+                    window.location.replace(u.toString());
+                }
+            });
+            document.addEventListener('click', function (e) {
+                if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+                if (!a) return;
+                var rawHref = a.getAttribute('href') || '';
+                if (!rawHref || rawHref.charAt(0) === '#' || /^javascript:|^mailto:|^tel:/i.test(rawHref)) return;
+                if ((a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+                try {
+                    var dest = new URL(a.href, window.location.href);
+                    var now = new URL(window.location.href);
+                    if (dest.origin !== now.origin) return;
+                    var norm = function (p) { return p.replace(/\/index\.html$/i, '/'); };
+                    if (norm(dest.pathname) === norm(now.pathname) && dest.hash) return;
+                    e.preventDefault();
+                    dest.searchParams.set('_t', Date.now());
+                    window.location.href = dest.toString();
+                } catch (_) {}
+            });
+        })();
+    </script>
+
+    <title>Lisensi WanDrone Ortho Color Balance | Trial 3 Hari &amp; Paket Pro</title>
+    <meta name="description" content="Informasi resmi lisensi WanDrone Ortho Color Balance untuk PC Windows: Trial 3 Hari penuh, Paket Pro, aturan pindah perangkat, dan kontak admin (Wan)."/>
+    <link rel="canonical" href="https://www.wandrone.web.id/lisensi-wandroneocb"/>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content="Lisensi WanDrone Ortho Color Balance | Trial 3 Hari &amp; Paket Pro"/>
+    <meta property="og:site_name" content="WanDrone Ortho Color Balance"/>
+    <meta property="og:description" content="Pelajari paket Trial 3 Hari dan Pro WanDrone Ortho Color Balance, aktivasi otomatis Akun WanDrone, kuota pindah PC, dan kontak admin resmi."/>
+    <meta property="og:url" content="https://www.wandrone.web.id/lisensi-wandroneocb"/>
+    <meta property="og:image" content="https://www.wandrone.web.id/images/wandrone-ocb-icon.png"/>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/wandrone-ocb-icon.png"/>
+    <link rel="apple-touch-icon" href="images/wandrone-ocb-icon.png"/>
+
+    <!-- Google Fonts: Barlow Semi Condensed + IBM Plex Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;0,700;1,500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+
+    <style>
+        :root {
+            --ink: #0A0E16;
+            --surface-dark: #101622;
+            --slate: #3A4657;
+            --muted: #5A687A;
+            --line: #D6DCE5;
+            --border-card: #CBD5E1;
+            --mist: #F3F5F8;
+            --teal: #2DD4BF;
+            --teal-deep: #0F766E;
+            --teal-hover: #22B8A6;
+            --teal-down: #1FA896;
+            --ink-dark: #E8EEF4;
+            --muted-dark: #9FB0C4;
+            --line-dark: rgba(232, 238, 244, 0.14);
+            --fill-dark: rgba(232, 238, 244, 0.08);
+            --wa: #15803D;
+            --wa-hover: #166534;
+            --display: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+            --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+            --nav-height: 64px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-padding-top: 84px;
+            overflow-x: clip;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            html {
+                scroll-behavior: smooth;
+            }
+        }
+
+        body, h1, h2, h3, h4, p, ul, ol, figure, blockquote {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #FFFFFF;
+            color: var(--slate);
+            font-family: var(--body);
+            font-size: 1rem;
+            line-height: 1.55;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: clip;
+        }
+
+        section[id] {
+            scroll-margin-top: 84px;
+        }
+
+        .visually-hidden:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+
+        .skip-link {
+            position: fixed;
+            inset-block-start: 0.75rem;
+            inset-inline-start: 0.75rem;
+            z-index: 200;
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            background: var(--ink);
+            color: var(--teal);
+            border: 1.5px solid var(--teal);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-decoration: none;
+        }
+
+        :where(a:any-link, button, summary):focus-visible {
+            outline: 2px solid var(--teal-deep);
+            outline-offset: 2px;
+        }
+
+        .tw-band :where(a:any-link, button):focus-visible {
+            outline-color: var(--teal);
+        }
+
+        /* Layout */
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin-inline: auto;
+            padding-inline: 1.25rem;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-inline: -0.75rem;
+        }
+
+        .row-center {
+            align-items: center;
+        }
+
+        [class*="col-"] {
+            position: relative;
+            width: 100%;
+            padding-inline: 0.75rem;
+        }
+
+        .col-md-4, .col-md-6, .col-lg-4, .col-lg-5, .col-lg-7, .col-lg-8 {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .col-md-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+            .col-md-6 { flex: 0 0 50%; max-width: 50%; }
+        }
+
+        @media (min-width: 992px) {
+            .col-lg-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+            .col-lg-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
+            .col-lg-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
+            .col-lg-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, .tw-h2 {
+            font-family: var(--display);
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: -0.01em;
+            line-height: 1.12;
+        }
+
+        h1 {
+            font-size: clamp(2.05rem, 4.2vw, 2.95rem);
+            color: var(--ink-dark);
+            margin-block-end: 1rem;
+        }
+
+        .tw-h2 {
+            font-size: clamp(1.6rem, 2.8vw, 2.05rem);
+            margin-block-end: 0.75rem;
+        }
+
+        .tw-standfirst {
+            font-size: 1.0625rem;
+            line-height: 1.55;
+            color: var(--slate);
+            max-width: 48ch;
+        }
+
+        /* Header / Navbar */
+        header#top {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: var(--ink);
+            flex-shrink: 0;
+        }
+
+        .nav-brand img {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: var(--ink);
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .nav-brand-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-brand-title {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--ink);
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-brand-subtitle {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: var(--teal-deep);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            line-height: 1.2;
+        }
+
+        .nav-center {
+            display: none;
+            align-items: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.25rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            height: 36px;
+            padding: 0 0.72rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            line-height: 1;
+            color: var(--slate);
+            text-decoration: none;
+            border-radius: 8px;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--ink);
+            background: var(--mist);
+        }
+
+        .nav-link[aria-current="page"] {
+            color: var(--teal-deep);
+            background: rgba(45, 212, 191, 0.14);
+            font-weight: 600;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 992px) {
+            .nav-center {
+                display: flex;
+            }
+            .tw-nav-toggle,
+            .tw-mobile-dropdown {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .tw-nav-desktop-only {
+                display: none !important;
+            }
+        }
+
+        /* Buttons */
+        .tw-btn, .tw-btn-2, .tw-btn-wa {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            font-family: var(--body);
+            font-weight: 600;
+            font-size: 0.875rem;
+            line-height: 1.25;
+            min-height: 42px;
+            padding: 0.55rem 1.15rem;
+            border-radius: 8px;
+            border: 1.5px solid transparent;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+        }
+
+        .tw-btn-lg {
+            min-height: 48px;
+            padding: 0.75rem 1.45rem;
+            font-size: 0.9375rem;
+        }
+
+        .tw-nav-btn {
+            height: 36px;
+            min-height: 36px;
+            padding: 0 0.95rem;
+            font-size: 0.8125rem;
+            border-radius: 8px;
+        }
+
+        .tw-btn {
+            background: var(--teal);
+            border-color: var(--teal-deep);
+            color: var(--ink);
+        }
+
+        .tw-btn:hover {
+            background: var(--teal-hover);
+        }
+
+        .tw-btn-2 {
+            background: #FFFFFF;
+            border-color: #94A3B8;
+            color: var(--ink);
+        }
+
+        .tw-btn-2:hover {
+            background: #F1F5F9;
+            border-color: var(--ink);
+        }
+
+        .tw-band .tw-btn-2 {
+            background: transparent;
+            border-color: rgba(232, 238, 244, 0.45);
+            color: var(--ink-dark);
+        }
+
+        .tw-band .tw-btn-2:hover {
+            background: var(--fill-dark);
+            border-color: #FFFFFF;
+        }
+
+        .tw-btn-wa {
+            background: var(--wa);
+            border-color: var(--wa);
+            color: #FFFFFF;
+        }
+
+        .tw-btn-wa:hover {
+            background: var(--wa-hover);
+            border-color: var(--wa-hover);
+        }
+
+        .tw-nav-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border: 1.5px solid #94A3B8;
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        .tw-mobile-dropdown {
+            display: none;
+            position: fixed;
+            top: var(--nav-height);
+            left: 0;
+            right: 0;
+            z-index: 99;
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--line);
+            box-shadow: 0 12px 32px rgba(10, 14, 22, 0.14);
+            padding: 0.75rem 0 1rem;
+        }
+
+        .tw-mobile-dropdown.is-open {
+            display: block;
+        }
+
+        .tw-mobile-nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .tw-mobile-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.7rem 0.5rem;
+            border-radius: 8px;
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 0.9375rem;
+            font-weight: 500;
+        }
+
+        .tw-mobile-nav-link:hover {
+            background: var(--mist);
+        }
+
+        /* Dark Band & Hero */
+        .tw-band {
+            background: var(--ink);
+            color: var(--ink-dark);
+            position: relative;
+        }
+
+        .tw-hero {
+            padding-block: 3.5rem 4rem;
+            background:
+                radial-gradient(ellipse 65% 55% at 75% 25%, rgba(45, 212, 191, 0.11), transparent 68%),
+                linear-gradient(180deg, #0A0E16 0%, #0D1420 100%);
+            border-bottom: 1px solid var(--line-dark);
+        }
+
+        .tw-chip-solid {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            border-radius: 6px;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.3rem 0.7rem;
+            line-height: 1.3;
+            background: rgba(45, 212, 191, 0.14);
+            color: var(--teal);
+            border: 1px solid rgba(45, 212, 191, 0.36);
+            margin-block-end: 1rem;
+        }
+
+        .tw-side .tw-chip-solid {
+            background: rgba(15, 118, 110, 0.09);
+            color: var(--teal-deep);
+            border: 1px solid rgba(15, 118, 110, 0.25);
+        }
+
+        .ocb-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--teal);
+            flex-shrink: 0;
+        }
+
+        .tw-hero .tw-standfirst {
+            color: var(--muted-dark);
+            margin-block-end: 1.5rem;
+        }
+
+        .tw-accent {
+            color: var(--teal);
+        }
+
+        .tw-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        /* Hero Admin Card */
+        .ocb-admin-hero-card {
+            background: var(--surface-dark);
+            border: 1px solid rgba(232, 238, 244, 0.16);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.6);
+            margin-block-start: 2rem;
+        }
+
+        @media (min-width: 992px) {
+            .ocb-admin-hero-card {
+                margin-block-start: 0;
+            }
+        }
+
+        .ocb-admin-kicker {
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--teal);
+            margin-block-end: 0.35rem;
+        }
+
+        .ocb-admin-name {
+            font-family: var(--display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-block-end: 0.25rem;
+        }
+
+        .ocb-admin-role {
+            font-size: 0.875rem;
+            color: var(--muted-dark);
+            margin-block-end: 1.1rem;
+        }
+
+        .ocb-admin-meta {
+            border-top: 1px solid var(--line-dark);
+            padding-block-start: 0.85rem;
+            margin-block-start: 1rem;
+            font-size: 0.8125rem;
+            color: var(--muted-dark);
+            line-height: 1.5;
+        }
+
+        /* Sections */
+        .tw-side {
+            padding-block: 4.25rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .tw-side-alt {
+            background: var(--mist);
+        }
+
+        .tw-side-head {
+            margin-block-end: 2rem;
+        }
+
+        @media (min-width: 992px) {
+            .tw-side-head {
+                margin-block-end: 0;
+            }
+        }
+
+        /* License Cards */
+        .tw-license-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .tw-license-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .tw-license-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-card);
+            border-radius: 10px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .tw-license-card-pro {
+            border: 2px solid var(--teal-deep);
+        }
+
+        .tw-license-badge {
+            align-self: flex-start;
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.22rem 0.6rem;
+            border-radius: 6px;
+            background: var(--mist);
+            color: var(--slate);
+            border: 1px solid var(--border-card);
+        }
+
+        .tw-license-card-pro .tw-license-badge {
+            background: rgba(45, 212, 191, 0.16);
+            color: var(--teal-deep);
+            border-color: rgba(15, 118, 110, 0.3);
+        }
+
+        .tw-license-title {
+            font-family: var(--display);
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .tw-license-sub {
+            font-size: 0.875rem;
+            color: var(--slate);
+        }
+
+        .tw-license-price-tag {
+            font-family: var(--display);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .tw-license-card-pro .tw-license-price-tag {
+            color: var(--teal-deep);
+        }
+
+        .tw-license-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            flex: 1;
+        }
+
+        .tw-license-list li {
+            font-size: 0.85rem;
+            color: var(--ink);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.45rem;
+        }
+
+        .tw-license-list li svg {
+            color: var(--teal-deep);
+            flex-shrink: 0;
+            margin-block-start: 0.18rem;
+        }
+
+        /* Ordered Steps */
+        .tw-steps {
+            list-style: none;
+            counter-reset: lic-step;
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .tw-steps li {
+            counter-increment: lic-step;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: #FFFFFF;
+            border: 1px solid var(--border-card);
+            border-radius: 10px;
+            padding: 1.2rem;
+        }
+
+        .tw-steps li::before {
+            content: "0" counter(lic-step);
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--teal-deep);
+            background: rgba(45, 212, 191, 0.16);
+            border: 1px solid rgba(15, 118, 110, 0.25);
+            border-radius: 8px;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .tw-step-title {
+            font-family: var(--display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-block-end: 0.25rem;
+        }
+
+        .tw-step-desc {
+            font-size: 0.9rem;
+            color: var(--slate);
+            line-height: 1.5;
+        }
+
+        /* Comparison Table */
+        .ocb-table-wrap {
+            background: #FFFFFF;
+            border: 1px solid var(--border-card);
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table.ocb-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 520px;
+            text-align: left;
+            font-size: 0.875rem;
+        }
+
+        table.ocb-table th,
+        table.ocb-table td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+
+        table.ocb-table thead th {
+            background: var(--mist);
+            font-family: var(--display);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        table.ocb-table tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        table.ocb-table td:first-child {
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .ocb-mono {
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            color: var(--teal-deep);
+            font-weight: 600;
+        }
+
+        /* Single Admin Contact Box */
+        .ocb-contact-panel {
+            background: #FFFFFF;
+            border: 1px solid var(--border-card);
+            border-radius: 10px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .ocb-contact-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-block-end: 1rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .ocb-contact-phone {
+            font-family: var(--mono);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        /* Footer */
+        footer.tw-band {
+            padding: 3.25rem 0 2rem;
+        }
+
+        footer .tw-h2 {
+            font-size: 1.0625rem;
+            color: #FFFFFF;
+            margin-block-end: 0.75rem;
+        }
+
+        .tw-list {
+            list-style: none;
+        }
+
+        footer .tw-list li {
+            padding: 0.28rem 0;
+            color: var(--muted-dark);
+            font-size: 0.875rem;
+        }
+
+        footer .tw-list a {
+            color: var(--muted-dark);
+            text-decoration: none;
+        }
+
+        footer .tw-list a:hover {
+            color: var(--teal);
+            text-decoration: underline;
+        }
+
+        .tw-foot-legal {
+            margin-block-start: 2.25rem;
+            padding-block-start: 1.25rem;
+            border-top: 1px solid var(--line-dark);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.75rem;
+            font-size: 0.8125rem;
+            color: var(--muted-dark);
+        }
+
+        @media (max-width: 767px) {
+            .tw-hero {
+                padding-block: 2.5rem 3rem;
+            }
+            .tw-side {
+                padding-block: 3rem;
+            }
+            .tw-btns a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="visually-hidden skip-link">Lewati ke konten utama</a>
+
+    <!-- HEADER / NAVIGASI MANDIRI -->
+    <header id="top">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="wandroneocb.html" class="nav-brand">
+                    <img src="images/wandrone-ocb-icon.png" alt="Logo WanDrone Ortho Color Balance" width="38" height="38"/>
+                    <div class="nav-brand-group">
+                        <span class="nav-brand-title">WanDrone OCB</span>
+                        <span class="nav-brand-subtitle">Lisensi Resmi</span>
+                    </div>
+                </a>
+
+                <nav class="nav-center" aria-label="Navigasi Lisensi WanDrone Ortho Color Balance">
+                    <ul class="nav-menu">
+                        <li><a href="wandroneocb.html" class="nav-link">&larr; WanDrone OCB</a></li>
+                        <li><a href="#paket-lisensi" class="nav-link">Pilihan Paket</a></li>
+                        <li><a href="#alur-aktivasi" class="nav-link">Alur Aktivasi</a></li>
+                        <li><a href="#aturan-perangkat" class="nav-link">Aturan PC</a></li>
+                        <li><a href="#kontak-admin" class="nav-link">Kontak Admin</a></li>
+                        <li><a href="lisensi-wandroneocb.html" class="nav-link" aria-current="page">Lisensi OCB</a></li>
+                    </ul>
+                </nav>
+
+                <div class="nav-actions">
+                    <a href="console-lisensi.html" class="tw-btn-2 tw-nav-btn tw-nav-desktop-only">Portal Akun</a>
+                    <a href="https://wa.me/6285175009498?text=Halo%20Wan,%20saya%20ingin%20aktivasi%20lisensi%20Pro%20WanDrone%20Ortho%20Color%20Balance" target="_blank" rel="noopener noreferrer" class="tw-btn-wa tw-nav-btn tw-nav-desktop-only" data-track="ocb_lic_wa_nav">Hubungi Wan</a>
+                    <button type="button" id="ocb-nav-toggle" class="tw-nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="ocb-mobile-dropdown" onclick="toggleMobileNav()">
+                        <svg id="ocb-nav-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <nav id="ocb-mobile-dropdown" class="tw-mobile-dropdown" aria-label="Navigasi seluler">
+            <div class="container">
+                <ul class="tw-mobile-nav-list">
+                    <li><a href="wandroneocb.html" class="tw-mobile-nav-link">&larr; Kembali ke WanDrone OCB</a></li>
+                    <li><a href="#paket-lisensi" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Pilihan Paket Lisensi</a></li>
+                    <li><a href="#alur-aktivasi" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Alur Aktivasi &amp; Trial</a></li>
+                    <li><a href="#aturan-perangkat" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Aturan Pindah PC &amp; Offline</a></li>
+                    <li><a href="#kontak-admin" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Kontak Admin (Wan)</a></li>
+                    <li><a href="console-lisensi.html" class="tw-mobile-nav-link" style="color: var(--teal-deep); font-weight: 700;">Portal Akun WanDrone &rarr;</a></li>
+                    <li style="margin-top: 0.45rem;">
+                        <a href="https://wa.me/6285175009498?text=Halo%20Wan,%20saya%20ingin%20aktivasi%20lisensi%20Pro%20WanDrone%20Ortho%20Color%20Balance" target="_blank" rel="noopener noreferrer" class="tw-btn-wa" style="width: 100%;">Hubungi Admin (Wan)</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+        <!-- HERO SECTION -->
+        <section class="tw-band tw-hero">
+            <div class="container">
+                <div class="row row-center">
+                    <div class="col-lg-7">
+                        <div class="tw-chip-solid">
+                            <span class="ocb-dot" aria-hidden="true"></span>
+                            <span>Lisensi Resmi · Kode Aplikasi: WDO</span>
+                        </div>
+
+                        <h1>Lisensi <span class="tw-accent">WanDrone Ortho Color Balance</span></h1>
+
+                        <p class="tw-standfirst">
+                            Gunakan 1 Akun WanDrone untuk mengklaim Trial 3 Hari secara otomatis atau mengaktifkan lisensi Pro di PC Windows Anda—lengkap dengan sertifikat elektronik Ed25519 untuk penggunaan offline.
+                        </p>
+
+                        <div class="tw-btns">
+                            <a href="https://wa.me/6285175009498?text=Halo%20Wan,%20saya%20ingin%20aktivasi%20lisensi%20Pro%20WanDrone%20Ortho%20Color%20Balance" target="_blank" rel="noopener noreferrer" class="tw-btn-wa tw-btn-lg" data-track="ocb_lic_wa_hero">
+                                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                <span>Hubungi Admin (Wan)</span>
+                            </a>
+                            <a href="console-lisensi.html" class="tw-btn-2 tw-btn-lg">Buka Portal Akun &amp; Perangkat</a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="ocb-admin-hero-card">
+                            <div class="ocb-admin-kicker">Admin Resmi &amp; Konsultasi OCB</div>
+                            <div class="ocb-admin-name">Wan</div>
+                            <div class="ocb-admin-role">Aktivasi Paket Pro, perpanjangan lisensi, dan konsultasi teknis WanDrone Ortho Color Balance.</div>
+                            <a href="https://wa.me/6285175009498?text=Halo%20Wan,%20saya%20ingin%20informasi%20lisensi%20WanDrone%20Ortho%20Color%20Balance" target="_blank" rel="noopener noreferrer" class="tw-btn" style="width: 100%;" data-track="ocb_lic_wa_card">
+                                Chat WhatsApp (+62 851-7500-9498) &rarr;
+                            </a>
+                            <div class="ocb-admin-meta">
+                                Untuk aktivasi Paket Pro, cukup kirimkan <strong>username Akun WanDrone</strong> Anda—kunci lisensi (<code>WDO-...</code>) terhubung langsung ke akun dan aktif otomatis saat login di aplikasi.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: PILIHAN PAKET -->
+        <section class="tw-side" id="paket-lisensi">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <span class="tw-chip-solid">Pilihan Paket</span>
+                        <h2 class="tw-h2">Dua kelas lisensi untuk PC Windows</h2>
+                        <p class="tw-standfirst">
+                            Baik Trial maupun Pro membuka seluruh fitur inti pemrosesan dan ekspor GeoTIFF utuh. Perbedaan ada pada masa aktif, fleksibilitas pindah PC, dan batas waktu mode offline.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="tw-license-grid">
+                            <div class="tw-license-card">
+                                <span class="tw-license-badge">Trial (3 Hari)</span>
+                                <div>
+                                    <h3 class="tw-license-title">Trial 3 Hari</h3>
+                                    <p class="tw-license-sub">Uji coba penuh sebelum aktivasi Pro.</p>
+                                </div>
+                                <div class="tw-license-price-tag">Gratis</div>
+                                <ul class="tw-license-list">
+                                    <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Perataan belang, Auto Cahaya/RGB &amp; Zoom HD 1:1 aktif penuh</span></li>
+                                    <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Ekspor penuh GeoTIFF, BigTIFF, PNG &amp; JPEG tanpa watermark</span></li>
+                                    <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Mengunci 1 PC Windows (0x pindah perangkat)</span></li>
+                                    <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Mode offline maksimal 24 jam</span></li>
+                                </ul>
+                                <a href="#alur-aktivasi" class="tw-btn-2">Lihat Cara Klaim Trial</a>
+                            </div>
+
+                            <div class="tw-license-card tw-license-card-pro">
+                                <span class="tw-license-badge">Pro (Tahunan)</span>
+                                <div>
+                                    <h3 class="tw-license-title">Paket Pro</h3>
+                                    <p class="tw-license-sub">Untuk operasional pemetaan dan pengolahan GIS.</p>
+                                </div>
+                                <div class="tw-license-price-tag">Hubungi Admin</div>
+                                <ul class="tw-license-list">
+                                    <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Seluruh fitur penuh aktif dengan sertifikat elektronik otomatis</span></li>
+                                    <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>1 PC aktif, dapat pindah perangkat hingga 3x per 30 hari</span></li>
+                                    <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Mode offline hingga 7 hari (168 jam) tanpa perlu internet</span></li>
+                                    <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Kelola &amp; lepas perangkat mandiri di Portal Akun WanDrone</span></li>
+                                </ul>
+                                <a href="https://wa.me/6285175009498?text=Halo%20Wan,%20saya%20ingin%20bertanya%20harga%20dan%20aktivasi%20Paket%20Pro%20WanDrone%20Ortho%20Color%20Balance" target="_blank" rel="noopener noreferrer" class="tw-btn-wa" data-track="ocb_lic_wa_pro">Hubungi Admin (Wan) &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ALUR AKTIVASI -->
+        <section class="tw-side tw-side-alt" id="alur-aktivasi">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <span class="tw-chip-solid">Alur Aktivasi</span>
+                        <h2 class="tw-h2">Aktif otomatis lewat Akun WanDrone</h2>
+                        <p class="tw-standfirst">
+                            Tidak perlu mengetik serial key panjang. Sistem lisensi terhubung langsung dengan akun Anda saat masuk di aplikasi desktop.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <ol class="tw-steps">
+                            <li>
+                                <div>
+                                    <div class="tw-step-title">Unduh &amp; Pasang Aplikasi Windows</div>
+                                    <div class="tw-step-desc">
+                                        Ambil installer dari halaman <a href="wandroneocb.html#unduh" style="color: var(--teal-deep); font-weight: 600;">Unduh WanDrone OCB</a> lalu jalankan instalasi di PC Windows 10/11 (64-bit).
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <div class="tw-step-title">Daftar atau Login Akun WanDrone di Aplikasi</div>
+                                    <div class="tw-step-desc">
+                                        Saat pertama kali dibuka, jendela lisensi akan meminta username dan kata sandi Akun WanDrone. Jika belum punya akun, klik <strong>Buat Akun</strong> atau daftar lewat <a href="console-lisensi.html" style="color: var(--teal-deep); font-weight: 600;">Portal Akun WanDrone</a>.
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <div class="tw-step-title">Klaim Trial 3 Hari atau Aktivasi Paket Pro</div>
+                                    <div class="tw-step-desc">
+                                        Untuk mencoba gratis, tekan tombol <strong>Coba 3 Hari</strong> di aplikasi (1x per akun &amp; PC). Untuk upgrade ke Paket Pro, kirimkan username Akun WanDrone Anda ke Admin <strong>Wan</strong>; setelah diaktifkan, klik <strong>Perbarui</strong> di aplikasi atau login ulang.
+                                    </div>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: ATURAN PERANGKAT & OFFLINE -->
+        <section class="tw-side" id="aturan-perangkat">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <span class="tw-chip-solid">Aturan Perangkat</span>
+                        <h2 class="tw-h2">Perbandingan kebijakan perangkat &amp; offline</h2>
+                        <p class="tw-standfirst">
+                            Ringkasan teknis kebijakan penguncian PC, kuota pindah perangkat, dan sertifikat offline untuk aplikasi <code>wdortho</code>.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="ocb-table-wrap">
+                            <table class="ocb-table">
+                                <thead>
+                                    <tr>
+                                        <th>Ketentuan</th>
+                                        <th>Trial (3 Hari)</th>
+                                        <th>Pro (Tahunan)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Masa Aktif</td>
+                                        <td><span class="ocb-mono">3 Hari</span> sejak diklaim</td>
+                                        <td><span class="ocb-mono">365 Hari</span> sejak aktivasi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Kuota PC Aktif</td>
+                                        <td>1 PC Windows</td>
+                                        <td>1 PC Windows aktif bersamaan</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Pindah Perangkat (Unbind)</td>
+                                        <td>0x (terkunci di PC pertama)</td>
+                                        <td>Maks. <span class="ocb-mono">3x / 30 hari</span> via Portal Akun</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Batas Mode Offline</td>
+                                        <td>Maks. <span class="ocb-mono">24 jam</span></td>
+                                        <td>Maks. <span class="ocb-mono">7 hari (168 jam)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fitur Terbuka</td>
+                                        <td>100% seluruh 4 modul utama</td>
+                                        <td>100% seluruh 4 modul utama</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: KONTAK ADMIN TUNGGAL (WAN) -->
+        <section class="tw-side tw-side-alt" id="kontak-admin">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <span class="tw-chip-solid">Kontak Admin</span>
+                        <h2 class="tw-h2">Aktivasi Pro &amp; bantuan teknis</h2>
+                        <p class="tw-standfirst">
+                            Seluruh layanan aktivasi lisensi Pro, perpanjangan, maupun konsultasi teknis WanDrone Ortho Color Balance ditangani langsung oleh admin Wan.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="ocb-contact-panel">
+                            <div class="ocb-contact-top">
+                                <div>
+                                    <div style="font-family: var(--mono); font-size: 0.74rem; color: var(--teal-deep); text-transform: uppercase; letter-spacing: 0.04em;">Admin Resmi WanDrone OCB</div>
+                                    <h3 style="font-size: 1.5rem; margin-top: 0.15rem;">Wan</h3>
+                                    <div class="ocb-contact-phone">+62 851-7500-9498</div>
+                                </div>
+                                <a href="https://wa.me/6285175009498?text=Halo%20Wan,%20saya%20ingin%20konsultasi%20atau%20aktivasi%20lisensi%20WanDrone%20Ortho%20Color%20Balance" target="_blank" rel="noopener noreferrer" class="tw-btn-wa tw-btn-lg" data-track="ocb_lic_wa_footer">
+                                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                    <span>Hubungi Wan via WhatsApp</span>
+                                </a>
+                            </div>
+                            <div style="font-size: 0.875rem; color: var(--slate); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+                                <span>Sudah punya lisensi Pro dan ingin memindahkan ke PC baru?</span>
+                                <a href="console-lisensi.html" class="tw-btn-2">Kelola Perangkat di Portal Akun &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER MANDIRI -->
+    <footer class="tw-band">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4" style="margin-bottom: 1.5rem;">
+                    <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem;">
+                        <img src="images/wandrone-ocb-icon.png" alt="WanDrone Ortho Color Balance" width="30" height="30" style="border-radius: 6px;"/>
+                        <span style="font-family: var(--display); font-size: 1.2rem; font-weight: 700; color: #FFFFFF;">WanDrone Ortho Color Balance</span>
+                    </div>
+                    <ul class="tw-list">
+                        <li><span>Halaman lisensi resmi aplikasi WanDrone Ortho Color Balance (Windows Desktop).</span></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4" style="margin-bottom: 1.5rem;">
+                    <h3 class="tw-h2">Navigasi OCB</h3>
+                    <ul class="tw-list">
+                        <li><a href="wandroneocb.html">&larr; Halaman Utama WanDrone OCB</a></li>
+                        <li><a href="#paket-lisensi">Pilihan Paket (Trial &amp; Pro)</a></li>
+                        <li><a href="#alur-aktivasi">Alur Aktivasi Otomatis</a></li>
+                        <li><a href="#aturan-perangkat">Aturan Pindah PC &amp; Offline</a></li>
+                        <li><a href="console-lisensi.html" style="color: var(--teal); font-weight: 600;">Portal Akun WanDrone &rarr;</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4" style="margin-bottom: 1.5rem;">
+                    <h3 class="tw-h2">Admin Resmi</h3>
+                    <ul class="tw-list">
+                        <li><span>Admin Lisensi &amp; Teknis: <strong style="color: #FFFFFF;">Wan</strong></span></li>
+                        <li style="margin-top: 0.5rem;">
+                            <a href="https://wa.me/6285175009498?text=Halo%20Wan,%20saya%20ingin%20aktivasi%20lisensi%20WanDrone%20Ortho%20Color%20Balance" target="_blank" rel="noopener noreferrer" style="color: var(--teal); font-weight: 600;">Chat WhatsApp Admin (Wan) &rarr;</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tw-foot-legal">
+                <span>&copy; 2026 WanDrone Ortho Color Balance.</span>
+                <span>Lisensi Resmi Kode WDO · Akun Terintegrasi.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileNav(forceState) {
+            var dd = document.getElementById('ocb-mobile-dropdown');
+            var btn = document.getElementById('ocb-nav-toggle');
+            var icon = document.getElementById('ocb-nav-icon');
+            if (!dd || !btn) return;
+            var shouldOpen = (typeof forceState === 'boolean') ? forceState : !dd.classList.contains('is-open');
+            dd.classList.toggle('is-open', shouldOpen);
+            btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+            if (icon) {
+                icon.innerHTML = shouldOpen
+                    ? '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>'
+                    : '<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>';
+            }
+        }
+    </script>
+    <script src="wandrone-analytics.js" defer></script>
+</body>
+</html>

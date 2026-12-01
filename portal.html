@@ -939,10 +939,21 @@
                     <input type="text" id="forum-search-input" class="search-input" oninput="handleForumSearch(this.value)" placeholder="Cari pertanyaan, solusi, atau seri drone...">
                     <button type="button" id="forum-search-clear" class="search-clear-btn" onclick="clearForumSearch()">&times;</button>
                 </div>
-                <div class="seg-group" id="forum-filter-group">
-                    <button type="button" class="seg-btn is-active" data-filter="all" onclick="switchForumFilter('all')">Semua (<span id="forum-count-all">0</span>)</button>
-                    <button type="button" class="seg-btn" data-filter="answered" onclick="switchForumFilter('answered')">Terjawab (<span id="forum-count-answered">0</span>)</button>
-                    <button type="button" class="seg-btn" data-filter="unanswered" onclick="switchForumFilter('unanswered')">Menunggu (<span id="forum-count-unanswered">0</span>)</button>
+                <div class="toolbar-filters-pair">
+                    <select id="forum-app-filter" class="portal-select" onchange="setForumAppFilter(this.value)">
+                        <option value="all">Semua Aplikasi</option>
+                        <option value="TW Mapper">TW Mapper</option>
+                        <option value="WanDrone Mapper">WanDrone Mapper</option>
+                        <option value="WanDrone Streamer">WanDrone Streamer</option>
+                        <option value="WanDrone Ortho Color Balance">WanDrone Ortho Color Balance</option>
+                        <option value="WD Tweak">WD Tweak</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                    <select id="forum-status-filter" class="portal-select" onchange="switchForumFilter(this.value)">
+                        <option value="all" id="forum-opt-all">Semua Status (0)</option>
+                        <option value="answered" id="forum-opt-answered">Terjawab (0)</option>
+                        <option value="unanswered" id="forum-opt-unanswered">Menunggu (0)</option>
+                    </select>
                 </div>
             </div>
             <div id="forum-search-result-info" style="font-size:0.78rem;color:var(--slate-muted);margin-bottom:0.75rem;"></div>
@@ -980,10 +991,21 @@
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     <input type="text" id="admin-forum-search-input" class="search-input" oninput="handleAdminForumSearch(this.value)" placeholder="Cari judul, isi pertanyaan, nama penanya, atau jawaban...">
                 </div>
-                <div class="seg-group" id="admin-forum-filter-group">
-                    <button type="button" class="seg-btn is-active" data-sub="pending" onclick="switchAdminForumSubTab('pending')">Menunggu (<span id="admin-forum-count-pending">0</span>)</button>
-                    <button type="button" class="seg-btn" data-sub="approved" onclick="switchAdminForumSubTab('approved')">Diterbitkan (<span id="admin-forum-count-approved">0</span>)</button>
-                    <button type="button" class="seg-btn" data-sub="all" onclick="switchAdminForumSubTab('all')">Semua (<span id="admin-forum-count-all">0</span>)</button>
+                <div class="toolbar-filters-pair">
+                    <select id="admin-forum-app-filter" class="portal-select" onchange="setAdminForumAppFilter(this.value)">
+                        <option value="all">Semua Aplikasi</option>
+                        <option value="TW Mapper">TW Mapper</option>
+                        <option value="WanDrone Mapper">WanDrone Mapper</option>
+                        <option value="WanDrone Streamer">WanDrone Streamer</option>
+                        <option value="WanDrone Ortho Color Balance">WanDrone Ortho Color Balance</option>
+                        <option value="WD Tweak">WD Tweak</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                    <select id="admin-forum-status-filter" class="portal-select" onchange="switchAdminForumSubTab(this.value)">
+                        <option value="pending" id="admin-forum-opt-pending" selected>Menunggu (0)</option>
+                        <option value="approved" id="admin-forum-opt-approved">Diterbitkan (0)</option>
+                        <option value="all" id="admin-forum-opt-all">Semua Status (0)</option>
+                    </select>
                 </div>
             </div>
             <div id="admin-forum-list"></div>
@@ -1101,7 +1123,18 @@
                         <input type="text" id="q-contact" class="portal-input" readonly>
                     </div>
                 </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
+                <div>
+                    <label class="field-lbl">Aplikasi Saya</label>
+                    <select id="q-app" class="portal-select" onchange="onQuestionAppChange()" required>
+                        <option value="TW Mapper">TW Mapper</option>
+                        <option value="WanDrone Mapper">WanDrone Mapper</option>
+                        <option value="WanDrone Streamer">WanDrone Streamer</option>
+                        <option value="WanDrone Ortho Color Balance">WanDrone Ortho Color Balance</option>
+                        <option value="WD Tweak">WD Tweak</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+                <div id="q-device-fields" style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
                     <div>
                         <label class="field-lbl">Seri Drone</label>
                         <select id="q-drone" class="portal-select" required>
@@ -1116,14 +1149,13 @@
                         </select>
                     </div>
                     <div>
-                        <label class="field-lbl">Remote Controller</label>
+                        <label class="field-lbl">Remote Control</label>
                         <select id="q-remote" class="portal-select" required>
                             <option value="DJI RC 2">DJI RC 2</option>
                             <option value="DJI RC">DJI RC</option>
                             <option value="DJI RC Pro">DJI RC Pro</option>
                             <option value="DJI RC-N1/N2/N3">DJI RC-N1/N2/N3</option>
                             <option value="DJI RC Plus">DJI RC Plus</option>
-                            <option value="PC / Ortho">PC / Ortho</option>
                             <option value="Lainnya">Lainnya</option>
                         </select>
                     </div>

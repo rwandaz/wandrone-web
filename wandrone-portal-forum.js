@@ -79,15 +79,19 @@
         social_youtube: 'YouTube WanDrone'
     };
 
+    const DRONE_REQUIRED_APPS = new Set(['TW Mapper', 'WanDrone Mapper', 'WanDrone Streamer']);
+
     let allCommunityQuestions = [];
     let allForumCommentsMap = {};
     let currentForumFilter = 'all';
+    let currentForumAppFilter = 'all';
     let forumSearchQuery = '';
     let forumCurrentPage = 1;
     let forumExpandedQuestions = {};
 
     let latestAdminQuestions = [];
     let adminForumSubTab = 'pending'; // 'pending' | 'approved' | 'all'
+    let adminForumAppFilter = 'all';
     let adminForumSearchQuery = '';
 
     let adminStatistikSubTab = 'analytics'; // 'analytics' | 'logs'
@@ -183,8 +187,29 @@
         return bestSim >= 0.55 ? bestSim : 0;
     }
 
+    function resolveQuestionApp(q) {
+        const dev = String((q && q.device_model) || '');
+        const head = dev.split('•')[0].trim().toLowerCase();
+        if (head === 'tw mapper' || /^tw[\s-]*mapper/i.test(dev)) return 'TW Mapper';
+        if (head === 'wandrone mapper' || /wandrone[\s-]*mapper/i.test(dev)) return 'WanDrone Mapper';
+        if (head === 'wandrone streamer' || /wandrone[\s-]*streamer/i.test(dev)) return 'WanDrone Streamer';
+        if (head.includes('ortho') || /ortho|ocb|wd[\s-]*ortho/i.test(dev)) return 'WanDrone Ortho Color Balance';
+        if (head === 'wd tweak' || /wd[\s-]*tweak|tw[\s-]*tweak/i.test(dev)) return 'WD Tweak';
+
+        const blob = `${q?.question_title || ''} ${q?.question_body || ''} ${dev}`.toLowerCase();
+        if (/tw[\s-]*mapper/i.test(blob)) return 'TW Mapper';
+        if (/wandrone[\s-]*mapper/i.test(blob)) return 'WanDrone Mapper';
+        if (/wandrone[\s-]*streamer/i.test(blob)) return 'WanDrone Streamer';
+        if (/ortho/i.test(blob)) return 'WanDrone Ortho Color Balance';
+        if (/wd[\s-]*tweak|tw[\s-]*tweak/i.test(blob)) return 'WD Tweak';
+        return 'Lainnya';
+    }
+
     function getFilteredForumQuestions() {
         let base = allCommunityQuestions || [];
+        if (currentForumAppFilter !== 'all') {
+            base = base.filter(q => resolveQuestionApp(q) === currentForumAppFilter);
+        }
         if (currentForumFilter === 'answered') {
             base = base.filter(q => !!(q.admin_answer && q.admin_answer.trim()));
         } else if (currentForumFilter === 'unanswered') {
@@ -212,21 +237,30 @@
     }
 
     function updateForumFilterCounts() {
-        const all = allCommunityQuestions || [];
-        const ans = all.filter(q => !!(q.admin_answer && q.admin_answer.trim())).length;
-        const unans = all.length - ans;
-        const setEl = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-        setEl('forum-count-all', all.length);
-        setEl('forum-count-answered', ans);
-        setEl('forum-count-unanswered', unans);
+        const scoped = currentForumAppFilter === 'all'
+            ? (allCommunityQuestions || [])
+            : (allCommunityQuestions || []).filter(q => resolveQuestionApp(q) === currentForumAppFilter);
+        const ans = scoped.filter(q => !!(q.admin_answer && q.admin_answer.trim())).length;
+        const unans = scoped.length - ans;
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setTxt('forum-opt-all', `Semua Status (${scoped.length})`);
+        setTxt('forum-opt-answered', `Terjawab (${ans})`);
+        setTxt('forum-opt-unanswered', `Menunggu (${unans})`);
     }
 
     function switchForumFilter(filter) {
         currentForumFilter = ['all', 'answered', 'unanswered'].includes(filter) ? filter : 'all';
         forumCurrentPage = 1;
-        document.querySelectorAll('#forum-filter-group .seg-btn').forEach(btn => {
-            btn.classList.toggle('is-active', btn.dataset.filter === currentForumFilter);
-        });
+        const sel = document.getElementById('forum-status-filter');
+        if (sel) sel.value = currentForumFilter;
+        renderCommunityQuestions();
+    }
+
+    function setForumAppFilter(appVal) {
+        currentForumAppFilter = appVal || 'all';
+        forumCurrentPage = 1;
+        const sel = document.getElementById('forum-app-filter');
+        if (sel) sel.value = currentForumAppFilter;
         renderCommunityQuestions();
     }
 
@@ -274,12 +308,14 @@
             global.switchMainTab('forum');
         }
         currentForumFilter = 'all';
+        currentForumAppFilter = 'all';
         forumSearchQuery = '';
         const input = document.getElementById('forum-search-input');
         if (input) input.value = '';
-        document.querySelectorAll('#forum-filter-group .seg-btn').forEach(b => {
-            b.classList.toggle('is-active', b.dataset.filter === 'all');
-        });
+        const appSel = document.getElementById('forum-app-filter');
+        if (appSel) appSel.value = 'all';
+        const stSel = document.getElementById('forum-status-filter');
+        if (stSel) stSel.value = 'all';
         const idx = allCommunityQuestions.findIndex(q => String(q.id) === sQId);
         if (idx >= 0) {
             forumCurrentPage = Math.floor(idx / QUESTIONS_PER_PAGE) + 1;
@@ -654,6 +690,17 @@
         }
     }
 
+    function onQuestionAppChange() {
+        const app = document.getElementById('q-app')?.value || '';
+        const needsDevice = DRONE_REQUIRED_APPS.has(app);
+        const wrap = document.getElementById('q-device-fields');
+        const droneSel = document.getElementById('q-drone');
+        const remoteSel = document.getElementById('q-remote');
+        if (wrap) wrap.style.display = needsDevice ? 'grid' : 'none';
+        if (droneSel) droneSel.required = needsDevice;
+        if (remoteSel) remoteSel.required = needsDevice;
+    }
+
     // AJUKAN PERTANYAAN BARU
     function openQuestionModal() {
         const user = P().getActivePilotUser();
@@ -669,6 +716,19 @@
         setVal('q-contact', user.contact_info || '');
         setVal('q-title', '');
         setVal('q-body', '');
+
+        const appSel = document.getElementById('q-app');
+        if (appSel) {
+            appSel.value = 'TW Mapper';
+            const myLics = typeof global.getCurrentUserLicenses === 'function' ? global.getCurrentUserLicenses() : [];
+            const owned = myLics.find(l => !l.is_locked) || myLics[0];
+            if (owned) {
+                const slug = String(owned.app_slug || '').toLowerCase();
+                if (slug === 'wdortho') appSel.value = 'WanDrone Ortho Color Balance';
+                else if (slug === 'wdtweak') appSel.value = 'WD Tweak';
+            }
+        }
+        onQuestionAppChange();
 
         const droneSel = document.getElementById('q-drone');
         if (droneSel && Array.isArray(user.drones) && user.drones.length) {
@@ -698,13 +758,17 @@
             P().openUserAuthModal('login', 'forum');
             return;
         }
+        const app = document.getElementById('q-app')?.value || '';
+        const needsDevice = DRONE_REQUIRED_APPS.has(app);
         const drone = document.getElementById('q-drone')?.value || '';
         const remote = document.getElementById('q-remote')?.value || '';
         const title = (document.getElementById('q-title')?.value || '').trim();
         const body = (document.getElementById('q-body')?.value || '').trim();
         const btn = document.getElementById('q-submit-btn');
         const alertBox = document.getElementById('q-alert');
-        if (!drone || !remote || !title || !body || !sb()) return;
+        if (!app || (needsDevice && (!drone || !remote)) || !title || !body || !sb()) return;
+
+        const deviceModel = needsDevice ? `${app} • ${drone} (${remote})` : app;
 
         if (btn) { btn.disabled = true; btn.textContent = 'Mengirim...'; }
         if (alertBox) alertBox.style.display = 'none';
@@ -715,7 +779,7 @@
                 p_password_check: user.password_plain,
                 p_author_name: user.full_name || user.username,
                 p_contact_info: user.contact_info || '-',
-                p_device_model: `${drone} (${remote})`,
+                p_device_model: deviceModel,
                 p_question_title: title,
                 p_question_body: body
             });
@@ -763,25 +827,35 @@
     }
 
     function updateAdminForumCounters() {
-        const pendingCount = latestAdminQuestions.filter(q => q.status === 'pending').length;
-        const approvedCount = latestAdminQuestions.filter(q => q.status === 'approved').length;
-        const setEl = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-        setEl('admin-forum-count-pending', pendingCount);
-        setEl('admin-forum-count-approved', approvedCount);
-        setEl('admin-forum-count-all', latestAdminQuestions.length);
+        const scoped = adminForumAppFilter === 'all'
+            ? latestAdminQuestions
+            : latestAdminQuestions.filter(q => resolveQuestionApp(q) === adminForumAppFilter);
+        const pendingCount = scoped.filter(q => q.status === 'pending').length;
+        const approvedCount = scoped.filter(q => q.status === 'approved').length;
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setTxt('admin-forum-opt-pending', `Menunggu (${pendingCount})`);
+        setTxt('admin-forum-opt-approved', `Diterbitkan (${approvedCount})`);
+        setTxt('admin-forum-opt-all', `Semua Status (${scoped.length})`);
 
         const navBadge = document.getElementById('nav-admin-count-forum');
         if (navBadge) {
-            navBadge.textContent = pendingCount;
-            navBadge.style.display = pendingCount > 0 ? 'inline-flex' : 'none';
+            const allPending = latestAdminQuestions.filter(q => q.status === 'pending').length;
+            navBadge.textContent = allPending;
+            navBadge.style.display = allPending > 0 ? 'inline-flex' : 'none';
         }
     }
 
     function switchAdminForumSubTab(subTab) {
         adminForumSubTab = ['pending', 'approved', 'all'].includes(subTab) ? subTab : 'pending';
-        document.querySelectorAll('#admin-forum-filter-group .seg-btn').forEach(btn => {
-            btn.classList.toggle('is-active', btn.dataset.sub === adminForumSubTab);
-        });
+        const sel = document.getElementById('admin-forum-status-filter');
+        if (sel) sel.value = adminForumSubTab;
+        renderAdminForumModeration();
+    }
+
+    function setAdminForumAppFilter(appVal) {
+        adminForumAppFilter = appVal || 'all';
+        const sel = document.getElementById('admin-forum-app-filter');
+        if (sel) sel.value = adminForumAppFilter;
         renderAdminForumModeration();
     }
 
@@ -796,6 +870,9 @@
         updateAdminForumCounters();
 
         let list = latestAdminQuestions || [];
+        if (adminForumAppFilter !== 'all') {
+            list = list.filter(q => resolveQuestionApp(q) === adminForumAppFilter);
+        }
         if (adminForumSubTab === 'pending') list = list.filter(q => q.status === 'pending');
         else if (adminForumSubTab === 'approved') list = list.filter(q => q.status === 'approved');
 
@@ -1493,6 +1570,9 @@
     global.loadAllForumComments = loadAllForumComments;
     global.renderCommunityQuestions = renderCommunityQuestions;
     global.switchForumFilter = switchForumFilter;
+    global.setForumAppFilter = setForumAppFilter;
+    global.onQuestionAppChange = onQuestionAppChange;
+    global.setAdminForumAppFilter = setAdminForumAppFilter;
     global.handleForumSearch = handleForumSearch;
     global.clearForumSearch = clearForumSearch;
     global.changeForumPage = changeForumPage;

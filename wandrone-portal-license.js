@@ -1135,5 +1135,6 @@
     global.exportDatabaseJson = exportDatabaseJson;
     global.handleImportJson = handleImportJson;
     global.copyPortalText = copyPortalText;
+    global.getCurrentUserLicenses = getCurrentUserLicenses;
     global.getLicensesSnapshot = getLicensesSnapshot;
 })(window);

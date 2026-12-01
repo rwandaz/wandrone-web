@@ -1001,6 +1001,45 @@
                 text-align: center !important;
                 padding-right: 0.45rem !important;
             }
+            .tw-price-vs th:first-child, .tw-price-vs td:first-child {
+                width: 34% !important;
+                text-align: left !important;
+                padding-left: 0.65rem !important;
+            }
+            .tw-price-vs th:nth-child(2), .tw-price-vs td:nth-child(2),
+            .tw-price-vs th:nth-child(3), .tw-price-vs td:nth-child(3) {
+                width: 33% !important;
+                text-align: left !important;
+                padding-left: 0.45rem !important;
+                padding-right: 0.45rem !important;
+            }
+        }
+
+        /* Dedicated Pricing Table (.tw-price-vs) */
+        .tw-price-vs th:first-child,
+        .tw-price-vs td:first-child {
+            width: auto;
+            text-align: left;
+            font-family: var(--display);
+            font-weight: 600;
+            color: var(--ink);
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        .tw-price-vs td {
+            font-family: var(--mono);
+            font-variant-numeric: tabular-nums;
+            font-size: 0.9rem;
+            color: var(--ink);
+        }
+        .tw-price-vs-unit {
+            font-family: var(--body);
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--slate);
+        }
+        .tw-price-vs .tw-vs-us .tw-price-vs-unit {
+            color: var(--teal-deep);
         }
 
         /* License Cards Grid (.tw-license-grid) */
@@ -1725,9 +1764,8 @@
                                     <li><span><strong>Bagi Misi &amp; Armada (Fleet Sync):</strong> Terima via Browser</span></li>
                                     <li><span><strong>Audit Foto SD Card &amp; Rute Penambal Otomatis</strong></span></li>
                                 </ul>
-                                <div class="tw-license-btn-wrap" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                <div class="tw-license-btn-wrap">
                                     <a href="https://wa.me/6285199391551?text=Halo%20Ian,%20saya%20ingin%20konsultasi%20mengenai%20Paket%20Hobby%20TW-Mapper" class="tw-btn-2" target="_blank" rel="noopener">Konsultasi Paket Hobby</a>
-                                    <a href="https://fly.arkana.co.id/tweaker/" class="tw-btn-tw" target="_blank" rel="noopener">Lisensi TW &nearr;</a>
                                 </div>
                             </div>
 
@@ -1752,11 +1790,36 @@
                                     <li><span><strong>Follow Terrain 3D</strong> (DEM, GeoTIFF &amp; Kontur)</span></li>
                                     <li><span><strong>Drone Tools:</strong> FCC Boost, Altitude, ATTI, LED</span></li>
                                 </ul>
-                                <div class="tw-license-btn-wrap" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                <div class="tw-license-btn-wrap">
                                     <a href="https://wa.me/6285199391551?text=Halo%20Ian,%20saya%20ingin%20konsultasi%20mengenai%20Paket%20Pro%20TW-Mapper" class="tw-btn" target="_blank" rel="noopener">Konsultasi Paket Pro</a>
-                                    <a href="https://fly.arkana.co.id/tweaker/" class="tw-btn-tw" target="_blank" rel="noopener">Lisensi TW &nearr;</a>
                                 </div>
                             </div>
+                        </div>
+
+                        <!-- Dedicated Pricing Table -->
+                        <div class="tw-table-wrap" style="margin-bottom: 1.5rem;">
+                            <table class="tw-vs tw-price-vs">
+                                <caption style="padding: 0.8rem 1rem 0.4rem; text-align: left; font-family: var(--display); font-size: 1.05rem; font-weight: 700; color: var(--ink); caption-side: top;">Daftar Harga Lisensi TW-Mapper</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Paket</th>
+                                        <th scope="col">Tahun Pertama</th>
+                                        <th scope="col">Perpanjangan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Paket Hobby</th>
+                                        <td><strong>Rp 599.000</strong> <span class="tw-price-vs-unit">/ tahun</span></td>
+                                        <td><strong>Rp 249.000</strong> <span class="tw-price-vs-unit">/ tahun</span></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" class="tw-vs-us">Paket Pro</th>
+                                        <td class="tw-vs-us"><strong>Rp 1.200.000</strong> <span class="tw-price-vs-unit">/ tahun</span></td>
+                                        <td class="tw-vs-us"><strong>Rp 599.000</strong> <span class="tw-price-vs-unit">/ tahun</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
 
                         <!-- Comparison Table -->
@@ -1870,7 +1933,7 @@
                                 <div>
                                     <div class="tw-step-title">2. Hubungi Jejen atau Buka Lisensi TW</div>
                                     <div class="tw-step-desc">
-                                        Buka menu pengaturan aplikasi di remote untuk melihat <strong>Device ID</strong> Anda. Kirimkan Device ID tersebut kepada <strong>Jejen (Narahubung Lisensi)</strong> atau kelola lewat portal <a href="https://fly.arkana.co.id/tweaker/" target="_blank" rel="noopener" style="color:#B45309; font-weight:700;">Lisensi TW &nearr;</a>.
+                                        Buka menu pengaturan aplikasi di remote untuk melihat <strong>Device ID</strong> Anda. Kirimkan Device ID tersebut kepada <strong>Jejen (Narahubung Lisensi)</strong> atau kelola lewat portal Lisensi TW.
                                     </div>
                                 </div>
                             </li>
@@ -1883,21 +1946,6 @@
                                 </div>
                             </li>
                         </ol>
-
-                        <div class="tw-info-callout" style="margin-top: 1.5rem; background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
-                            <div>
-                                <div style="font-family: var(--display); font-size: 1.05rem; font-weight: 700; color: var(--ink);">
-                                    Portal Lisensi TW-Mapper
-                                </div>
-                                <div style="font-size: 0.875rem; color: var(--slate); margin-top: 0.25rem;">
-                                    Kelola akun dan status lisensi TW-Mapper Anda di sistem resmi Lisensi TW.
-                                </div>
-                            </div>
-                            <a href="https://fly.arkana.co.id/tweaker/" target="_blank" rel="noopener" class="tw-btn-tw" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.6rem 1.15rem; font-size: 0.875rem; min-height: 40px;">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14L21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
-                                <span>Lisensi TW &nearr;</span>
-                            </a>
-                        </div>
                     </div>
                 </div>
             </div>

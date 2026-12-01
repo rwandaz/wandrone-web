@@ -2185,6 +2185,172 @@
             }
         }
 
+        /* Large Screenshot Slideshow (#dokumentasi) */
+        .tw-slideshow {
+            margin-top: 1.5rem;
+        }
+        .tw-slideshow-stage {
+            position: relative;
+            background: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px -8px rgba(10, 14, 22, 0.2);
+        }
+        .tw-slideshow-track {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            overscroll-behavior-x: contain;
+            touch-action: manipulation;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .tw-slideshow-track::-webkit-scrollbar {
+            display: none;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .tw-slideshow-track {
+                scroll-behavior: smooth;
+            }
+        }
+        .tw-slideshow-slide {
+            flex: 0 0 100%;
+            width: 100%;
+            scroll-snap-align: center;
+            margin: 0;
+        }
+        .tw-slideshow-slide img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            object-fit: cover;
+            display: block;
+            background: var(--ink);
+        }
+        .tw-slideshow-controls {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 0.75rem;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .tw-slideshow-nav-btn {
+            pointer-events: auto;
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            border: 1px solid rgba(232, 238, 244, 0.28);
+            background: rgba(10, 14, 22, 0.78);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            touch-action: manipulation;
+            backdrop-filter: blur(6px);
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+        }
+        .tw-slideshow-nav-btn:hover {
+            background: var(--ink);
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+        .tw-slideshow-nav-btn:focus-visible {
+            outline: 2px solid var(--teal);
+            outline-offset: 2px;
+        }
+        .tw-slideshow-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem 1.25rem;
+            background: #FFFFFF;
+            border-top: 1px solid var(--line);
+        }
+        .tw-slideshow-caption {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 1.0625rem;
+            color: var(--ink);
+        }
+        .tw-slideshow-counter {
+            font-family: var(--mono);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--teal-deep);
+            background: rgba(15, 118, 110, 0.08);
+            border: 1px solid rgba(15, 118, 110, 0.2);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+        .tw-slideshow-thumbs {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.85rem;
+        }
+        .tw-slideshow-thumb {
+            appearance: none;
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 0.35rem;
+            cursor: pointer;
+            text-align: left;
+            touch-action: manipulation;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+        }
+        .tw-slideshow-thumb:hover {
+            border-color: var(--teal-hover);
+        }
+        .tw-slideshow-thumb:focus-visible {
+            outline: 2px solid var(--teal-deep);
+            outline-offset: 2px;
+        }
+        .tw-slideshow-thumb[aria-current="true"] {
+            border: 2px solid var(--teal-deep);
+            box-shadow: 0 6px 16px -4px rgba(15, 118, 110, 0.22);
+            transform: translateY(-2px);
+        }
+        .tw-slideshow-thumb img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 5px;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+        .tw-slideshow-thumb-label {
+            display: block;
+            font-family: var(--display);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.25;
+            padding: 0 0.2rem 0.15rem;
+        }
+        .tw-slideshow-thumb[aria-current="true"] .tw-slideshow-thumb-label {
+            color: var(--teal-deep);
+        }
+        @media (max-width: 767px) {
+            .tw-slideshow-thumbs {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .tw-slideshow-nav-btn {
+                width: 38px;
+                height: 38px;
+            }
+            .tw-slideshow-bar {
+                padding: 0.75rem 1rem;
+            }
+        }
+
     </style>
 
 </head>
@@ -2280,7 +2446,7 @@
                     </div>
 
                     <div class="col-lg-6" style="margin-top: 2rem; display: flex; align-items: center; justify-content: center;">
-                        <img src="images/mapper-grid-planning.png" alt="Tampilan Grid Planning WanDrone Mapper" width="1600" height="900" fetchpriority="high" style="width: 100%; max-width: 540px; height: auto; display: block; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 30px rgba(45, 212, 191, 0.2)); border-radius: 8px; border: 1px solid rgba(232, 238, 244, 0.14);" loading="eager"/>
+                        <img src="images/mapper-split-mission.png" alt="Antarmuka Utama WanDrone Mapper v3.0.0" width="1600" height="900" fetchpriority="high" style="width: 100%; max-width: 560px; height: auto; display: block; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 30px rgba(45, 212, 191, 0.2)); border-radius: 8px; border: 1px solid rgba(232, 238, 244, 0.14);" loading="eager"/>
                     </div>
                 </div>
             </div>
@@ -2459,56 +2625,68 @@
             </div>
         </section>
 
-        <!-- SECTION 4: DOKUMENTASI ANTARMUKA (tw-side tw-side-alt) -->
+        <!-- SECTION 4: DOKUMENTASI ANTARMUKA (tw-side tw-side-alt + Large Slideshow) -->
         <section class="tw-side tw-side-alt" id="dokumentasi">
             <div class="container">
-                <div class="row">
-                    <div class="col-lg-4 tw-side-head">
-                        <h2 class="tw-h2">Dokumentasi Antarmuka WanDrone Mapper</h2>
-                        <p class="tw-standfirst">
-                            Tampilan antarmuka perencanaan grid, FOV kamera, injeksi USB MTP, dan pembagian misi baterai.
-                        </p>
-                    </div>
+                <div style="max-width: 680px; margin-bottom: 0.75rem;">
+                    <h2 class="tw-h2">Dokumentasi Antarmuka WanDrone Mapper</h2>
+                    <p class="tw-standfirst">
+                        Tampilan antarmuka perencanaan grid, FOV kamera, injeksi USB MTP, dan laporan misi pemetaan.
+                    </p>
+                </div>
 
-                    <div class="col-lg-8 tw-side-body">
-                        <div class="tw-feature-grid">
-                            <div class="tw-feature-card">
-                                <div class="tw-feature-art tw-feature-art-photo">
-                                    <img src="images/mapper-grid-planning.png" alt="Tampilan Grid Planning WanDrone Mapper" width="1600" height="900" loading="lazy"/>
-                                </div>
-                                <div class="tw-feature-body">
-                                    <h3>Tampilan Grid Planning WanDrone Mapper</h3>
-                                </div>
-                            </div>
+                <div class="tw-slideshow" role="region" aria-roledescription="carousel" aria-label="Dokumentasi Antarmuka WanDrone Mapper" id="mapper-slideshow">
+                    <div class="tw-slideshow-stage">
+                        <div class="tw-slideshow-controls">
+                            <button type="button" class="tw-slideshow-nav-btn" data-direction="previous" aria-label="Slide sebelumnya" onclick="stepMapperSlide(-1)">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            </button>
+                            <button type="button" class="tw-slideshow-nav-btn" data-direction="next" aria-label="Slide berikutnya" onclick="stepMapperSlide(1)">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </button>
+                        </div>
 
-                            <div class="tw-feature-card">
-                                <div class="tw-feature-art tw-feature-art-photo">
-                                    <img src="images/mapper-camera-fov.png" alt="Tampilan Camera FOV WanDrone Mapper" width="1600" height="900" loading="lazy"/>
-                                </div>
-                                <div class="tw-feature-body">
-                                    <h3>Tampilan Camera FOV WanDrone Mapper</h3>
-                                </div>
-                            </div>
+                        <div class="tw-slideshow-track" id="mapper-slide-track" tabindex="0" role="group" aria-label="Galeri screenshot WanDrone Mapper">
+                            <figure class="tw-slideshow-slide" role="group" aria-roledescription="slide" aria-label="1 dari 4" data-title="Antarmuka Utama WanDrone Mapper (Mode Gelap)">
+                                <img src="images/mapper-split-mission.png" alt="Antarmuka Utama WanDrone Mapper Mode Gelap" width="1600" height="900" loading="lazy"/>
+                            </figure>
+                            <figure class="tw-slideshow-slide" role="group" aria-roledescription="slide" aria-label="2 dari 4" data-title="Antarmuka Utama WanDrone Mapper (Mode Terang)">
+                                <img src="images/mapper-usb-inject.png" alt="Antarmuka Utama WanDrone Mapper Mode Terang" width="1600" height="900" loading="lazy"/>
+                            </figure>
+                            <figure class="tw-slideshow-slide" role="group" aria-roledescription="slide" aria-label="3 dari 4" data-title="Sistem Inject KMZ Jalur MTP USB">
+                                <img src="images/mapper-camera-fov.png" alt="Sistem Inject KMZ WanDrone Mapper Jalur MTP USB" width="1600" height="900" loading="lazy"/>
+                            </figure>
+                            <figure class="tw-slideshow-slide" role="group" aria-roledescription="slide" aria-label="4 dari 4" data-title="Laporan Misi Pemetaan &amp; Ekspor Cetak">
+                                <img src="images/mapper-grid-planning.png" alt="Laporan Misi Pemetaan WanDrone Mapper" width="1600" height="900" loading="lazy"/>
+                            </figure>
+                        </div>
 
-                            <div class="tw-feature-card">
-                                <div class="tw-feature-art tw-feature-art-photo">
-                                    <img src="images/mapper-usb-inject.png" alt="Tampilan Injeksi USB WanDrone Mapper" width="1600" height="900" loading="lazy"/>
-                                </div>
-                                <div class="tw-feature-body">
-                                    <h3>Tampilan Injeksi USB WanDrone Mapper</h3>
-                                </div>
-                            </div>
-
-                            <div class="tw-feature-card">
-                                <div class="tw-feature-art tw-feature-art-photo">
-                                    <img src="images/mapper-split-mission.png" alt="Tampilan Split Mission WanDrone Mapper" width="1600" height="900" loading="lazy"/>
-                                </div>
-                                <div class="tw-feature-body">
-                                    <h3>Tampilan Split Mission WanDrone Mapper</h3>
-                                </div>
-                            </div>
+                        <div class="tw-slideshow-bar">
+                            <span class="tw-slideshow-caption" id="mapper-slide-caption">Antarmuka Utama WanDrone Mapper (Mode Gelap)</span>
+                            <span class="tw-slideshow-counter" id="mapper-slide-counter">1 / 4</span>
                         </div>
                     </div>
+
+                    <p class="visually-hidden" id="mapper-slide-status" role="status" aria-live="polite" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">Slide 1 dari 4: Antarmuka Utama WanDrone Mapper (Mode Gelap)</p>
+
+                    <nav class="tw-slideshow-thumbs" aria-label="Pilih screenshot">
+                        <button type="button" class="tw-slideshow-thumb" aria-current="true" onclick="goToMapperSlide(0)">
+                            <img src="images/mapper-split-mission.png" alt="" width="320" height="180" loading="lazy"/>
+                            <span class="tw-slideshow-thumb-label">1. Peta &amp; Grid (Gelap)</span>
+                        </button>
+                        <button type="button" class="tw-slideshow-thumb" aria-current="false" onclick="goToMapperSlide(1)">
+                            <img src="images/mapper-usb-inject.png" alt="" width="320" height="180" loading="lazy"/>
+                            <span class="tw-slideshow-thumb-label">2. Peta &amp; Grid (Terang)</span>
+                        </button>
+                        <button type="button" class="tw-slideshow-thumb" aria-current="false" onclick="goToMapperSlide(2)">
+                            <img src="images/mapper-camera-fov.png" alt="" width="320" height="180" loading="lazy"/>
+                            <span class="tw-slideshow-thumb-label">3. Sistem Inject KMZ USB</span>
+                        </button>
+                        <button type="button" class="tw-slideshow-thumb" aria-current="false" onclick="goToMapperSlide(3)">
+                            <img src="images/mapper-grid-planning.png" alt="" width="320" height="180" loading="lazy"/>
+                            <span class="tw-slideshow-thumb-label">4. Laporan Misi Pemetaan</span>
+                        </button>
+                    </nav>
                 </div>
             </div>
         </section>
@@ -2867,6 +3045,62 @@
                 }
             }
         }
+
+        (function initMapperSlideshow() {
+            const track = document.getElementById('mapper-slide-track');
+            if (!track) return;
+            const slides = Array.from(track.querySelectorAll('.tw-slideshow-slide'));
+            const thumbs = Array.from(document.querySelectorAll('#mapper-slideshow .tw-slideshow-thumb'));
+            const captionEl = document.getElementById('mapper-slide-caption');
+            const counterEl = document.getElementById('mapper-slide-counter');
+            const statusEl = document.getElementById('mapper-slide-status');
+            let activeIndex = 0;
+
+            function syncSlideUI(idx) {
+                activeIndex = Math.max(0, Math.min(slides.length - 1, idx));
+                const title = slides[activeIndex] ? (slides[activeIndex].dataset.title || '') : '';
+                if (captionEl) captionEl.textContent = title;
+                if (counterEl) counterEl.textContent = (activeIndex + 1) + ' / ' + slides.length;
+                if (statusEl) statusEl.textContent = 'Slide ' + (activeIndex + 1) + ' dari ' + slides.length + ': ' + title;
+                thumbs.forEach(function (btn, i) {
+                    btn.setAttribute('aria-current', i === activeIndex ? 'true' : 'false');
+                });
+            }
+
+            window.goToMapperSlide = function (idx) {
+                const target = ((idx % slides.length) + slides.length) % slides.length;
+                track.scrollTo({ left: target * track.clientWidth });
+                syncSlideUI(target);
+            };
+
+            window.stepMapperSlide = function (delta) {
+                window.goToMapperSlide(activeIndex + delta);
+            };
+
+            let scrollTimer = null;
+            track.addEventListener('scroll', function () {
+                if (scrollTimer) clearTimeout(scrollTimer);
+                scrollTimer = setTimeout(function () {
+                    const width = track.clientWidth || 1;
+                    const idx = Math.round(track.scrollLeft / width);
+                    if (idx !== activeIndex) syncSlideUI(idx);
+                }, 60);
+            }, { passive: true });
+
+            track.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    window.stepMapperSlide(1);
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    window.stepMapperSlide(-1);
+                }
+            });
+
+            window.addEventListener('resize', function () {
+                track.scrollLeft = activeIndex * track.clientWidth;
+            });
+        })();
     </script>
     <script src="wandrone-analytics.js?v=20261127" defer></script>
 </body>

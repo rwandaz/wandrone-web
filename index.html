@@ -967,6 +967,8 @@
                             <div class="tw-hero-session-actions">
                                 <a href="portal.html?tab=lisensi" class="tw-btn">Lisensi WanDrone &rarr;</a>
                                 <a href="portal.html?tab=forum" class="tw-btn-2">Forum Tanya Jawab &rarr;</a>
+                                <a href="portal.html?tab=akun" class="tw-btn-2">Profil &amp; Akun &rarr;</a>
+                                <a href="portal.html?admin=1" id="hero-admin-shortcut-btn" class="tw-btn-2" style="display:none;">Console Admin &rarr;</a>
                             </div>
                         </div>
                     </div>
@@ -1190,6 +1192,8 @@
                 <div class="tw-dlg-choices">
                     <a href="portal.html?tab=lisensi" class="tw-btn" style="width:100%; justify-content:center; min-height:44px;">Lisensi WanDrone &rarr;</a>
                     <a href="portal.html?tab=forum" class="tw-btn-2" style="width:100%; justify-content:center; min-height:44px;">Forum Tanya Jawab &rarr;</a>
+                    <a href="portal.html?tab=akun" class="tw-btn-2" style="width:100%; justify-content:center; min-height:44px;">Profil &amp; Akun &rarr;</a>
+                    <a href="portal.html?admin=1" id="hero-choice-admin-btn" class="tw-btn-2" style="display:none; width:100%; justify-content:center; min-height:44px;">Console Admin &rarr;</a>
                 </div>
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding-top:0.65rem; border-top:1px solid #E2E8F0;">
                     <button type="button" onclick="handleHeroLogout()" style="background:none; border:none; color:#991B1B; font-size:0.82rem; font-weight:600; cursor:pointer; padding:0.35rem 0;">Keluar dari Akun</button>
@@ -1363,11 +1367,15 @@
             const titleEl = document.getElementById('hero-auth-title');
             const userBadge = document.getElementById('hero-choice-user-badge');
 
+            const adminHeroBtn = document.getElementById('hero-admin-shortcut-btn');
+            const adminChoiceBtn = document.getElementById('hero-choice-admin-btn');
+
             document.documentElement.classList.toggle('wan-hero-logged-in', isLoggedIn);
             if (heroForumBtn) heroForumBtn.hidden = isLoggedIn;
 
             if (isLoggedIn) {
-                const roleLabel = isHeroAdminUser(user) ? 'Admin' : 'Pengguna';
+                const isAdm = isHeroAdminUser(user);
+                const roleLabel = isAdm ? 'Admin' : 'Pengguna';
                 const displayName = user.full_name || user.username;
                 if (btn) btn.textContent = 'Akun: ' + displayName;
                 if (bar) bar.classList.add('is-visible');
@@ -1378,12 +1386,16 @@
                 if (userBadge) {
                     userBadge.textContent = 'Akun WanDrone: ' + displayName + ' (@' + user.username + ') • ' + roleLabel;
                 }
+                if (adminHeroBtn) adminHeroBtn.style.display = isAdm ? 'inline-flex' : 'none';
+                if (adminChoiceBtn) adminChoiceBtn.style.display = isAdm ? 'inline-flex' : 'none';
             } else {
                 if (btn) btn.textContent = 'Login';
                 if (bar) bar.classList.remove('is-visible');
                 if (formPane) formPane.style.display = 'block';
                 if (choicesPane) choicesPane.style.display = 'none';
                 if (titleEl) titleEl.textContent = 'Akun WanDrone';
+                if (adminHeroBtn) adminHeroBtn.style.display = 'none';
+                if (adminChoiceBtn) adminChoiceBtn.style.display = 'none';
             }
         }
 

@@ -341,10 +341,6 @@
                     <h1 class="section-title">Lisensi &amp; Perangkat Saya</h1>
                     <p class="section-sub">Lisensi aktif dan perangkat terdaftar untuk akun <strong>@${esc(user.username)}</strong>.</p>
                 </div>
-                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                    <button type="button" class="btn-subtle btn-sm" onclick="loadUserOwnLicensesFromServer(true)">Segarkan Data</button>
-                    <a href="lisensi.html#kontak-resmi" class="btn-teal btn-sm">Konsultasi Lisensi</a>
-                </div>
             </div>
 
             ${licenseServerSyncError ? `<div class="inline-alert" style="margin-bottom:0.9rem;">Peringatan sinkron server: ${esc(licenseServerSyncError)}</div>` : ''}

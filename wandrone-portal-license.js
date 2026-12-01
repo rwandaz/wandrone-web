@@ -534,8 +534,6 @@
                     <div class="portal-dropdown">
                         <button type="button" class="btn-subtle btn-sm" onclick="togglePortalDropdown(this, event)">Opsi &#9662;</button>
                         <div class="portal-dropdown-menu">
-                            <button type="button" class="portal-dd-item" onclick="openSubscriptionDialog(); closeAllPortalDropdowns();">+ Buat Lisensi</button>
-                            <div class="portal-dd-sep"></div>
                             <button type="button" class="portal-dd-item" onclick="syncAdminDatabaseFromSupabase(true); closeAllPortalDropdowns();">Segarkan Data</button>
                             <button type="button" class="portal-dd-item" onclick="exportDatabaseJson(); closeAllPortalDropdowns();">Backup JSON</button>
                             <button type="button" class="portal-dd-item" onclick="openImportLegacyDialog(); closeAllPortalDropdowns();">Impor JSON</button>

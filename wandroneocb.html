@@ -9,6 +9,13 @@
     <meta http-equiv="Expires" content="0"/>
     <script>
         (function () {
+            try {
+                var _rawPilot = localStorage.getItem('wan_pilot_user_session');
+                var _parsedPilot = _rawPilot ? JSON.parse(_rawPilot) : null;
+                if (_parsedPilot && _parsedPilot.username) {
+                    document.documentElement.classList.add('wan-hero-logged-in');
+                }
+            } catch (_) {}
             if (window.location.protocol === 'file:') return;
             try {
                 var cur = new URL(window.location.href);
@@ -17,7 +24,7 @@
                     window.history.replaceState(null, '', cur.pathname + (cur.search || '') + (cur.hash || ''));
                 } else {
                     var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-                    var isReload = nav ? nav.type === 'reload' : (window.performance && window.performance.navigation && window.performance.navigation.type === 1);
+                    var isReload = nav ? nav.type === 'reload' : (window.performance && performance.navigation && performance.navigation.type === 1);
                     var lastTs = Number(sessionStorage.getItem('_wan_reload_ts') || '0');
                     if (isReload && (!lastTs || Date.now() - lastTs > 1500)) {
                         sessionStorage.setItem('_wan_reload_ts', String(Date.now()));
@@ -55,16 +62,15 @@
         })();
     </script>
 
-    <title>WanDrone Ortho Color Balance | Perata Warna &amp; Bayangan Peta Ortomosaik Drone</title>
-    <meta name="description" content="Aplikasi desktop Windows untuk menyamakan warna, pencahayaan, dan bayangan awan pada foto peta ortomosaik drone (GeoTIFF, BigTIFF 10 GB+, PNG, JPEG) tanpa merusak koordinat peta."/>
-    <meta name="keywords" content="wandrone ortho color balance, wandroneocb, perata warna ortomosaik, color balance geotiff, bigtiff drone, qgis, agisoft metashape, dji terra, webodm"/>
+    <title>WanDrone Ortho Color Balance | Perata Warna Peta Ortomosaik</title>
+    <meta name="description" content="Aplikasi Windows untuk menyamakan warna, pencahayaan, dan bayangan awan pada foto peta ortomosaik drone dengan koordinat GeoTIFF tetap utuh. Tersedia coba gratis."/>
     <link rel="canonical" href="https://www.wandrone.web.id/wandroneocb"/>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website"/>
-    <meta property="og:title" content="WanDrone Ortho Color Balance | Perata Warna Peta Ortomosaik Drone"/>
+    <meta property="og:title" content="WanDrone Ortho Color Balance | Perata Warna Peta Ortomosaik"/>
     <meta property="og:site_name" content="WanDrone Ortho Color Balance"/>
-    <meta property="og:description" content="Ratakan belang bayangan awan dan warna ortomosaik drone langsung di PC Windows. Mendukung BigTIFF 10 GB+ dengan koordinat GeoTIFF dan metadata tetap utuh."/>
+    <meta property="og:description" content="Ratakan belang bayangan awan dan warna peta ortomosaik drone langsung di PC Windows. Tersedia coba gratis 3 hari penuh."/>
     <meta property="og:url" content="https://www.wandrone.web.id/wandroneocb"/>
     <meta property="og:image" content="https://www.wandrone.web.id/images/wandrone-ocb-icon.png"/>
 
@@ -75,7 +81,7 @@
     <!-- Google Fonts: Barlow Semi Condensed + IBM Plex Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;0,700;1,500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 
     <style>
         :root {
@@ -94,7 +100,7 @@
             --ink-dark: #E8EEF4;
             --muted-dark: #9FB0C4;
             --line-dark: rgba(232, 238, 244, 0.14);
-            --fill-dark: rgba(232, 238, 244, 0.08);
+            --fill-dark: rgba(232, 238, 244, 0.10);
             --wa: #15803D;
             --wa-hover: #166534;
             --display: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
@@ -176,7 +182,6 @@
             outline-color: var(--teal);
         }
 
-        /* Layout */
         .container {
             width: 100%;
             max-width: 1120px;
@@ -200,8 +205,7 @@
             padding-inline: 0.75rem;
         }
 
-        .col-12 { flex: 0 0 100%; max-width: 100%; }
-        .col-md-4, .col-md-6, .col-lg-4, .col-lg-5, .col-lg-6, .col-lg-7, .col-lg-8 {
+        .col-12, .col-md-4, .col-md-6, .col-lg-4, .col-lg-5, .col-lg-6, .col-lg-7, .col-lg-8 {
             flex: 0 0 100%;
             max-width: 100%;
         }
@@ -219,23 +223,23 @@
             .col-lg-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
         }
 
-        /* Typography */
-        h1, h2, h3, h4, .tw-h2 {
+        h1, h2, h3, h4, .tw-h2, .tw-name {
             font-family: var(--display);
-            font-weight: 700;
+            font-weight: 600;
             color: var(--ink);
             letter-spacing: -0.01em;
-            line-height: 1.12;
+            line-height: 1.15;
         }
 
         h1 {
-            font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+            font-size: clamp(2.1rem, 4.4vw, 3rem);
+            line-height: 1.1;
+            margin-block-end: 1.15rem;
             color: var(--ink-dark);
-            margin-block-end: 1rem;
         }
 
         .tw-h2 {
-            font-size: clamp(1.6rem, 2.8vw, 2.05rem);
+            font-size: 1.85rem;
             margin-block-end: 0.75rem;
         }
 
@@ -243,10 +247,10 @@
             font-size: 1.0625rem;
             line-height: 1.55;
             color: var(--slate);
-            max-width: 48ch;
+            margin-block-end: 1.25rem;
         }
 
-        /* Header / Navbar */
+        /* Header / Navbar matching index.html */
         header#top {
             position: sticky;
             top: 0;
@@ -295,19 +299,14 @@
         .nav-brand-title {
             font-family: var(--display);
             font-weight: 700;
-            font-size: 1.2rem;
+            font-size: 1.22rem;
             color: var(--ink);
             line-height: 1.1;
-            letter-spacing: -0.01em;
         }
 
         .nav-brand-subtitle {
-            font-family: var(--mono);
-            font-size: 0.65rem;
-            font-weight: 500;
-            color: var(--teal-deep);
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
+            font-size: 0.68rem;
+            color: var(--slate);
             line-height: 1.2;
         }
 
@@ -319,16 +318,14 @@
         .nav-menu {
             display: flex;
             list-style: none;
-            gap: 0.25rem;
-            margin: 0;
-            padding: 0;
+            gap: 0.3rem;
         }
 
         .nav-link {
             display: inline-flex;
             align-items: center;
             height: 36px;
-            padding: 0 0.72rem;
+            padding: 0 0.75rem;
             font-size: 0.875rem;
             font-weight: 500;
             line-height: 1;
@@ -346,7 +343,7 @@
 
         .nav-link[aria-current="page"] {
             color: var(--teal-deep);
-            background: rgba(45, 212, 191, 0.14);
+            background: rgba(45, 212, 191, 0.12);
             font-weight: 600;
         }
 
@@ -358,22 +355,15 @@
         }
 
         @media (min-width: 992px) {
-            .nav-center {
-                display: flex;
-            }
-            .tw-nav-toggle,
-            .tw-mobile-dropdown {
-                display: none !important;
-            }
+            .nav-center { display: flex; }
+            .tw-nav-toggle, .tw-mobile-dropdown { display: none !important; }
         }
 
         @media (max-width: 991px) {
-            .tw-nav-desktop-only {
-                display: none !important;
-            }
+            .tw-nav-desktop-only { display: none !important; }
         }
 
-        /* Buttons */
+        /* Buttons matching index.html */
         .tw-btn, .tw-btn-2, .tw-btn-wa {
             display: inline-flex;
             align-items: center;
@@ -395,7 +385,7 @@
 
         .tw-btn-lg {
             min-height: 48px;
-            padding: 0.75rem 1.45rem;
+            padding: 0.75rem 1.5rem;
             font-size: 0.9375rem;
         }
 
@@ -404,7 +394,7 @@
             min-height: 36px;
             padding: 0 0.95rem;
             font-size: 0.8125rem;
-            border-radius: 8px;
+            border-radius: 999px;
         }
 
         .tw-btn {
@@ -413,13 +403,8 @@
             color: var(--ink);
         }
 
-        .tw-btn:hover {
-            background: var(--teal-hover);
-        }
-
-        .tw-btn:active {
-            background: var(--teal-down);
-        }
+        .tw-btn:hover { background: var(--teal-hover); }
+        .tw-btn:active { background: var(--teal-down); }
 
         .tw-btn-2 {
             background: #FFFFFF;
@@ -434,7 +419,7 @@
 
         .tw-band .tw-btn-2 {
             background: transparent;
-            border-color: rgba(232, 238, 244, 0.45);
+            border-color: var(--ink-dark);
             color: var(--ink-dark);
         }
 
@@ -480,14 +465,10 @@
             padding: 0.75rem 0 1rem;
         }
 
-        .tw-mobile-dropdown.is-open {
-            display: block;
-        }
+        .tw-mobile-dropdown.is-open { display: block; }
 
         .tw-mobile-nav-list {
             list-style: none;
-            margin: 0;
-            padding: 0;
             display: flex;
             flex-direction: column;
             gap: 0.2rem;
@@ -505,11 +486,9 @@
             font-weight: 500;
         }
 
-        .tw-mobile-nav-link:hover {
-            background: var(--mist);
-        }
+        .tw-mobile-nav-link:hover { background: var(--mist); }
 
-        /* Dark Aero Band & Hero */
+        /* Hero Section matching index.html */
         .tw-band {
             background: var(--ink);
             color: var(--ink-dark);
@@ -518,52 +497,12 @@
 
         .tw-hero {
             padding-block: 3.5rem 4rem;
-            background:
-                radial-gradient(ellipse 65% 55% at 75% 25%, rgba(45, 212, 191, 0.12), transparent 68%),
-                linear-gradient(180deg, #0A0E16 0%, #0D1420 100%);
             border-bottom: 1px solid var(--line-dark);
-        }
-
-        .tw-chip, .tw-chip-solid {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            border-radius: 6px;
-            font-family: var(--mono);
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 0.3rem 0.7rem;
-            line-height: 1.3;
-        }
-
-        .tw-chip-solid {
-            background: rgba(45, 212, 191, 0.14);
-            color: var(--teal);
-            border: 1px solid rgba(45, 212, 191, 0.36);
-            margin-block-end: 1rem;
-        }
-
-        .tw-side .tw-chip-solid {
-            background: rgba(15, 118, 110, 0.09);
-            color: var(--teal-deep);
-            border: 1px solid rgba(15, 118, 110, 0.25);
-        }
-
-        .ocb-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 999px;
-            background: var(--teal);
-            flex-shrink: 0;
         }
 
         .tw-hero .tw-standfirst {
             color: var(--muted-dark);
             margin-block-end: 1.5rem;
-        }
-
-        .tw-accent {
-            color: var(--teal);
         }
 
         .tw-btns {
@@ -572,42 +511,80 @@
             gap: 0.75rem;
         }
 
-        .ocb-hero-specs {
+        .tw-hero-sublinks {
+            margin-top: 1rem;
             display: flex;
             flex-wrap: wrap;
-            gap: 0.65rem 1.25rem;
-            margin-block-start: 1.35rem;
-            padding-block-start: 1.1rem;
-            border-top: 1px solid var(--line-dark);
-            font-family: var(--mono);
-            font-size: 0.78rem;
+            align-items: center;
+            gap: 0.45rem 0.75rem;
+            font-size: 0.875rem;
             color: var(--muted-dark);
         }
 
-        .ocb-hero-specs span {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .ocb-hero-specs svg {
+        .tw-hero-link {
             color: var(--teal);
-            flex-shrink: 0;
+            text-decoration: none;
+            font-weight: 500;
         }
 
-        /* ==========================================================================
-           FAUX-UI PRODUCT SHOT (Stageshow Standard - Faithful to Desktop App)
-           ========================================================================== */
+        .tw-hero-link:hover { text-decoration: underline; }
+
+        .tw-hero-login-btn {
+            background: transparent;
+            border: none;
+            padding: 0;
+            margin: 0;
+            font: inherit;
+            color: var(--teal);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tw-hero-login-btn:hover { text-decoration: underline; }
+
+        .tw-hero-session-bar {
+            display: none;
+            margin-top: 0.9rem;
+            padding: 0.85rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(45, 212, 191, 0.32);
+            border-radius: 12px;
+        }
+
+        .tw-hero-session-bar.is-visible { display: block; }
+
+        .tw-hero-session-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.65rem;
+            font-size: 0.8125rem;
+            color: var(--ink-dark);
+        }
+
+        .tw-hero-session-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+
+        .tw-hero-session-actions .tw-btn {
+            min-height: 38px;
+            padding: 0.45rem 0.95rem;
+            font-size: 0.8125rem;
+            border-radius: 8px;
+        }
+
+        /* Clean Faux-UI Product Shot */
         .ocb-stage-wrap {
-            position: relative;
-            margin-block-start: 2.25rem;
+            margin-block-start: 2rem;
         }
 
         @media (min-width: 992px) {
-            .ocb-stage-wrap {
-                margin-block-start: 0;
-                margin-block-end: 1.35rem;
-            }
+            .ocb-stage-wrap { margin-block-start: 0; }
         }
 
         .ocb-app-window {
@@ -626,19 +603,11 @@
             padding: 0 0.85rem;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
+            gap: 0.5rem;
             font-size: 0.74rem;
         }
 
-        .ocb-titlebar-left {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            min-width: 0;
-        }
-
-        .ocb-titlebar-left img {
+        .ocb-titlebar img {
             width: 16px;
             height: 16px;
             border-radius: 4px;
@@ -650,20 +619,6 @@
             font-weight: 600;
             font-size: 0.82rem;
             color: var(--ink-dark);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .ocb-titlebar-ver {
-            font-family: var(--mono);
-            font-size: 0.68rem;
-            color: var(--teal);
-            background: rgba(45, 212, 191, 0.12);
-            border: 1px solid rgba(45, 212, 191, 0.3);
-            border-radius: 4px;
-            padding: 0.1rem 0.4rem;
-            flex-shrink: 0;
         }
 
         .ocb-app-body {
@@ -672,59 +627,58 @@
         }
 
         @media (min-width: 640px) {
-            .ocb-app-body {
-                grid-template-columns: 168px 1fr;
-            }
+            .ocb-app-body { grid-template-columns: 168px 1fr; }
         }
 
         .ocb-app-sidebar {
             background: #0C121D;
             border-bottom: 1px solid #243044;
-            padding: 0.75rem;
+            padding: 0.65rem;
             display: flex;
-            flex-direction: row;
+            flex-direction: column;
             gap: 0.4rem;
-            overflow-x: auto;
         }
 
         @media (min-width: 640px) {
             .ocb-app-sidebar {
                 border-bottom: 0;
                 border-right: 1px solid #243044;
-                flex-direction: column;
+                padding: 0.75rem;
                 justify-content: space-between;
-                overflow-x: visible;
             }
         }
 
         .ocb-side-steps {
-            display: flex;
-            flex-direction: row;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 0.35rem;
+            width: 100%;
         }
 
         @media (min-width: 640px) {
             .ocb-side-steps {
+                display: flex;
                 flex-direction: column;
             }
         }
 
         .ocb-side-step {
-            padding: 0.45rem 0.55rem;
+            padding: 0.4rem 0.45rem;
             border-radius: 6px;
             border: 1px solid transparent;
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             color: var(--muted-dark);
             display: flex;
             flex-direction: column;
             gap: 0.08rem;
-            white-space: nowrap;
+            min-width: 0;
         }
 
         .ocb-side-step strong {
             font-weight: 600;
             color: var(--ink-dark);
-            font-size: 0.74rem;
+            font-size: 0.72rem;
+            line-height: 1.2;
         }
 
         .ocb-side-step.is-active {
@@ -732,13 +686,9 @@
             border-color: rgba(45, 212, 191, 0.38);
         }
 
-        .ocb-side-step.is-active strong {
-            color: var(--teal);
-        }
+        .ocb-side-step.is-active strong { color: var(--teal); }
 
-        .ocb-side-meta {
-            display: none;
-        }
+        .ocb-side-meta { display: none; }
 
         @media (min-width: 640px) {
             .ocb-side-meta {
@@ -780,12 +730,6 @@
             gap: 0.65rem;
         }
 
-        @media (min-width: 992px) {
-            .ocb-app-main {
-                padding-bottom: 1.85rem;
-            }
-        }
-
         .ocb-toolbar {
             display: flex;
             align-items: center;
@@ -816,9 +760,7 @@
             transition: background-color 0.15s ease, color 0.15s ease;
         }
 
-        .ocb-preset-btn:hover {
-            color: var(--ink-dark);
-        }
+        .ocb-preset-btn:hover { color: var(--ink-dark); }
 
         .ocb-preset-btn[aria-pressed="true"] {
             background: var(--teal);
@@ -834,12 +776,8 @@
             gap: 0.5rem;
         }
 
-        .ocb-readout strong {
-            color: var(--teal);
-            font-weight: 600;
-        }
+        .ocb-readout strong { color: var(--teal); font-weight: 600; }
 
-        /* Interactive Before/After Orthomosaic Stage */
         .ocb-compare-box {
             position: relative;
             width: 100%;
@@ -938,71 +876,89 @@
         }
 
         .ocb-stage-caption {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.5rem;
             font-size: 0.72rem;
             color: var(--muted-dark);
         }
 
-        /* Satellite Pill straddling the hero window edge (Stageshow Rule) */
-        .ocb-satellite {
-            position: relative;
-            margin-top: 0.75rem;
-            background: #101A29;
-            border: 1px solid rgba(45, 212, 191, 0.35);
-            border-radius: 8px;
-            padding: 0.55rem 0.8rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.5);
-            font-size: 0.74rem;
-            color: var(--ink-dark);
-        }
-
-        @media (min-width: 992px) {
-            .ocb-satellite {
-                position: absolute;
-                right: -0.75rem;
-                bottom: -1.15rem;
-                margin-top: 0;
-                z-index: 6;
-            }
-        }
-
-        .ocb-satellite-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 999px;
-            background: var(--teal);
-            flex-shrink: 0;
-        }
-
-        .ocb-satellite strong {
-            font-family: var(--mono);
-            color: var(--teal);
-            font-size: 0.72rem;
-        }
-
-        /* Sections (.tw-side) */
+        /* Sections (.tw-side) matching index.html */
         .tw-side {
             padding-block: 4.25rem;
             border-bottom: 1px solid var(--line);
         }
 
-        .tw-side-alt {
-            background: var(--mist);
-        }
+        .tw-side-alt { background: var(--mist); }
 
-        .tw-side-head {
-            margin-block-end: 2rem;
-        }
+        .tw-side-head { margin-block-end: 2rem; }
 
         @media (min-width: 992px) {
-            .tw-side-head {
-                margin-block-end: 0;
+            .tw-side-head { margin-block-end: 0; }
+        }
+
+        /* .tw-rows matching index.html #trial-hub */
+        .tw-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .tw-row {
+            background: #FFFFFF;
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 1.15rem 1.25rem;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 0.85rem 1rem;
+            align-items: center;
+        }
+
+        @media (min-width: 640px) {
+            .tw-row {
+                grid-template-columns: auto 1fr auto;
+            }
+        }
+
+        .tw-tile {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: var(--mist);
+            border: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .tw-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tw-name {
+            display: block;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--ink);
+            text-decoration: none;
+            margin-bottom: 0.2rem;
+        }
+
+        .tw-one {
+            font-size: 0.875rem;
+            color: var(--slate);
+            line-height: 1.48;
+        }
+
+        .tw-buy {
+            grid-column: 1 / -1;
+        }
+
+        @media (min-width: 640px) {
+            .tw-buy {
+                grid-column: auto;
             }
         }
 
@@ -1012,7 +968,7 @@
             counter-reset: ocb-step;
             display: flex;
             flex-direction: column;
-            gap: 1.35rem;
+            gap: 1.2rem;
         }
 
         .tw-steps li {
@@ -1022,7 +978,7 @@
             gap: 1rem;
             background: #FFFFFF;
             border: 1px solid var(--border-card);
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 1.25rem;
         }
 
@@ -1057,77 +1013,66 @@
             line-height: 1.5;
         }
 
-        /* Accessible Tabs (Modern Web Guidance) */
-        .ocb-tablist {
+        /* Feature Tabs matching index.html */
+        .tw-tabs-nav {
             display: flex;
-            gap: 0.45rem;
-            overflow-x: auto;
-            scrollbar-width: thin;
-            padding-block-end: 0.4rem;
-            margin-block-end: 1.25rem;
-            border-bottom: 1px solid var(--line);
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
         }
 
-        .ocb-tab {
-            position: relative;
-            background: transparent;
-            border: 0;
-            border-radius: 6px 6px 0 0;
-            padding: 0.6rem 0.95rem;
+        .tw-tab-btn {
+            min-height: 38px;
+            padding: 0.45rem 0.95rem;
             font-family: var(--body);
-            font-size: 0.875rem;
+            font-size: 0.8125rem;
+            border-radius: 999px;
+            border: 1.5px solid #94A3B8;
+            background: #FFFFFF;
+            color: #334155;
             font-weight: 600;
-            color: var(--slate);
-            white-space: nowrap;
             cursor: pointer;
-            flex-shrink: 0;
-            transition: color 0.14s ease, background-color 0.14s ease;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
 
-        .ocb-tab:hover {
+        .tw-tab-btn:hover {
+            border-color: var(--ink);
             color: var(--ink);
-            background: rgba(10, 14, 22, 0.04);
+            background: #F1F5F9;
         }
 
-        .ocb-tab[aria-selected="true"] {
-            color: var(--teal-deep);
+        .tw-tab-btn[aria-selected="true"] {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #FFFFFF;
         }
 
-        .ocb-tab[aria-selected="true"]::after {
-            content: "";
-            position: absolute;
-            inset: auto 0 0;
-            border-block-end: 3px solid var(--teal-deep);
-        }
-
-        .ocb-tabpanel-grid {
+        .tw-feature-grid {
             display: grid;
             grid-template-columns: 1fr;
             gap: 0.85rem;
         }
 
         @media (min-width: 640px) {
-            .ocb-tabpanel-grid {
-                grid-template-columns: 1fr 1fr;
-            }
+            .tw-feature-grid { grid-template-columns: 1fr 1fr; }
         }
 
         .tw-feature-card {
             background: #FFFFFF;
             border: 1px solid var(--border-card);
-            border-radius: 10px;
-            padding: 1.1rem;
+            border-radius: 12px;
+            padding: 1rem 1.1rem;
             display: flex;
             align-items: flex-start;
             gap: 0.85rem;
         }
 
         .tw-feature-art {
-            width: 42px;
-            height: 42px;
-            border-radius: 8px;
-            background: rgba(45, 212, 191, 0.14);
-            border: 1px solid rgba(15, 118, 110, 0.22);
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--mist);
+            border: 1px solid var(--line);
             color: var(--teal-deep);
             display: flex;
             align-items: center;
@@ -1136,174 +1081,35 @@
         }
 
         .tw-feature-card h3 {
-            font-size: 1.08rem;
-            margin-block-end: 0.25rem;
+            font-size: 1.05rem;
+            margin-block-end: 0.2rem;
         }
 
         .tw-feature-card p {
-            font-size: 0.85rem;
+            font-size: 0.83rem;
             color: var(--slate);
-            line-height: 1.48;
+            line-height: 1.45;
         }
 
-        /* License Summary Cards */
-        .tw-license-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.25rem;
-        }
-
-        @media (min-width: 768px) {
-            .tw-license-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .tw-license-card {
+        /* Clean Card (#lisensi, #kontak) */
+        .ocb-card {
             background: #FFFFFF;
             border: 1px solid var(--border-card);
-            border-radius: 10px;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
+            border-radius: 12px;
+            padding: 1.75rem;
         }
 
-        .tw-license-card-pro {
-            border: 2px solid var(--teal-deep);
-        }
-
-        .tw-license-badge {
-            align-self: flex-start;
-            font-family: var(--mono);
-            font-size: 0.7rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            padding: 0.22rem 0.6rem;
-            border-radius: 6px;
-            background: var(--mist);
-            color: var(--slate);
-            border: 1px solid var(--border-card);
-        }
-
-        .tw-license-card-pro .tw-license-badge {
-            background: rgba(45, 212, 191, 0.16);
-            color: var(--teal-deep);
-            border-color: rgba(15, 118, 110, 0.3);
-        }
-
-        .tw-license-title {
-            font-family: var(--display);
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: var(--ink);
-        }
-
-        .tw-license-sub {
-            font-size: 0.875rem;
-            color: var(--slate);
-        }
-
-        .tw-license-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.45rem;
-            margin-block-end: 0.5rem;
-            flex: 1;
-        }
-
-        .tw-license-list li {
-            font-size: 0.85rem;
-            color: var(--ink);
-            display: flex;
-            align-items: flex-start;
-            gap: 0.45rem;
-        }
-
-        .tw-license-list li svg {
-            color: var(--teal-deep);
-            flex-shrink: 0;
-            margin-block-start: 0.18rem;
-        }
-
-        /* Download & System Specs Box */
-        .ocb-download-box {
-            background: #FFFFFF;
-            border: 1px solid var(--border-card);
-            border-radius: 10px;
-            padding: 1.5rem;
-        }
-
-        .ocb-dl-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            flex-wrap: wrap;
-            padding-block-end: 1.15rem;
-            border-bottom: 1px solid var(--line);
-            margin-block-end: 1.15rem;
-        }
-
-        .ocb-dl-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-        }
-
-        .ocb-dl-brand img {
-            width: 52px;
-            height: 52px;
-            border-radius: 10px;
-            border: 1px solid var(--line);
-            background: var(--ink);
-        }
-
-        .ocb-specs-table {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 0.75rem;
-        }
-
-        @media (min-width: 640px) {
-            .ocb-specs-table {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .ocb-spec-cell {
-            background: var(--mist);
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            padding: 0.75rem 0.9rem;
-        }
-
-        .ocb-spec-cell span {
-            display: block;
-            font-size: 0.75rem;
-            color: var(--muted);
-            margin-block-end: 0.15rem;
-        }
-
-        .ocb-spec-cell strong {
-            font-family: var(--mono);
-            font-size: 0.82rem;
-            color: var(--ink);
-        }
-
-        /* FAQ Accordion (Modern Web Guidance) */
+        /* FAQ Accordion */
         .ocb-faq-list {
             display: flex;
             flex-direction: column;
-            gap: 0.65rem;
+            gap: 0.75rem;
         }
 
         .ocb-faq-item {
             background: #FFFFFF;
             border: 1px solid var(--border-card);
-            border-radius: 10px;
+            border-radius: 12px;
             overflow: hidden;
         }
 
@@ -1312,17 +1118,15 @@
             display: flex;
             align-items: center;
             gap: 0.7rem;
-            padding: 1rem 1.15rem;
-            font-family: var(--body);
-            font-size: 0.95rem;
+            padding: 1.05rem 1.2rem;
+            font-family: var(--display);
+            font-size: 1.05rem;
             font-weight: 600;
             color: var(--ink);
             cursor: pointer;
         }
 
-        .ocb-faq-item summary::-webkit-details-marker {
-            display: none;
-        }
+        .ocb-faq-item summary::-webkit-details-marker { display: none; }
 
         .ocb-faq-item summary::before {
             content: "";
@@ -1336,58 +1140,32 @@
         }
 
         @media (prefers-reduced-motion: no-preference) {
-            .ocb-faq-item summary::before {
-                transition: transform 0.18s ease;
-            }
+            .ocb-faq-item summary::before { transition: transform 0.18s ease; }
         }
 
-        .ocb-faq-item[open] summary::before {
-            transform: rotate(0deg);
-        }
+        .ocb-faq-item[open] summary::before { transform: rotate(0deg); }
 
         .ocb-faq-body {
-            padding: 0 1.15rem 1.05rem 2.6rem;
-            font-size: 0.9rem;
+            padding: 0 1.2rem 1.1rem 2.65rem;
+            font-size: 0.92rem;
             color: var(--slate);
-            line-height: 1.55;
+            line-height: 1.6;
         }
 
-        /* End CTA Band & Footer */
-        .tw-band-end {
-            padding-block: 4rem;
-            text-align: center;
-            border-bottom: 1px solid var(--line-dark);
-        }
-
-        .tw-band-end .tw-h2 {
-            color: var(--ink-dark);
-            font-size: clamp(1.75rem, 3vw, 2.25rem);
-        }
-
-        .tw-band-end p {
-            color: var(--muted-dark);
-            max-width: 52ch;
-            margin-inline: auto;
-            margin-block-end: 1.5rem;
-        }
-
-        .tw-band-end .tw-btns {
-            justify-content: center;
-        }
-
+        /* Footer */
         footer.tw-band {
-            padding: 3.25rem 0 2rem;
+            padding: 3.5rem 0 2rem;
+            border-top: 1px solid var(--line-dark);
         }
 
         footer .tw-h2 {
             font-size: 1.0625rem;
+            font-weight: 700;
             color: #FFFFFF;
             margin-block-end: 0.75rem;
         }
 
-        .tw-list {
-            list-style: none;
-        }
+        .tw-list { list-style: none; }
 
         footer .tw-list li {
             padding: 0.28rem 0;
@@ -1417,31 +1195,165 @@
             color: var(--muted-dark);
         }
 
+        /* Hero Auth Dialog matching index.html */
+        dialog#hero-auth-dialog {
+            margin: auto;
+            padding: 0;
+            background: #FFFFFF;
+            color: var(--ink);
+            border: 1px solid #CBD5E1;
+            border-radius: 14px;
+            max-width: 440px;
+            width: calc(100% - 1.5rem);
+            box-shadow: 0 20px 45px rgba(10, 14, 22, 0.35);
+        }
+
+        dialog#hero-auth-dialog[open] {
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100dvh - 2rem);
+        }
+
+        dialog#hero-auth-dialog::backdrop {
+            background: rgba(10, 14, 22, 0.72);
+            backdrop-filter: blur(6px);
+        }
+
+        .tw-dlg-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .tw-dlg-head h2 {
+            font-family: var(--display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 0;
+        }
+
+        .tw-dlg-close {
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            color: var(--ink);
+            border-radius: 8px;
+            min-width: 34px;
+            min-height: 34px;
+            padding: 0 0.55rem;
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+
+        .tw-dlg-body {
+            padding: 1.15rem 1.25rem 1.25rem;
+            overflow-y: auto;
+        }
+
+        .tw-dlg-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            padding: 4px;
+            background: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            margin-bottom: 0.95rem;
+        }
+
+        .tw-dlg-tab {
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--slate);
+            font-family: var(--display);
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 0.45rem 0.65rem;
+            min-height: 36px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .tw-dlg-tab.is-active {
+            background: #FFFFFF;
+            color: var(--teal-deep);
+            border-color: #CBD5E1;
+        }
+
+        .tw-dlg-alert {
+            display: none;
+            padding: 0.65rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            margin-bottom: 0.9rem;
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #991B1B;
+        }
+
+        .tw-dlg-field { margin-bottom: 0.9rem; }
+
+        .tw-dlg-label {
+            display: block;
+            font-family: var(--display);
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.3rem;
+        }
+
+        .tw-dlg-input {
+            width: 100%;
+            font: inherit;
+            color: var(--ink);
+            background: #FFFFFF;
+            border: 1.5px solid #94A3B8;
+            border-radius: 8px;
+            padding: 0.55rem 0.8rem;
+            min-height: 42px;
+        }
+
+        .tw-dlg-pw-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .tw-dlg-pw-toggle {
+            position: absolute;
+            right: 0.45rem;
+            background: #F3F5F8;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            color: var(--ink);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.28rem 0.55rem;
+            min-height: 30px;
+            cursor: pointer;
+        }
+
+        .tw-dlg-hint {
+            font-size: 0.74rem;
+            color: var(--slate);
+            margin-top: 0.25rem;
+        }
+
         @media (prefers-reduced-motion: reduce) {
-            .tw-btn, .tw-btn-2, .tw-btn-wa, .nav-link, .ocb-tab, .ocb-preset-btn {
+            .tw-btn, .tw-btn-2, .tw-btn-wa, .nav-link, .tw-tab-btn, .ocb-preset-btn {
                 transition: none;
             }
         }
 
-        @media (forced-colors: active) {
-            .ocb-tab[aria-selected="true"]::after {
-                border-block-end-color: Highlight;
-            }
-            .tw-btn, .tw-btn-2, .tw-btn-wa, .tw-license-card-pro {
-                border: 2px solid ButtonText;
-            }
-        }
-
         @media (max-width: 767px) {
-            .tw-hero {
-                padding-block: 2.5rem 3rem;
-            }
-            .tw-side {
-                padding-block: 3rem;
-            }
-            .tw-btns a, .tw-btns button {
-                width: 100%;
-            }
+            .tw-hero { padding-block: 2.5rem 3rem; }
+            .tw-side { padding-block: 3rem; }
+            .tw-btns a, .tw-btns button { width: 100%; }
+            .tw-buy a { width: 100%; }
         }
     </style>
 </head>
@@ -1453,26 +1365,26 @@
         <div class="container">
             <div class="nav-wrapper">
                 <a href="wandroneocb.html" class="nav-brand" aria-current="page">
-                    <img src="images/wandrone-ocb-icon.png" alt="Logo WanDrone Ortho Color Balance" width="38" height="38"/>
+                    <img src="images/wandrone-ocb-icon.png" alt="WanDrone Ortho Color Balance" width="38" height="38"/>
                     <div class="nav-brand-group">
                         <span class="nav-brand-title">WanDrone OCB</span>
                         <span class="nav-brand-subtitle">Ortho Color Balance</span>
                     </div>
                 </a>
 
-                <nav class="nav-center" aria-label="Navigasi WanDrone Ortho Color Balance">
+                <nav class="nav-center" aria-label="Navigasi Utama">
                     <ul class="nav-menu">
-                        <li><a href="#alur-kerja" class="nav-link">Alur Kerja</a></li>
+                        <li><a href="#alur-kerja" class="nav-link">Kemudahan</a></li>
                         <li><a href="#fitur" class="nav-link">Fitur</a></li>
-                        <li><a href="#unduh" class="nav-link">Unduh</a></li>
+                        <li><a href="lisensi-wandroneocb.html" class="nav-link">Lisensi</a></li>
                         <li><a href="#faq" class="nav-link">FAQ</a></li>
-                        <li><a href="lisensi-wandroneocb.html" class="nav-link">Lisensi OCB</a></li>
+                        <li><a href="#kontak" class="nav-link">Kontak</a></li>
                     </ul>
                 </nav>
 
                 <div class="nav-actions">
-                    <a href="lisensi-wandroneocb.html" class="tw-btn-2 tw-nav-btn tw-nav-desktop-only">Lisensi &amp; Trial</a>
-                    <a href="https://drive.google.com/drive/folders/1O3x37aHS0emDL_XdvDvVBbwAzcYh1b9y" target="_blank" rel="noopener noreferrer" class="tw-btn tw-nav-btn tw-nav-desktop-only" data-track="ocb_dl_nav">Unduh Windows</a>
+                    <a href="console-lisensi.html" class="tw-btn-2 tw-nav-btn tw-nav-desktop-only">Lisensi WanDrone</a>
+                    <a href="#coba-gratis" class="tw-btn tw-nav-btn tw-nav-desktop-only">Coba Gratis &darr;</a>
                     <button type="button" id="ocb-nav-toggle" class="tw-nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="ocb-mobile-dropdown" onclick="toggleMobileNav()">
                         <svg id="ocb-nav-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -1487,13 +1399,14 @@
         <nav id="ocb-mobile-dropdown" class="tw-mobile-dropdown" aria-label="Navigasi seluler">
             <div class="container">
                 <ul class="tw-mobile-nav-list">
-                    <li><a href="#alur-kerja" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Alur Kerja 3 Langkah</a></li>
-                    <li><a href="#fitur" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Fitur Teknis</a></li>
-                    <li><a href="#unduh" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Unduh &amp; Spesifikasi</a></li>
-                    <li><a href="#faq" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">FAQ Pertanyaan</a></li>
-                    <li><a href="lisensi-wandroneocb.html" class="tw-mobile-nav-link" style="color: var(--teal-deep); font-weight: 700;">Lisensi &amp; Trial 3 Hari &rarr;</a></li>
+                    <li><a href="#coba-gratis" class="tw-mobile-nav-link" style="color: var(--teal-deep); font-weight: 700;" onclick="toggleMobileNav(false)">Coba Gratis Sekarang</a></li>
+                    <li><a href="#alur-kerja" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Kemudahan</a></li>
+                    <li><a href="#fitur" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Fitur</a></li>
+                    <li><a href="lisensi-wandroneocb.html" class="tw-mobile-nav-link">Lisensi</a></li>
+                    <li><a href="#faq" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">FAQ</a></li>
+                    <li><a href="#kontak" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Kontak</a></li>
                     <li style="margin-top: 0.45rem;">
-                        <a href="https://drive.google.com/drive/folders/1O3x37aHS0emDL_XdvDvVBbwAzcYh1b9y" target="_blank" rel="noopener noreferrer" class="tw-btn" style="width: 100%;" data-track="ocb_dl_mobile">Unduh Installer Windows</a>
+                        <a href="console-lisensi.html" class="tw-btn-2" style="width: 100%;">Lisensi WanDrone</a>
                     </li>
                 </ul>
             </div>
@@ -1503,55 +1416,46 @@
     <main id="main-content">
 
         <!-- HERO SECTION -->
-        <section class="tw-band tw-hero">
+        <section class="tw-band tw-hero" id="hero">
             <div class="container">
                 <div class="row row-center">
                     <div class="col-lg-5">
-                        <div class="tw-chip-solid">
-                            <span class="ocb-dot" aria-hidden="true"></span>
-                            <span>Windows Desktop · v0.1.0 · Trial 3 Hari</span>
-                        </div>
-
-                        <h1>Ratakan Warna &amp; Bayangan <span class="tw-accent">Ortomosaik Drone</span></h1>
+                        <h1>Ratakan warna &amp; bayangan peta ortomosaikmu.</h1>
 
                         <p class="tw-standfirst">
-                            Samakan belang pencahayaan, redam silau atau bayangan awan, dan selaraskan warna peta ortomosaik GeoTIFF/BigTIFF langsung di PC Windows—tanpa merusak koordinat peta.
+                            Samakan belang pencahayaan, redam bayangan awan, dan selaraskan warna peta ortomosaik drone langsung di PC Windows dengan koordinat GeoTIFF tetap utuh. Tersedia versi coba gratis.
                         </p>
 
                         <div class="tw-btns">
-                            <a href="https://drive.google.com/drive/folders/1O3x37aHS0emDL_XdvDvVBbwAzcYh1b9y" target="_blank" rel="noopener noreferrer" class="tw-btn tw-btn-lg" data-track="ocb_dl_hero">
-                                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                                <span>Unduh Installer Windows</span>
-                            </a>
-                            <a href="lisensi-wandroneocb.html" class="tw-btn-2 tw-btn-lg">Info Lisensi &amp; Trial</a>
+                            <a href="#coba-gratis" class="tw-btn tw-btn-lg">Coba Gratis Sekarang</a>
                         </div>
 
-                        <div class="ocb-hero-specs">
-                            <span>
-                                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                BigTIFF 10 GB+
-                            </span>
-                            <span>
-                                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                GeoTIFF &amp; NoData Utuh
-                            </span>
-                            <span>
-                                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                100% Offline Engine
-                            </span>
+                        <div class="tw-hero-sublinks">
+                            <span>Panduan cepat &amp; akun:</span>
+                            <a href="#alur-kerja" class="tw-hero-link">Cara Kerja</a>
+                            <span>•</span>
+                            <a href="#kontak" class="tw-hero-link">Kontak</a>
+                            <span>•</span>
+                            <button type="button" id="hero-login-btn" class="tw-hero-login-btn" onclick="openHeroAuthDialog()">Login</button>
+                        </div>
+
+                        <div id="hero-session-bar" class="tw-hero-session-bar" aria-live="polite">
+                            <div class="tw-hero-session-head">
+                                <span id="hero-session-greeting">Masuk Akun WanDrone</span>
+                                <button type="button" onclick="handleHeroLogout()" style="background:none; border:none; color:#FCA5A5; font-size:0.78rem; font-weight:600; cursor:pointer; padding:0.15rem 0.25rem;">Keluar</button>
+                            </div>
+                            <div class="tw-hero-session-actions">
+                                <button type="button" class="tw-btn-2" onclick="openHeroAuthDialog()">Kelola Akun</button>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- INTERACTIVE FAUX-UI PRODUCT SHOT -->
                     <div class="col-lg-7">
                         <div class="ocb-stage-wrap">
                             <div class="ocb-app-window" aria-label="Simulasi interaktif aplikasi WanDrone Ortho Color Balance">
                                 <div class="ocb-titlebar">
-                                    <div class="ocb-titlebar-left">
-                                        <img src="images/wandrone-ocb-icon.png" alt="" width="16" height="16"/>
-                                        <span class="ocb-titlebar-name">WanDrone Ortho Color Balance</span>
-                                    </div>
-                                    <span class="ocb-titlebar-ver">v0.1.0 · PRO</span>
+                                    <img src="images/wandrone-ocb-icon.png" alt="" width="16" height="16"/>
+                                    <span class="ocb-titlebar-name">WanDrone Ortho Color Balance</span>
                                 </div>
 
                                 <div class="ocb-app-body">
@@ -1567,7 +1471,7 @@
                                             </div>
                                             <div class="ocb-side-step">
                                                 <strong>3. Simpan</strong>
-                                                <span>GeoTIFF Tiled</span>
+                                                <span>Simpan file baru</span>
                                             </div>
                                         </div>
 
@@ -1593,7 +1497,6 @@
                                         </div>
 
                                         <div class="ocb-compare-box" id="ocb-compare-box" style="--split: 52%;">
-                                            <!-- HASIL (AFTER) LAYER -->
                                             <div class="ocb-layer" id="ocb-after-layer">
                                                 <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simulasi peta ortomosaik setelah diratakan warnanya">
                                                     <defs>
@@ -1601,7 +1504,6 @@
                                                             <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(232,238,244,0.06)" stroke-width="1"/>
                                                         </pattern>
                                                     </defs>
-                                                    <!-- Base Terrain & Vegetation Plots (Balanced) -->
                                                     <rect width="640" height="400" fill="#2A4632"/>
                                                     <polygon points="0,0 240,0 215,170 0,155" fill="#32553B"/>
                                                     <polygon points="240,0 475,0 450,185 215,170" fill="#3C6242"/>
@@ -1609,39 +1511,32 @@
                                                     <polygon points="0,155 215,170 190,400 0,400" fill="#385B3E"/>
                                                     <polygon points="215,170 450,185 430,400 190,400" fill="#4E5F3E"/>
                                                     <polygon points="450,185 640,210 640,400 430,400" fill="#32523A"/>
-                                                    <!-- Cultivated Crop Rows -->
                                                     <g stroke="#25422D" stroke-width="3" opacity="0.55">
-                                                        <line x1="25" y1="28" x2="210" y2="38"/><line x1="25" y2="58" x2="205" y1="48"/>
+                                                        <line x1="25" y1="28" x2="210" y2="38"/><line x1="25" y1="48" x2="205" y2="58"/>
                                                         <line x1="25" y1="74" x2="202" y2="84"/><line x1="25" y1="102" x2="198" y2="112"/>
                                                         <line x1="25" y1="128" x2="195" y2="138"/>
                                                         <line x1="255" y1="220" x2="425" y2="230"/><line x1="250" y1="248" x2="422" y2="258"/>
                                                         <line x1="245" y1="276" x2="418" y2="286"/><line x1="240" y1="304" x2="415" y2="314"/>
                                                     </g>
-                                                    <!-- Drainage Channel / Creek -->
                                                     <path d="M 480 0 C 460 110, 495 230, 445 400" fill="none" stroke="#244B5A" stroke-width="14"/>
                                                     <path d="M 480 0 C 460 110, 495 230, 445 400" fill="none" stroke="#31687A" stroke-width="6"/>
-                                                    <!-- Survey Road Network -->
                                                     <path d="M 0 158 L 640 205" fill="none" stroke="#9B9483" stroke-width="18"/>
                                                     <path d="M 225 0 L 195 400" fill="none" stroke="#8C8575" stroke-width="13"/>
                                                     <path d="M 0 158 L 640 205" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-dasharray="10 8"/>
-                                                    <!-- Structures / Roofs (Highlight protected) -->
                                                     <rect x="262" y="102" width="52" height="32" rx="2" fill="#B84B39" stroke="#24292E" stroke-width="2"/>
                                                     <rect x="326" y="108" width="38" height="28" rx="2" fill="#C9D1D9" stroke="#24292E" stroke-width="2"/>
                                                     <rect x="108" y="218" width="60" height="36" rx="2" fill="#A9583D" stroke="#24292E" stroke-width="2"/>
-                                                    <!-- Tree Canopies -->
                                                     <g fill="#223F29">
                                                         <circle cx="84" cy="312" r="18"/><circle cx="118" cy="328" r="15"/><circle cx="145" cy="306" r="14"/>
                                                         <circle cx="535" cy="96" r="20"/><circle cx="566" cy="112" r="16"/><circle cx="515" cy="126" r="15"/>
                                                         <circle cx="545" cy="296" r="22"/><circle cx="582" cy="312" r="17"/>
                                                     </g>
-                                                    <!-- Subtle NoData Corner Mask (Preserved) -->
                                                     <polygon points="0,0 55,0 0,42" fill="#070B12"/>
                                                     <polygon points="585,400 640,400 640,355" fill="#070B12"/>
                                                     <rect width="640" height="400" fill="url(#orthoGrid)"/>
                                                 </svg>
                                             </div>
 
-                                            <!-- ASLI (BEFORE) LAYER WITH UNEVEN CLOUD SHADOW & COLOR SEAM -->
                                             <div class="ocb-layer ocb-layer-before">
                                                 <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simulasi peta ortomosaik asli dengan belang bayangan awan">
                                                     <defs>
@@ -1662,7 +1557,6 @@
                                                             <stop offset="100%" stop-color="rgba(255, 255, 255, 0)"/>
                                                         </radialGradient>
                                                     </defs>
-                                                    <!-- Same underlying map geometry -->
                                                     <rect width="640" height="400" fill="#2A4632"/>
                                                     <polygon points="0,0 240,0 215,170 0,155" fill="#32553B"/>
                                                     <polygon points="240,0 475,0 450,185 215,170" fill="#3C6242"/>
@@ -1689,7 +1583,6 @@
                                                         <circle cx="535" cy="96" r="20"/><circle cx="566" cy="112" r="16"/><circle cx="515" cy="126" r="15"/>
                                                         <circle cx="545" cy="296" r="22"/><circle cx="582" cy="312" r="17"/>
                                                     </g>
-                                                    <!-- Uneven Flight-Line Seam, Cloud Shadow & Overexposed Glare -->
                                                     <rect width="640" height="400" fill="url(#flightSeam)"/>
                                                     <rect width="640" height="400" fill="url(#cloudShadowA)"/>
                                                     <rect width="640" height="400" fill="url(#cloudGlareB)"/>
@@ -1715,10 +1608,46 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                            <div class="ocb-satellite">
-                                <span class="ocb-satellite-dot" aria-hidden="true"></span>
-                                <span>Koordinat Peta: <strong>GeoTIFF CRS Utuh · 0px Geser</strong></span>
+        <!-- SECTION 1: ZONA COBA GRATIS (matching index.html #trial-hub) -->
+        <section class="tw-side" id="coba-gratis">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Mulai dalam 3 menit</h2>
+                        <p class="tw-standfirst">
+                            Unduh aplikasi Windows, masuk dengan Akun WanDrone, dan langsung nikmati uji coba gratis 3 hari penuh tanpa biaya di awal.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="tw-rows">
+                            <div class="tw-row">
+                                <div class="tw-tile">
+                                    <img src="images/wandrone-ocb-icon.png" alt="WanDrone Ortho Color Balance" width="56" height="56"/>
+                                </div>
+                                <div>
+                                    <span class="tw-name">Aplikasi WanDrone Ortho Color Balance</span>
+                                    <p class="tw-one">Installer standalone untuk Windows 10/11 (64-bit). Klaim Trial 3 Hari penuh langsung dari menu login di dalam aplikasi.</p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://drive.google.com/drive/folders/1O3x37aHS0emDL_XdvDvVBbwAzcYh1b9y" target="_blank" rel="noopener noreferrer" class="tw-btn" data-track="ocb_dl_trial">Unduh Coba Gratis</a>
+                                </div>
+                            </div>
+
+                            <div class="tw-row">
+                                <div class="tw-tile">
+                                    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--teal-deep);"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+                                </div>
+                                <div>
+                                    <span class="tw-name">Dukungan Format Peta &amp; Ekspor Utuh</span>
+                                    <p class="tw-one">Buka file GeoTIFF, BigTIFF (10 GB+), PNG, dan JPEG hasil Agisoft Metashape, Pix4D, DJI Terra, atau WebODM tanpa perlu konfigurasi tambahan.</p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1726,15 +1655,14 @@
             </div>
         </section>
 
-        <!-- SECTION 1: ALUR KERJA 3 LANGKAH -->
-        <section class="tw-side" id="alur-kerja">
+        <!-- SECTION 2: KEMUDAHAN / CARA KERJA -->
+        <section class="tw-side tw-side-alt" id="alur-kerja">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-4 tw-side-head">
-                        <span class="tw-chip-solid">Alur Kerja 3 Langkah</span>
-                        <h2 class="tw-h2">Dari peta belang ke hasil rata tanpa repot</h2>
+                        <h2 class="tw-h2">Kenapa Ortho Color Balance</h2>
                         <p class="tw-standfirst">
-                            Dirancang agar operator drone dan staf GIS bisa langsung merapikan warna ortomosaik raksasa tanpa membuka software editing foto yang berat atau merusak proyeksi peta.
+                            Dirancang agar surveyor dan tim GIS dapat meratakan belang awan pada peta ortomosaik besar tanpa membuat koordinat bergeser.
                         </p>
                     </div>
 
@@ -1744,23 +1672,23 @@
                                 <div>
                                     <div class="tw-step-title">Pilih Foto Peta Ortomosaik</div>
                                     <div class="tw-step-desc">
-                                        Tarik &amp; lepas file <strong>GeoTIFF / BigTIFF (.tif, .tiff)</strong>, PNG, atau JPEG langsung ke jendela aplikasi. Engine streaming membaca file 10 GB+ lewat <em>pyramid overview</em> sehingga pratinjau muncul cepat.
+                                        Tarik &amp; lepas file GeoTIFF/BigTIFF, PNG, atau JPEG ke aplikasi. File peta besar tetap ringan dibuka dan digeser lewat pembacaan overview piramida.
                                     </div>
                                 </div>
                             </li>
                             <li>
                                 <div>
-                                    <div class="tw-step-title">Atur Warna, Cahaya &amp; Awan</div>
+                                    <div class="tw-step-title">Ratakan Warna, Cahaya &amp; Awan</div>
                                     <div class="tw-step-desc">
-                                        Gunakan tombol <strong>Auto Cahaya</strong> &amp; <strong>Auto RGB</strong> atau mode cepat (<em>Kuat</em>, <em>Normal</em>, <em>Halus</em>). Tandai <strong>Titik Acuan</strong> area terbaik lalu periksa detail tajam dengan <strong>Zoom HD 1:1</strong> dan garis pembanding Asli vs Hasil.
+                                        Gunakan tombol Auto Cahaya &amp; Auto RGB, mode cepat (Kuat, Normal, Halus), atau Titik Acuan sambil memeriksa detail dengan Zoom HD 1:1 dan garis pembanding.
                                     </div>
                                 </div>
                             </li>
                             <li>
                                 <div>
-                                    <div class="tw-step-title">Simpan File Baru dengan Koordinat Utuh</div>
+                                    <div class="tw-step-title">Simpan Tanpa Merusak Koordinat Peta</div>
                                     <div class="tw-step-desc">
-                                        Ekspor ke GeoTIFF/BigTIFF (opsi <em>Tiled + Overviews</em> agar cepat dibuka di QGIS/ArcGIS), PNG, atau JPEG. Kontrol <strong>Jeda, Lanjut, atau Batal</strong> aman kapan saja selama pemrosesan paralel berlangsung.
+                                        Ekspor penuh ke GeoTIFF/BigTIFF (Tiled + Overviews untuk QGIS/ArcGIS), PNG, atau JPEG dengan koordinat peta, area transparan NoData, EXIF, dan XMP tetap utuh.
                                     </div>
                                 </div>
                             </li>
@@ -1770,145 +1698,144 @@
             </div>
         </section>
 
-        <!-- SECTION 2: FITUR TEKNIS UNGGULAN (TABS) -->
-        <section class="tw-side tw-side-alt" id="fitur">
+        <!-- SECTION 3: FITUR UNGGULAN (TABS matching index.html) -->
+        <section class="tw-side" id="fitur">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-4 tw-side-head">
-                        <span class="tw-chip-solid">Fitur Unggulan</span>
-                        <h2 class="tw-h2">Dibangun dengan Rust untuk peta skala survei</h2>
+                        <h2 class="tw-h2">Fitur unggulan</h2>
                         <p class="tw-standfirst">
-                            Bukan sekadar filter warna biasa. Setiap kanal pencahayaan, rona, dan metadata peta diproses presisi agar siap pakai untuk deliverable proyek.
+                            Kendali pencahayaan, warna RGB, dan ekspor file besar yang presisi untuk standar deliverable pemetaan.
                         </p>
+
+                        <div class="tw-tabs-nav" role="tablist" aria-label="Kategori fitur">
+                            <button type="button" role="tab" id="tab-cahaya" class="tw-tab-btn" aria-selected="true" onclick="selectFeatureTab('cahaya')">Cahaya &amp; Awan</button>
+                            <button type="button" role="tab" id="tab-rgb" class="tw-tab-btn" aria-selected="false" onclick="selectFeatureTab('rgb')">Warna &amp; RGB</button>
+                            <button type="button" role="tab" id="tab-engine" class="tw-tab-btn" aria-selected="false" onclick="selectFeatureTab('engine')">Ekspor &amp; GeoTIFF</button>
+                        </div>
                     </div>
 
                     <div class="col-lg-8">
-                        <div class="ocb-tablist" role="tablist" aria-label="Kategori fitur WanDrone Ortho Color Balance">
-                            <button type="button" role="tab" id="tab-cahaya" class="ocb-tab" aria-selected="true" onclick="selectFeatureTab('cahaya')">Cahaya &amp; Awan</button>
-                            <button type="button" role="tab" id="tab-rgb" class="ocb-tab" aria-selected="false" onclick="selectFeatureTab('rgb')">Warna &amp; RGB</button>
-                            <button type="button" role="tab" id="tab-engine" class="ocb-tab" aria-selected="false" onclick="selectFeatureTab('engine')">Engine &amp; GeoTIFF</button>
-                        </div>
-
                         <div id="panel-cahaya" role="tabpanel" aria-labelledby="tab-cahaya" tabindex="0">
-                            <div class="ocb-tabpanel-grid">
-                                <article class="tw-feature-card">
+                            <div class="tw-feature-grid">
+                                <div class="tw-feature-card">
                                     <div class="tw-feature-art" aria-hidden="true">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path></svg>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M2 12h2"></path><path d="M20 12h2"></path></svg>
                                     </div>
                                     <div>
                                         <h3>Ratakan Terang &amp; Warna</h3>
-                                        <p>Menyamakan variasi pencahayaan dan perbedaan warna antar jalur terbang drone di seluruh area peta.</p>
+                                        <p>Menyamakan perbedaan pencahayaan dan rona antar jalur terbang drone di seluruh bidang peta.</p>
                                     </div>
-                                </article>
-                                <article class="tw-feature-card">
+                                </div>
+                                <div class="tw-feature-card">
                                     <div class="tw-feature-art" aria-hidden="true">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
                                     </div>
                                     <div>
                                         <h3>Redam Silau &amp; Bayangan Awan</h3>
-                                        <p>Mengangkat area gelap bekas bayangan awan sekaligus meredam kabut atau pantulan awan putih berlebih.</p>
+                                        <p>Mengangkat area gelap bekas bayangan awan dan menekan pantulan awan putih berlebih.</p>
                                     </div>
-                                </article>
-                                <article class="tw-feature-card">
+                                </div>
+                                <div class="tw-feature-card">
                                     <div class="tw-feature-art" aria-hidden="true">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                                     </div>
                                     <div>
-                                        <h3>Proteksi Ekstrem &amp; NoData</h3>
-                                        <p>Menjaga detail atap putih dan bayangan pekat agar tidak pecah, serta melewati tepi transparan (NoData) secara otomatis.</p>
+                                        <h3>Proteksi Area Ekstrem</h3>
+                                        <p>Menjaga detail atap terang dan bayangan pekat, serta melewati tepi transparan (NoData).</p>
                                     </div>
-                                </article>
-                                <article class="tw-feature-card">
+                                </div>
+                                <div class="tw-feature-card">
                                     <div class="tw-feature-art" aria-hidden="true">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
                                     </div>
                                     <div>
                                         <h3>Titik Acuan &amp; Detail Grid</h3>
-                                        <p>Klik area dengan pencahayaan terbaik sebagai patokan warna, dan atur kepadatan grid agar mengikuti batas bayangan.</p>
+                                        <p>Pilih area dengan pencahayaan terbaik sebagai patokan warna peta dan atur kepadatan grid.</p>
                                     </div>
-                                </article>
+                                </div>
                             </div>
                         </div>
 
                         <div id="panel-rgb" role="tabpanel" aria-labelledby="tab-rgb" hidden="until-found">
-                            <div class="ocb-tabpanel-grid">
-                                <article class="tw-feature-card">
+                            <div class="tw-feature-grid">
+                                <div class="tw-feature-card">
                                     <div class="tw-feature-art" aria-hidden="true">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line></svg>
                                     </div>
                                     <div>
-                                        <h3>Kontrol Kanal Merah, Hijau, Biru</h3>
-                                        <p>Atur penguatan masing-masing kanal RGB dan keseimbangan nada lewat tombol Auto RGB atau slider manual.</p>
+                                        <h3>Kontrol Merah, Hijau &amp; Biru</h3>
+                                        <p>Atur penguatan masing-masing kanal RGB dan keseimbangan nada lewat tombol Auto RGB atau manual.</p>
                                     </div>
-                                </article>
-                                <article class="tw-feature-card">
+                                </div>
+                                <div class="tw-feature-card">
                                     <div class="tw-feature-art" aria-hidden="true">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path></svg>
                                     </div>
                                     <div>
                                         <h3>Bayangan, Sorotan &amp; Gamma</h3>
-                                        <p>Pulihkan area terlalu terang, angkat detail di area gelap, serta atur kecerahan, kontras, dan kurva gamma tengah.</p>
+                                        <p>Pulihkan area terlalu terang, terangkan bayangan gelap, serta sesuaikan kontras dan gamma.</p>
                                     </div>
-                                </article>
-                                <article class="tw-feature-card">
+                                </div>
+                                <div class="tw-feature-card">
                                     <div class="tw-feature-art" aria-hidden="true">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"></path></svg>
                                     </div>
                                     <div>
                                         <h3>Suhu Warna, Tint &amp; Vibrance</h3>
-                                        <p>Koreksi rona terlalu dingin atau hangat dan perkuat warna vegetasi yang pudar tanpa merusak warna pekat.</p>
+                                        <p>Perbaiki rona kekuningan atau kebiruan dan perkuat warna lahan tanpa merusak warna pekat.</p>
                                     </div>
-                                </article>
-                                <article class="tw-feature-card">
+                                </div>
+                                <div class="tw-feature-card">
                                     <div class="tw-feature-art" aria-hidden="true">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                                     </div>
                                     <div>
-                                        <h3>Zoom HD 1:1 &amp; Undo/Redo</h3>
-                                        <p>Putar roda mouse untuk inspeksi piksel asli secara tajam dan gunakan riwayat Undo/Redo saat membandingkan hasil.</p>
+                                        <h3>Pratinjau Zoom HD 1:1</h3>
+                                        <p>Periksa detail piksel resolusi asli sebelum ekspor lengkap dengan dukungan Undo dan Redo.</p>
                                     </div>
-                                </article>
+                                </div>
                             </div>
                         </div>
 
                         <div id="panel-engine" role="tabpanel" aria-labelledby="tab-engine" hidden="until-found">
-                            <div class="ocb-tabpanel-grid">
-                                <article class="tw-feature-card">
+                            <div class="tw-feature-grid">
+                                <div class="tw-feature-card">
                                     <div class="tw-feature-art" aria-hidden="true">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon></svg>
                                     </div>
                                     <div>
-                                        <h3>Preservasi GeoTIFF, EXIF &amp; XMP</h3>
-                                        <p>Tag koordinat peta GeoTIFF, kanal Alpha transparan, EXIF kamera, dan metadata XMP DJI disalin utuh ke file hasil.</p>
+                                        <h3>Koordinat GeoTIFF &amp; EXIF Utuh</h3>
+                                        <p>Tag proyeksi peta GeoTIFF, Alpha transparan, EXIF kamera, dan XMP disalin utuh ke file hasil.</p>
                                     </div>
-                                </article>
-                                <article class="tw-feature-card">
+                                </div>
+                                <div class="tw-feature-card">
                                     <div class="tw-feature-art" aria-hidden="true">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
                                     </div>
                                     <div>
-                                        <h3>BigTIFF 10 GB+ &amp; Tiled Overviews</h3>
-                                        <p>Mendukung struktur <em>Tiled</em>, kompresi <em>Deflate / LZW / Uncompressed</em>, serta pembuatan pyramid <em>Overviews</em> untuk QGIS &amp; ArcGIS.</p>
+                                        <h3>Tiled + Pyramid Overviews</h3>
+                                        <p>Dukungan struktur Tiled, kompresi Deflate/LZW, dan overview agar cepat dibuka di QGIS &amp; ArcGIS.</p>
                                     </div>
-                                </article>
-                                <article class="tw-feature-card">
+                                </div>
+                                <div class="tw-feature-card">
                                     <div class="tw-feature-art" aria-hidden="true">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                                     </div>
                                     <div>
-                                        <h3>Pemrosesan Paralel Multi-Core</h3>
-                                        <p>Engine Rust memproses baris/tile secara paralel dengan pemantau kecepatan (MP/dtk), sisa waktu (ETA), dan tombol Jeda/Lanjut.</p>
+                                        <h3>Pemrosesan Paralel &amp; Jeda Aman</h3>
+                                        <p>Memproses ortomosaik besar secara paralel dengan kendali Jeda, Lanjut, dan Batal kapan saja.</p>
                                     </div>
-                                </article>
-                                <article class="tw-feature-card">
+                                </div>
+                                <div class="tw-feature-card">
                                     <div class="tw-feature-art" aria-hidden="true">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path></svg>
                                     </div>
                                     <div>
-                                        <h3>Update OTA Otomatis</h3>
-                                        <p>Pembaruan versi aplikasi dapat dicek, diunduh, dan diverifikasi keasliannya (SHA-256) langsung dari dalam aplikasi.</p>
+                                        <h3>Update Otomatis dari Aplikasi</h3>
+                                        <p>Pembaruan aplikasi dapat diperiksa dan dipasang langsung dari dalam jendela aplikasi.</p>
                                     </div>
-                                </article>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1916,101 +1843,28 @@
             </div>
         </section>
 
-        <!-- SECTION 3: RINGKASAN LISENSI (TERHUBUNG KE HALAMAN LISENSI KHUSUS OCB) -->
-        <section class="tw-side" id="lisensi">
+        <!-- SECTION 4: PILIHAN LISENSI (Halaman detail tersembunyi sebelum diklik, persis index.html) -->
+        <section class="tw-side tw-side-alt" id="lisensi">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-4 tw-side-head">
-                        <span class="tw-chip-solid">Lisensi Resmi OCB</span>
-                        <h2 class="tw-h2">Coba gratis 3 hari penuh di PC Anda</h2>
+                        <h2 class="tw-h2">Pilihan lisensi</h2>
                         <p class="tw-standfirst">
-                            Aktivasi otomatis menggunakan 1 Akun WanDrone langsung dari aplikasi—tanpa salin kode manual. Untuk detail aturan pindah PC dan aktivasi Pro, buka halaman lisensi khusus OCB.
-                        </p>
-                        <p style="margin-top: 1.25rem;">
-                            <a href="lisensi-wandroneocb.html" class="tw-btn-2">Buka Halaman Lisensi OCB &rarr;</a>
+                            Aktivasi otomatis menggunakan Akun WanDrone dengan dukungan sertifikat offline untuk kerja di lapangan.
                         </p>
                     </div>
 
                     <div class="col-lg-8">
-                        <div class="tw-license-grid">
-                            <div class="tw-license-card">
-                                <span class="tw-license-badge">Uji Coba Gratis</span>
-                                <div>
-                                    <h3 class="tw-license-title">Trial (3 Hari)</h3>
-                                    <p class="tw-license-sub">Klaim instan dengan login Akun WanDrone di aplikasi.</p>
-                                </div>
-                                <ul class="tw-license-list">
-                                    <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>100% seluruh fitur terbuka (ekspor GeoTIFF utuh, Zoom HD)</span></li>
-                                    <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Untuk 1 PC Windows (0x pindah perangkat)</span></li>
-                                    <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Mode offline hingga 24 jam setelah verifikasi</span></li>
-                                </ul>
-                                <a href="lisensi-wandroneocb.html#alur-aktivasi" class="tw-btn-2">Cara Klaim Trial 3 Hari</a>
-                            </div>
-
-                            <div class="tw-license-card tw-license-card-pro">
-                                <span class="tw-license-badge">Profesional &amp; Survei</span>
-                                <div>
-                                    <h3 class="tw-license-title">Paket Pro</h3>
-                                    <p class="tw-license-sub">Sertifikat elektronik otomatis &amp; fleksibel pindah perangkat.</p>
-                                </div>
-                                <ul class="tw-license-list">
-                                    <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Akses penuh seluruh fitur tanpa watermark atau batas ukuran</span></li>
-                                    <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>1 PC aktif, maks. 3x pindah PC per 30 hari via Portal Akun</span></li>
-                                    <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Mode offline hingga 7 hari untuk kerja lapangan</span></li>
-                                </ul>
-                                <a href="https://wa.me/6285175009498?text=Halo%20Wan,%20saya%20ingin%20aktivasi%20lisensi%20Pro%20WanDrone%20Ortho%20Color%20Balance" target="_blank" rel="noopener noreferrer" class="tw-btn-wa" data-track="ocb_wa_pro_summary">Hubungi Admin (Wan) &rarr;</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 4: UNDUH & SPESIFIKASI SISTEM -->
-        <section class="tw-side tw-side-alt" id="unduh">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-4 tw-side-head">
-                        <span class="tw-chip-solid">Unduh Resmi</span>
-                        <h2 class="tw-h2">Pasang di Windows dalam hitungan menit</h2>
-                        <p class="tw-standfirst">
-                            Aplikasi desktop standalone yang ringan—tidak memerlukan instalasi Python, Conda, atau konfigurasi GDAL terpisah.
-                        </p>
-                    </div>
-
-                    <div class="col-lg-8">
-                        <div class="ocb-download-box">
-                            <div class="ocb-dl-head">
-                                <div class="ocb-dl-brand">
-                                    <img src="images/wandrone-ocb-icon.png" alt="WanDrone Ortho Color Balance" width="52" height="52"/>
-                                    <div>
-                                        <h3 style="font-size: 1.25rem; margin-bottom: 0.15rem;">WanDrone Ortho Color Balance</h3>
-                                        <div style="font-family: var(--mono); font-size: 0.78rem; color: var(--teal-deep);">Versi 0.1.0 · Windows x64 Installer (.exe)</div>
-                                    </div>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1O3x37aHS0emDL_XdvDvVBbwAzcYh1b9y" target="_blank" rel="noopener noreferrer" class="tw-btn" data-track="ocb_dl_box">
-                                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                                    <span>Unduh Installer</span>
-                                </a>
-                            </div>
-
-                            <div class="ocb-specs-table">
-                                <div class="ocb-spec-cell">
-                                    <span>Sistem Operasi</span>
-                                    <strong>Windows 10 / Windows 11 (64-bit)</strong>
-                                </div>
-                                <div class="ocb-spec-cell">
-                                    <span>Format Input &amp; Output</span>
-                                    <strong>GeoTIFF / BigTIFF (.tif), PNG, JPEG</strong>
-                                </div>
-                                <div class="ocb-spec-cell">
-                                    <span>Kompatibilitas Sumber Peta</span>
-                                    <strong>Metashape, Pix4D, DJI Terra, WebODM</strong>
-                                </div>
-                                <div class="ocb-spec-cell">
-                                    <span>Bahasa &amp; Tema Antarmuka</span>
-                                    <strong>Indonesia &amp; English · Gelap / Terang</strong>
-                                </div>
+                        <div class="ocb-card">
+                            <h3 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 0.6rem;">
+                                Siap Merapikan Hasil Ortomosaik Proyek Anda?
+                            </h3>
+                            <p style="font-size: 0.9375rem; color: var(--slate); line-height: 1.6; margin-bottom: 1.5rem;">
+                                Tersedia uji coba gratis 3 hari penuh dan Paket Pro untuk operasional survei profesional. Pelajari detail lisensi, aturan pindah PC, atau kelola perangkat melalui portal resmi <strong>Lisensi WanDrone</strong>.
+                            </p>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                                <a href="lisensi-wandroneocb.html" class="tw-btn tw-btn-lg">Info Lisensi OCB &rarr;</a>
+                                <a href="console-lisensi.html" class="tw-btn-2 tw-btn-lg">Lisensi WanDrone &rarr;</a>
                             </div>
                         </div>
                     </div>
@@ -2023,43 +1877,39 @@
             <div class="container">
                 <div class="row">
                     <div class="col-lg-4 tw-side-head">
-                        <span class="tw-chip-solid">Tanya Jawab</span>
-                        <h2 class="tw-h2">Pertanyaan yang sering diajukan</h2>
+                        <h2 class="tw-h2">Pertanyaan umum</h2>
                         <p class="tw-standfirst">
-                            Masih ada kendala atau butuh konsultasi spesifikasi file ortomosaik proyek Anda? Hubungi langsung admin Wan.
-                        </p>
-                        <p style="margin-top: 1.25rem;">
-                            <a href="https://wa.me/6285175009498?text=Halo%20Wan,%20saya%20ingin%20konsultasi%20tentang%20WanDrone%20Ortho%20Color%20Balance" target="_blank" rel="noopener noreferrer" class="tw-btn-wa" data-track="ocb_wa_faq">Chat Admin (Wan)</a>
+                            Jawaban singkat seputar format GeoTIFF, ukuran file besar, cara mencoba gratis 3 hari, dan manajemen perangkat.
                         </p>
                     </div>
 
                     <div class="col-lg-8">
                         <div class="ocb-faq-list">
                             <details class="ocb-faq-item">
-                                <summary>Apakah koordinat GeoTIFF dan area transparan peta akan berubah setelah diproses?</summary>
+                                <summary>Apakah koordinat GeoTIFF dan area transparan peta akan berubah?</summary>
                                 <div class="ocb-faq-body">
-                                    Tidak. Seluruh tag koordinat proyeksi GeoTIFF, kanal Alpha (area transparan / NoData), informasi EXIF kamera, dan metadata XMP disalin utuh ke file hasil sehingga posisi peta tetap presisi saat dibuka di QGIS, ArcGIS, atau software CAD/GIS lainnya.
+                                    Tidak. Seluruh tag koordinat proyeksi GeoTIFF, kanal Alpha (area transparan / NoData), informasi EXIF kamera, dan metadata XMP disalin utuh ke file hasil sehingga posisi peta tetap presisi di QGIS maupun ArcGIS.
                                 </div>
                             </details>
 
                             <details class="ocb-faq-item">
-                                <summary>Apakah mampu membuka file ortomosaik BigTIFF berukuran di atas 10 GB?</summary>
+                                <summary>Apakah mampu membuka file ortomosaik berukuran sangat besar?</summary>
                                 <div class="ocb-faq-body">
-                                    Ya. Engine streaming berbasis Rust membaca piramida overview dan memproses tile/baris secara paralel dengan pembatas memori adaptif, sehingga file ortomosaik besar tetap lancar dibuka, di-zoom 1:1, dan diekspor tanpa membuat RAM penuh.
+                                    Ya. Aplikasi membaca piramida overview dan memproses tile secara paralel agar file BigTIFF berkapasitas besar tetap lancar dibuka, di-zoom 1:1, dan disimpan tanpa membebani memori secara berlebihan.
                                 </div>
                             </details>
 
                             <details class="ocb-faq-item">
-                                <summary>Bagaimana cara mendapatkan Trial 3 Hari gratis?</summary>
+                                <summary>Bagaimana cara mencoba gratis selama 3 hari?</summary>
                                 <div class="ocb-faq-body">
-                                    Unduh dan pasang aplikasi di PC Windows Anda, lalu masuk menggunakan Akun WanDrone (atau buat akun baru langsung lewat tombol di jendela login aplikasi). Paket Trial 3 Hari penuh aktif otomatis pada PC tersebut. Detail lengkap tersedia di halaman <a href="lisensi-wandroneocb.html" style="color: var(--teal-deep); font-weight: 600;">Lisensi OCB</a>.
+                                    Unduh dan pasang aplikasi di PC Windows Anda, lalu masuk menggunakan Akun WanDrone (atau daftar langsung di jendela login aplikasi). Uji coba gratis 3 hari dengan seluruh fitur aktif otomatis pada PC tersebut.
                                 </div>
                             </details>
 
                             <details class="ocb-faq-item">
-                                <summary>Bagaimana jika saya ganti laptop atau PC kerja?</summary>
+                                <summary>Bagaimana jika saya ingin pindah ke laptop atau PC lain?</summary>
                                 <div class="ocb-faq-body">
-                                    Untuk pengguna Paket Pro, Anda dapat melepas ikatan perangkat lama lewat Portal Akun WanDrone (<a href="console-lisensi.html" style="color: var(--teal-deep); font-weight: 600;">console-lisensi.html</a>) lalu masuk di PC baru (kuota maksimal 3x pindah perangkat dalam 30 hari). Paket Trial 3 Hari terkunci pada PC pertama.
+                                    Untuk pengguna Paket Pro, Anda dapat melepas ikatan perangkat lama melalui halaman <a href="console-lisensi.html" style="color: var(--teal-deep); font-weight: 600;">Lisensi WanDrone</a> lalu masuk kembali dari PC baru (maksimal 3x pindah perangkat dalam 30 hari).
                                 </div>
                             </details>
                         </div>
@@ -2068,23 +1918,36 @@
             </div>
         </section>
 
-        <!-- END CTA BAND -->
-        <section class="tw-band tw-band-end">
+        <!-- SECTION 6: KONTAK ADMIN -->
+        <section class="tw-side tw-side-alt" id="kontak">
             <div class="container">
-                <h2 class="tw-h2">Siap merapikan peta ortomosaik proyek Anda?</h2>
-                <p>
-                    Unduh installer Windows sekarang dan coba semua fitur penuh secara gratis selama 3 hari menggunakan Akun WanDrone.
-                </p>
-                <div class="tw-btns">
-                    <a href="https://drive.google.com/drive/folders/1O3x37aHS0emDL_XdvDvVBbwAzcYh1b9y" target="_blank" rel="noopener noreferrer" class="tw-btn tw-btn-lg" data-track="ocb_dl_end">Unduh Installer Windows</a>
-                    <a href="lisensi-wandroneocb.html" class="tw-btn-2 tw-btn-lg">Lihat Lisensi &amp; Kontak Admin</a>
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Konsultasi &amp; bantuan</h2>
+                        <p class="tw-standfirst">
+                            Butuh bantuan teknis atau ingin aktivasi Paket Pro untuk PC Anda? Hubungi admin langsung melalui WhatsApp.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="ocb-card" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                            <div>
+                                <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem;">Admin Lisensi &amp; Konsultasi Teknis</h3>
+                                <p style="font-size: 0.9rem; color: var(--slate);">Layanan informasi produk, aktivasi Paket Pro, dan kendala pengolahan ortomosaik.</p>
+                            </div>
+                            <a href="https://wa.me/6285175009498?text=Halo%20Admin,%20saya%20ingin%20informasi%20WanDrone%20Ortho%20Color%20Balance" target="_blank" rel="noopener noreferrer" class="tw-btn-wa tw-btn-lg" data-track="ocb_wa_contact">
+                                <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                <span>Hubungi Admin &rarr;</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- FOOTER MANDIRI -->
+    <!-- FOOTER -->
     <footer class="tw-band">
         <div class="container">
             <div class="row">
@@ -2094,41 +1957,108 @@
                         <span style="font-family: var(--display); font-size: 1.2rem; font-weight: 700; color: #FFFFFF;">WanDrone Ortho Color Balance</span>
                     </div>
                     <ul class="tw-list">
-                        <li><span>Perata warna, pencahayaan &amp; bayangan awan ortomosaik drone untuk Windows.</span></li>
+                        <li><span>Solusi perata warna, pencahayaan &amp; bayangan peta ortomosaik drone.</span></li>
                         <li><span>Instagram: <a href="https://instagram.com/wan.drone.plg" target="_blank" rel="noopener noreferrer">@wan.drone.plg</a></span></li>
                         <li><span>TikTok: <a href="https://tiktok.com/@wan.drone" target="_blank" rel="noopener noreferrer">@wan.drone</a></span></li>
                     </ul>
                 </div>
 
                 <div class="col-md-4" style="margin-bottom: 1.5rem;">
-                    <h3 class="tw-h2">Navigasi Halaman</h3>
+                    <h3 class="tw-h2">Navigasi</h3>
                     <ul class="tw-list">
-                        <li><a href="#alur-kerja">Alur Kerja 3 Langkah</a></li>
-                        <li><a href="#fitur">Fitur Teknis Unggulan</a></li>
-                        <li><a href="#unduh">Unduh Installer Windows</a></li>
-                        <li><a href="#faq">FAQ Pertanyaan</a></li>
-                        <li><a href="lisensi-wandroneocb.html" style="color: var(--teal); font-weight: 600;">Halaman Lisensi OCB &rarr;</a></li>
+                        <li><a href="#coba-gratis" style="color: var(--teal); font-weight: 600;">Zona Coba Gratis</a></li>
+                        <li><a href="#alur-kerja">Kemudahan</a></li>
+                        <li><a href="#fitur">Fitur Unggulan</a></li>
+                        <li><a href="lisensi-wandroneocb.html">Info Lisensi OCB</a></li>
+                        <li><a href="console-lisensi.html" style="color: var(--teal); font-weight: 600;">Lisensi WanDrone &rarr;</a></li>
                     </ul>
                 </div>
 
                 <div class="col-md-4" style="margin-bottom: 1.5rem;">
-                    <h3 class="tw-h2">Admin &amp; Konsultasi</h3>
+                    <h3 class="tw-h2">Bantuan</h3>
                     <ul class="tw-list">
-                        <li><span>Aktivasi Pro &amp; Konsultasi Teknis: <strong style="color: #FFFFFF;">Wan</strong></span></li>
-                        <li style="margin-top: 0.5rem;">
-                            <a href="https://wa.me/6285175009498?text=Halo%20Wan,%20saya%20ingin%20konsultasi%20WanDrone%20Ortho%20Color%20Balance" target="_blank" rel="noopener noreferrer" style="color: var(--teal); font-weight: 600;">Hubungi Admin (Wan) via WhatsApp &rarr;</a>
-                        </li>
+                        <li><span>Konsultasi &amp; Aktivasi: <strong>Admin</strong></span></li>
+                        <li style="margin-top: 0.45rem;"><a href="https://wa.me/6285175009498?text=Halo%20Admin,%20saya%20ingin%20informasi%20WanDrone%20Ortho%20Color%20Balance" target="_blank" rel="noopener noreferrer" style="color: var(--teal); font-weight: 600;">Hubungi Admin &rarr;</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="tw-foot-legal">
                 <span>&copy; 2026 WanDrone Ortho Color Balance.</span>
-                <span>Aplikasi Windows Desktop · Engine Pemrosesan Ortomosaik Offline.</span>
+                <span>Aplikasi Windows Desktop.</span>
             </div>
         </div>
     </footer>
 
+    <!-- MODAL AKUN WANDRONE matching index.html -->
+    <dialog id="hero-auth-dialog" aria-labelledby="hero-auth-title">
+        <div class="tw-dlg-head">
+            <h2 id="hero-auth-title">Akun WanDrone</h2>
+            <button type="button" class="tw-dlg-close" aria-label="Tutup" onclick="document.getElementById('hero-auth-dialog').close()">&times;</button>
+        </div>
+        <div class="tw-dlg-body">
+            <div id="hero-auth-form-pane">
+                <p style="font-size:0.84rem; color:var(--slate); margin-bottom:0.85rem;">Masuk atau daftar Akun WanDrone untuk mengelola lisensi WanDrone Ortho Color Balance Anda.</p>
+
+                <div class="tw-dlg-tabs" role="tablist" aria-label="Mode Akun WanDrone">
+                    <button type="button" id="hero-tab-login" class="tw-dlg-tab is-active" role="tab" aria-selected="true" onclick="switchHeroAuthMode('login')">Masuk</button>
+                    <button type="button" id="hero-tab-register" class="tw-dlg-tab" role="tab" aria-selected="false" onclick="switchHeroAuthMode('register')">Daftar Baru</button>
+                </div>
+
+                <div id="hero-login-alert" class="tw-dlg-alert" role="status" aria-live="polite"></div>
+
+                <form id="hero-login-form" onsubmit="handleHeroLogin(event)">
+                    <div class="tw-dlg-field">
+                        <label class="tw-dlg-label" for="hero-login-username">Username</label>
+                        <input type="text" id="hero-login-username" name="username" class="tw-dlg-input" placeholder="Username Akun WanDrone" autocomplete="username" autocapitalize="none" spellcheck="false" required/>
+                    </div>
+                    <div class="tw-dlg-field">
+                        <label class="tw-dlg-label" for="hero-login-password">Kata Sandi</label>
+                        <div class="tw-dlg-pw-wrap">
+                            <input type="password" id="hero-login-password" name="password" class="tw-dlg-input" placeholder="Kata sandi" autocomplete="current-password" required style="padding-right:4.6rem;"/>
+                            <button type="button" id="hero-pw-toggle" class="tw-dlg-pw-toggle" aria-pressed="false" aria-label="Tampilkan kata sandi" onclick="toggleHeroPassword('hero-login-password', this)">Lihat</button>
+                        </div>
+                    </div>
+                    <button type="submit" id="hero-login-submit" class="tw-btn" style="width:100%; min-height:44px;">Masuk &rarr;</button>
+                </form>
+
+                <form id="hero-register-form" onsubmit="handleHeroRegister(event)" style="display:none;">
+                    <div class="tw-dlg-field">
+                        <label class="tw-dlg-label" for="hero-reg-fullname">Nama Lengkap</label>
+                        <input type="text" id="hero-reg-fullname" name="name" class="tw-dlg-input" placeholder="Contoh: Hendra Pratama" autocomplete="name" minlength="2" required/>
+                    </div>
+                    <div class="tw-dlg-field">
+                        <label class="tw-dlg-label" for="hero-reg-contact">WhatsApp atau Email</label>
+                        <input type="text" id="hero-reg-contact" name="contact" class="tw-dlg-input" placeholder="0812xxxxxxx atau email@domain.com" minlength="5" required/>
+                        <div class="tw-dlg-hint">Privat untuk verifikasi lisensi &amp; notifikasi akun.</div>
+                    </div>
+                    <div class="tw-dlg-field">
+                        <label class="tw-dlg-label" for="hero-reg-username">Username</label>
+                        <input type="text" id="hero-reg-username" name="username" class="tw-dlg-input" placeholder="Minimal 3 karakter, tanpa spasi" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" required/>
+                    </div>
+                    <div class="tw-dlg-field">
+                        <label class="tw-dlg-label" for="hero-reg-password">Kata Sandi</label>
+                        <div class="tw-dlg-pw-wrap">
+                            <input type="password" id="hero-reg-password" name="password" class="tw-dlg-input" placeholder="Minimal 6 karakter" autocomplete="new-password" minlength="6" required style="padding-right:4.6rem;"/>
+                            <button type="button" id="hero-reg-pw-toggle" class="tw-dlg-pw-toggle" aria-pressed="false" aria-label="Tampilkan kata sandi" onclick="toggleHeroPassword('hero-reg-password', this)">Lihat</button>
+                        </div>
+                    </div>
+                    <button type="submit" id="hero-reg-submit" class="tw-btn" style="width:100%; min-height:44px;">Daftar Akun WanDrone &rarr;</button>
+                </form>
+            </div>
+
+            <div id="hero-auth-choices-pane" style="display:none;">
+                <div id="hero-choice-user-badge" style="font-size:0.85rem; color:var(--slate); background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:0.65rem 0.85rem; margin-bottom:0.9rem;"></div>
+                <a href="console-lisensi.html" class="tw-btn" style="width:100%; min-height:44px; margin-bottom:0.85rem;">Buka Lisensi WanDrone &rarr;</a>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding-top:0.65rem; border-top:1px solid #E2E8F0;">
+                    <button type="button" onclick="handleHeroLogout()" style="background:none; border:none; color:#991B1B; font-size:0.82rem; font-weight:600; cursor:pointer; padding:0.35rem 0;">Keluar dari Akun</button>
+                    <button type="button" class="tw-btn-2" style="min-height:36px; padding:0.35rem 0.85rem; font-size:0.8rem;" onclick="document.getElementById('hero-auth-dialog').close()">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         function toggleMobileNav(forceState) {
             var dd = document.getElementById('ocb-mobile-dropdown');
@@ -2191,7 +2121,7 @@
         }
 
         (function initFeatureTabs() {
-            var tablist = document.querySelector('.ocb-tablist');
+            var tablist = document.querySelector('.tw-tabs-nav');
             if (!tablist) return;
             var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
             tablist.addEventListener('keydown', function (e) {
@@ -2215,6 +2145,213 @@
                 }
             });
         })();
+
+        // Akun WanDrone Dialog (matching index.html)
+        var HERO_PILOT_KEY = 'wan_pilot_user_session';
+        var HERO_SUPA_URL = window.WAN_SUPABASE_URL || 'https://vzrlpyzbqiunkmpmjmqn.supabase.co';
+        var HERO_SUPA_KEY = window.WAN_SUPABASE_ANON_KEY || 'sb_publishable_AxPOTAiZZYuMyiq3_8vieA_FgKUcH1P';
+        var heroSupabaseClient = null;
+        if (window.supabase && HERO_SUPA_URL) {
+            heroSupabaseClient = window.supabase.createClient(HERO_SUPA_URL, HERO_SUPA_KEY);
+        }
+
+        (function initHeroDialogDismiss() {
+            var dlg = document.getElementById('hero-auth-dialog');
+            if (!dlg) return;
+            dlg.addEventListener('click', function (e) {
+                var r = dlg.getBoundingClientRect();
+                if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+                    dlg.close();
+                }
+            });
+        })();
+
+        function normalizeHeroUser(user) {
+            if (user && user.user_login && typeof user.user_login === 'object') {
+                return user.user_login;
+            }
+            return user || null;
+        }
+
+        function getHeroPilotSession() {
+            try {
+                var raw = localStorage.getItem(HERO_PILOT_KEY);
+                var parsed = raw ? normalizeHeroUser(JSON.parse(raw)) : null;
+                if (parsed && parsed.username) return parsed;
+            } catch (_) {}
+            return null;
+        }
+
+        function showHeroLoginAlert(msg) {
+            var el = document.getElementById('hero-login-alert');
+            if (!el) return;
+            el.textContent = msg || '';
+            el.style.display = msg ? 'block' : 'none';
+        }
+
+        function toggleHeroPassword(inputId, btn) {
+            var input = document.getElementById(inputId || 'hero-login-password');
+            if (!input || !btn) return;
+            var show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            btn.textContent = show ? 'Tutup' : 'Lihat';
+            btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+        }
+
+        function getHeroSupabaseClient() {
+            if (!heroSupabaseClient && window.supabase && HERO_SUPA_URL) {
+                heroSupabaseClient = window.supabase.createClient(HERO_SUPA_URL, HERO_SUPA_KEY);
+            }
+            return heroSupabaseClient;
+        }
+
+        function persistHeroSession(userData, password) {
+            var normalized = normalizeHeroUser(userData);
+            if (!normalized) return;
+            normalized.password_plain = password;
+            try { localStorage.setItem(HERO_PILOT_KEY, JSON.stringify(normalized)); } catch (_) {}
+        }
+
+        function switchHeroAuthMode(mode) {
+            var isReg = mode === 'register';
+            var loginTab = document.getElementById('hero-tab-login');
+            var regTab = document.getElementById('hero-tab-register');
+            var loginForm = document.getElementById('hero-login-form');
+            var regForm = document.getElementById('hero-register-form');
+            if (loginTab) {
+                loginTab.classList.toggle('is-active', !isReg);
+                loginTab.setAttribute('aria-selected', isReg ? 'false' : 'true');
+            }
+            if (regTab) {
+                regTab.classList.toggle('is-active', isReg);
+                regTab.setAttribute('aria-selected', isReg ? 'true' : 'false');
+            }
+            if (loginForm) loginForm.style.display = isReg ? 'none' : 'block';
+            if (regForm) regForm.style.display = isReg ? 'block' : 'none';
+            showHeroLoginAlert('');
+        }
+
+        function syncHeroAuthUI() {
+            var user = getHeroPilotSession();
+            var isLoggedIn = !!(user && user.username);
+            var btn = document.getElementById('hero-login-btn');
+            var bar = document.getElementById('hero-session-bar');
+            var greeting = document.getElementById('hero-session-greeting');
+            var formPane = document.getElementById('hero-auth-form-pane');
+            var choicesPane = document.getElementById('hero-auth-choices-pane');
+            var titleEl = document.getElementById('hero-auth-title');
+            var userBadge = document.getElementById('hero-choice-user-badge');
+
+            document.documentElement.classList.toggle('wan-hero-logged-in', isLoggedIn);
+            if (isLoggedIn) {
+                var displayName = user.full_name || user.username;
+                if (btn) btn.textContent = 'Akun: ' + displayName;
+                if (bar) bar.classList.add('is-visible');
+                if (greeting) greeting.textContent = 'Masuk sebagai ' + displayName;
+                if (formPane) formPane.style.display = 'none';
+                if (choicesPane) choicesPane.style.display = 'block';
+                if (titleEl) titleEl.textContent = 'Akun Aktif';
+                if (userBadge) userBadge.textContent = 'Akun WanDrone: ' + displayName + ' (@' + user.username + ')';
+            } else {
+                if (btn) btn.textContent = 'Login';
+                if (bar) bar.classList.remove('is-visible');
+                if (formPane) formPane.style.display = 'block';
+                if (choicesPane) choicesPane.style.display = 'none';
+                if (titleEl) titleEl.textContent = 'Akun WanDrone';
+            }
+        }
+
+        function openHeroAuthDialog(mode) {
+            syncHeroAuthUI();
+            if (!getHeroPilotSession()) {
+                switchHeroAuthMode(mode === 'register' ? 'register' : 'login');
+            }
+            showHeroLoginAlert('');
+            var dlg = document.getElementById('hero-auth-dialog');
+            if (dlg && !dlg.open) dlg.showModal();
+        }
+
+        async function handleHeroLogin(e) {
+            e.preventDefault();
+            var uInput = document.getElementById('hero-login-username');
+            var pInput = document.getElementById('hero-login-password');
+            var submitBtn = document.getElementById('hero-login-submit');
+            var username = (uInput ? uInput.value : '').trim();
+            var password = pInput ? pInput.value : '';
+            if (!username || !password) {
+                showHeroLoginAlert('Masukkan username dan kata sandi.');
+                return;
+            }
+            var client = getHeroSupabaseClient();
+            if (!client) {
+                showHeroLoginAlert('Koneksi autentikasi belum siap. Coba lagi sebentar.');
+                return;
+            }
+            showHeroLoginAlert('');
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Memeriksa...'; }
+            try {
+                var res = await client.rpc('user_login', { p_username: username, p_password: password });
+                if (res.error || !res.data) {
+                    showHeroLoginAlert((res.error && res.error.message) || 'Username atau kata sandi salah.');
+                    return;
+                }
+                persistHeroSession(res.data, password);
+                if (pInput) pInput.value = '';
+                syncHeroAuthUI();
+            } catch (err) {
+                showHeroLoginAlert((err && err.message) || 'Gagal menghubungi server.');
+            } finally {
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = 'Masuk &rarr;'; }
+            }
+        }
+
+        async function handleHeroRegister(e) {
+            e.preventDefault();
+            var nameInput = document.getElementById('hero-reg-fullname');
+            var contactInput = document.getElementById('hero-reg-contact');
+            var uInput = document.getElementById('hero-reg-username');
+            var pInput = document.getElementById('hero-reg-password');
+            var submitBtn = document.getElementById('hero-reg-submit');
+            var fullName = (nameInput ? nameInput.value : '').trim();
+            var contact = (contactInput ? contactInput.value : '').trim();
+            var username = (uInput ? uInput.value : '').trim();
+            var password = pInput ? pInput.value : '';
+            if (fullName.length < 2 || contact.length < 5 || username.length < 3 || password.length < 6) {
+                showHeroLoginAlert('Lengkapi nama (min. 2), kontak (min. 5), username (min. 3), dan sandi (min. 6 karakter).');
+                return;
+            }
+            var client = getHeroSupabaseClient();
+            if (!client) {
+                showHeroLoginAlert('Koneksi pendaftaran belum siap. Coba lagi sebentar.');
+                return;
+            }
+            showHeroLoginAlert('');
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Mendaftarkan...'; }
+            try {
+                var res = await client.rpc('user_register', {
+                    p_username: username, p_password: password, p_name: fullName, p_contact: contact, p_remotes: [], p_drones: []
+                });
+                if (res.error || !res.data) {
+                    showHeroLoginAlert((res.error && res.error.message) || 'Pendaftaran Akun WanDrone gagal.');
+                    return;
+                }
+                persistHeroSession(res.data, password);
+                if (pInput) pInput.value = '';
+                syncHeroAuthUI();
+            } catch (err) {
+                showHeroLoginAlert((err && err.message) || 'Gagal menghubungi server.');
+            } finally {
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = 'Daftar Akun WanDrone &rarr;'; }
+            }
+        }
+
+        function handleHeroLogout() {
+            try { localStorage.removeItem(HERO_PILOT_KEY); } catch (_) {}
+            syncHeroAuthUI();
+            switchHeroAuthMode('login');
+        }
+
+        document.addEventListener('DOMContentLoaded', syncHeroAuthUI);
     </script>
     <script src="wandrone-analytics.js" defer></script>
 </body>

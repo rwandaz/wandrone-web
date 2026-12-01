@@ -1,0 +1,2873 @@
+<!DOCTYPE html>
+<html lang="id-ID" dir="ltr">
+<head>
+    <meta charset="UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+    <meta http-equiv="Pragma" content="no-cache"/>
+    <meta http-equiv="Expires" content="0"/>
+    <script>
+        (function () {
+            try {
+                var _rawPilot = localStorage.getItem('wan_pilot_user_session');
+                var _parsedPilot = _rawPilot ? JSON.parse(_rawPilot) : null;
+                if (_parsedPilot && _parsedPilot.username) {
+                    document.documentElement.classList.add('wan-hero-logged-in');
+                }
+            } catch (_) {}
+            if (window.location.protocol === 'file:') return;
+            try {
+                var cur = new URL(window.location.href);
+                if (cur.searchParams.has('_t')) {
+                    cur.searchParams.delete('_t');
+                    window.history.replaceState(null, '', cur.pathname + (cur.search || '') + (cur.hash || ''));
+                } else {
+                    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+                    var isReload = nav ? nav.type === 'reload' : (window.performance && performance.navigation && performance.navigation.type === 1);
+                    var lastTs = Number(sessionStorage.getItem('_wan_reload_ts') || '0');
+                    if (isReload && (!lastTs || Date.now() - lastTs > 1500)) {
+                        sessionStorage.setItem('_wan_reload_ts', String(Date.now()));
+                        cur.searchParams.set('_t', Date.now());
+                        window.location.replace(cur.toString());
+                        return;
+                    }
+                }
+            } catch (_) {}
+            window.addEventListener('pageshow', function (e) {
+                if (e.persisted) {
+                    var u = new URL(window.location.href);
+                    u.searchParams.set('_t', Date.now());
+                    window.location.replace(u.toString());
+                }
+            });
+            document.addEventListener('click', function (e) {
+                if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+                if (!a) return;
+                var rawHref = a.getAttribute('href') || '';
+                if (!rawHref || rawHref.charAt(0) === '#' || /^javascript:|^mailto:|^tel:/i.test(rawHref)) return;
+                if ((a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+                try {
+                    var dest = new URL(a.href, window.location.href);
+                    var now = new URL(window.location.href);
+                    if (dest.origin !== now.origin) return;
+                    var norm = function (p) { return p.replace(/\/index\.html$/i, '/'); };
+                    if (norm(dest.pathname) === norm(now.pathname) && dest.hash) return;
+                    e.preventDefault();
+                    dest.searchParams.set('_t', Date.now());
+                    window.location.href = dest.toString();
+                } catch (_) {}
+            });
+        })();
+    </script>
+
+    <title>WanDrone Mapper | Pemetaan Foto Udara &amp; Fotogrametri</title>
+    <meta name="description" content="WanDrone Mapper adalah aplikasi pemetaan otomatis interaktif (Grid Zigzag) untuk drone DJI dengan Direct Inject USB (MTP), Split Mission, dan ekspor KML/KMZ."/>
+    <link rel="canonical" href="https://www.wandrone.web.id/wandronemapper"/>
+
+    <!-- OpenGraph / Social Meta -->
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content="WanDrone Mapper | Pemetaan Foto Udara &amp; Fotogrametri"/>
+    <meta property="og:site_name" content="WanDrone APP"/>
+    <meta property="og:description" content="Aplikasi pemetaan otomatis interaktif (Grid Zigzag) untuk drone DJI. Direct Inject USB tanpa cabut MicroSD. Tersedia trial 7 hari."/>
+    <meta property="og:url" content="https://www.wandrone.web.id/wandronemapper"/>
+    <meta property="og:image" content="https://www.wandrone.web.id/images/mapper-icon.png"/>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/mapper-icon.png"/>
+    <link rel="apple-touch-icon" href="images/mapper-icon.png"/>
+
+    <!-- Google Fonts: Barlow Semi Condensed (Headings/Display) + IBM Plex Sans (Body) + JetBrains Mono (Tech/Specs) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,500&amp;family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+
+    <style>
+        :root {
+            --ink: #0A0E16;
+            --slate: #3A4657;
+            --line: #D6DCE5;
+            --mist: #F3F5F8;
+            --teal: #2DD4BF;
+            --teal-deep: #0F766E;
+            --teal-hover: #22B8A6;
+            --teal-down: #1FA896;
+            --ink-dark: #E8EEF4;
+            --muted-dark: #9FB0C4;
+            --line-dark: rgba(232, 238, 244, 0.14);
+            --fill-dark: rgba(232, 238, 244, 0.10);
+            --display: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+            --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+            --nav-height: 64px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            scroll-padding-top: 100px;
+        }
+
+        #trial-hub,
+        #tutorial-video,
+        #kemudahan,
+        #kompatibilitas,
+        #fitur,
+        #lisensi,
+        #kontak,
+        section[id] {
+            scroll-margin-top: 100px;
+        }
+
+        body {
+            background-color: #FFFFFF;
+            color: var(--slate);
+            font-family: var(--body);
+            font-size: 1rem;
+            line-height: 1.55;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Responsive Grid & Containers matching twstreamer */
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.25rem;
+            padding-right: 1.25rem;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-left: -0.75rem;
+            margin-right: -0.75rem;
+        }
+
+        [class*="col-"] {
+            position: relative;
+            width: 100%;
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+        }
+
+        .col-12 { flex: 0 0 100%; max-width: 100%; }
+        .col-md-4 { flex: 0 0 100%; max-width: 100%; }
+        .col-md-6 { flex: 0 0 100%; max-width: 100%; }
+        .col-lg-4 { flex: 0 0 100%; max-width: 100%; }
+        .col-lg-6 { flex: 0 0 100%; max-width: 100%; }
+        .col-lg-8 { flex: 0 0 100%; max-width: 100%; }
+
+        @media (min-width: 768px) {
+            .col-md-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+            .col-md-6 { flex: 0 0 50%; max-width: 50%; }
+        }
+
+        @media (min-width: 992px) {
+            .col-lg-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+            .col-lg-6 { flex: 0 0 50%; max-width: 50%; }
+            .col-lg-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+        }
+
+        .align-items-center { align-items: center; }
+        .justify-content-between { justify-content: space-between; }
+        .d-flex { display: flex; }
+
+        /* Typography */
+        h1, h2, h3, h4, .tw-h2, .tw-name, .tw-price {
+            font-family: var(--display);
+            font-weight: 600;
+            color: var(--ink);
+            letter-spacing: -0.01em;
+            line-height: 1.15;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+            color: var(--ink-dark);
+        }
+
+        @media (min-width: 768px) {
+            h1 { font-size: 3.25rem; }
+        }
+
+        .tw-h2 {
+            font-size: 1.953rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .tw-standfirst {
+            font-size: 1.125rem;
+            line-height: 1.5;
+            color: var(--slate);
+            margin-bottom: 1.25rem;
+        }
+
+        /* Top Announcement Bar */
+        .tw-announcement {
+            background: #06090e;
+            border-bottom: 1px solid var(--line-dark);
+            padding: 0.5rem 1rem;
+            font-size: 0.8125rem;
+            color: var(--muted-dark);
+            text-align: center;
+        }
+        .tw-announcement strong {
+            color: var(--teal);
+            font-weight: 600;
+        }
+        .tw-announcement a {
+            color: var(--ink-dark);
+            text-decoration: underline;
+            margin-left: 0.5rem;
+            font-weight: 500;
+        }
+        .tw-announcement a:hover {
+            color: var(--teal);
+        }
+
+        /* Navigation Header */
+        header#top {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: var(--nav-height);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .nav-brand img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+        }
+
+        .nav-brand-group {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .nav-brand-title {
+            font-family: var(--display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-brand-subtitle {
+            font-family: var(--body);
+            font-size: 0.68rem;
+            font-weight: 400;
+            color: var(--slate);
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-menu {
+            display: none;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        @media (min-width: 860px) {
+            .nav-menu { display: flex; }
+        }
+
+        .nav-link {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--slate);
+            text-decoration: none;
+            transition: color 120ms;
+        }
+
+        .nav-link:hover {
+            color: var(--teal-deep);
+        }
+
+        /* Mobile Navigation & Tab Bar */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tw-nav-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 0.35rem 0.55rem;
+            font-size: 1.15rem;
+            line-height: 1;
+            color: var(--ink);
+            cursor: pointer;
+            min-height: 36px;
+            min-width: 36px;
+            box-sizing: border-box;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+        .tw-nav-toggle:active {
+            background: var(--mist);
+        }
+
+        .tw-mob-tabbar {
+            display: none;
+            width: 100%;
+            background: #FFFFFF;
+            border-top: 1px solid var(--line);
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .tw-mob-tabbar-track {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            padding: 0.45rem 1rem;
+            scrollbar-width: none;
+            box-sizing: border-box;
+        }
+
+        .tw-mob-tabbar-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tw-mob-tab-item {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--slate);
+            background: var(--mist);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 0.32rem 0.75rem;
+            text-decoration: none;
+            flex-shrink: 0;
+            white-space: nowrap;
+            transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+        }
+
+        .tw-mob-tab-item:active, .tw-mob-tab-item:hover {
+            background: #E2E8F0;
+            color: var(--ink);
+        }
+
+        .tw-mob-tab-item.tw-mob-tab-accent {
+            background: rgba(45, 212, 191, 0.12);
+            border-color: rgba(45, 212, 191, 0.4);
+            color: var(--teal-deep);
+            font-weight: 600;
+        }
+
+        .tw-mobile-dropdown {
+            display: none;
+            background: #FFFFFF;
+            border-top: 1px solid var(--line);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .tw-mobile-dropdown.is-open {
+            display: block;
+        }
+
+        .tw-mobile-nav-list {
+            list-style: none;
+            padding: 0.5rem 0;
+            margin: 0;
+        }
+
+        .tw-mobile-nav-list li {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .tw-mobile-nav-list li:last-child {
+            border-bottom: none;
+        }
+
+        .tw-mobile-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.65rem 0.25rem;
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            transition: color 0.15s;
+        }
+
+        .tw-mobile-nav-link:active {
+            color: var(--teal-deep);
+        }
+
+        #trial-hub,
+        #tutorial-video,
+        #kemudahan,
+        #kompatibilitas,
+        #fitur,
+        #lisensi,
+        #kontak,
+        section[id] {
+            scroll-margin-top: 115px;
+        }
+
+        @media (max-width: 859px) {
+            .tw-nav-toggle {
+                display: inline-flex;
+            }
+            .tw-mob-tabbar {
+                display: block;
+            }
+            .tw-nav-desktop-only {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-brand img {
+                width: 32px;
+                height: 32px;
+            }
+            .nav-brand-title {
+                font-size: 1.15rem;
+            }
+            .nav-brand-subtitle {
+                font-size: 0.62rem;
+            }
+            .tw-hide-narrow {
+                display: none;
+            }
+            .tw-nav-btn {
+                padding: 0.35rem 0.6rem !important;
+                font-size: 0.775rem !important;
+                min-height: 34px !important;
+            }
+            .tw-nav-toggle {
+                padding: 0.3rem 0.5rem !important;
+                min-height: 34px !important;
+                min-width: 34px !important;
+            }
+        }
+
+        @media (min-width: 860px) {
+            .tw-nav-toggle,
+            .tw-mob-tabbar,
+            .tw-mobile-dropdown {
+                display: none !important;
+            }
+            #trial-hub,
+            #tutorial-video,
+            #kemudahan,
+            #kompatibilitas,
+            #fitur,
+            #lisensi,
+            #kontak,
+            section[id] {
+                scroll-margin-top: 80px;
+            }
+        }
+
+        /* Buttons matching twstreamer.app */
+        .tw-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            align-items: center;
+        }
+
+        .tw-btn, .tw-btn-2, .tw-btn-wa, .tw-btn-tw {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--body);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            line-height: 1.2;
+            padding: 0.75rem 1.25rem;
+            min-height: 44px;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            text-decoration: none;
+            transition: background-color 120ms, border-color 120ms, color 120ms;
+            cursor: pointer;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .tw-btn-lg {
+            font-size: 1rem;
+            padding: 0.875rem 1.75rem;
+            min-height: 50px;
+        }
+
+        .tw-btn {
+            background: var(--teal) !important;
+            border-color: var(--teal) !important;
+            color: var(--ink) !important;
+        }
+
+        .tw-btn:hover {
+            background: var(--teal-hover) !important;
+            border-color: var(--teal-hover) !important;
+            color: var(--ink) !important;
+        }
+
+        .tw-btn:active {
+            background: var(--teal-down) !important;
+            border-color: var(--teal-down) !important;
+        }
+
+        .tw-btn-2 {
+            background: transparent !important;
+            border-color: var(--ink) !important;
+            color: var(--ink) !important;
+        }
+
+        .tw-btn-2:hover {
+            background: var(--line) !important;
+            color: var(--ink) !important;
+        }
+
+        .tw-band .tw-btn-2 {
+            border-color: var(--ink-dark) !important;
+            color: var(--ink-dark) !important;
+        }
+
+        .tw-band .tw-btn-2:hover {
+            background: var(--fill-dark) !important;
+            color: var(--ink-dark) !important;
+        }
+
+        .tw-btn-wa {
+            background: #25D366 !important;
+            border-color: #25D366 !important;
+            color: #FFFFFF !important;
+        }
+
+        .tw-btn-wa:hover {
+            background: #20BA5A !important;
+            border-color: #20BA5A !important;
+        }
+
+        .tw-btn-tw {
+            background: #FEF3C7 !important;
+            border-color: #D97706 !important;
+            color: #78350F !important;
+            font-weight: 600;
+        }
+
+        .tw-btn-tw:hover {
+            background: #FDE68A !important;
+            border-color: #B45309 !important;
+            color: #451A03 !important;
+        }
+
+        .tw-band .tw-btn-tw {
+            background: #F59E0B !important;
+            border-color: #F59E0B !important;
+            color: #0A0E16 !important;
+        }
+
+        .tw-band .tw-btn-tw:hover {
+            background: #FBBF24 !important;
+            border-color: #FBBF24 !important;
+            color: #0A0E16 !important;
+        }
+
+        /* Chips / Badges */
+        .tw-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.5rem 0 0.75rem;
+        }
+
+        .tw-chip, .tw-chip-solid {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            line-height: 1.4;
+            padding: 0.15rem 0.5rem;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            color: var(--slate);
+        }
+
+        .tw-chip-solid {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--mist);
+        }
+
+        .tw-band .tw-chip {
+            border-color: var(--line-dark);
+            color: var(--muted-dark);
+        }
+
+        .tw-band .tw-chip-solid {
+            background: rgba(45, 212, 191, 0.15);
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+
+        /* Dark Hero Band */
+        .tw-band {
+            background: var(--ink);
+            color: var(--muted-dark);
+            padding: 4rem 0;
+        }
+
+        .tw-hero {
+            padding-top: 3.5rem;
+            padding-bottom: 4.5rem;
+        }
+
+        .tw-hero .tw-standfirst {
+            color: var(--muted-dark);
+            font-size: 1.25rem;
+            line-height: 1.45;
+            max-width: 62ch;
+        }
+
+        @media (max-width: 767px) {
+            .tw-side {
+                padding: 2.75rem 0 !important;
+            }
+            .tw-side-head {
+                margin-bottom: 1.5rem !important;
+                padding-right: 0 !important;
+            }
+            .tw-h2 {
+                font-size: 1.55rem !important;
+            }
+            .tw-hero {
+                padding: 2.5rem 0 3rem !important;
+            }
+            .tw-hero h1 {
+                font-size: 1.85rem !important;
+                line-height: 1.18 !important;
+            }
+            .tw-hero .tw-standfirst {
+                font-size: 0.95rem !important;
+                line-height: 1.45 !important;
+            }
+            /* All Buttons Normalization on Mobile */
+            .tw-btns {
+                display: flex !important;
+                flex-direction: column !important;
+                width: 100% !important;
+                gap: 0.55rem !important;
+                align-items: stretch !important;
+            }
+            .tw-btns a,
+            .tw-btns button {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+                justify-content: center !important;
+                text-align: center !important;
+            }
+            .tw-btn, .tw-btn-2, .tw-btn-wa, .tw-btn-tw {
+                font-size: 0.875rem !important;
+                padding: 0.55rem 0.95rem !important;
+                min-height: 40px !important;
+                white-space: normal !important;
+                word-break: break-word !important;
+                text-align: center !important;
+                box-sizing: border-box !important;
+                max-width: 100% !important;
+            }
+            .tw-btn-lg {
+                font-size: 0.875rem !important;
+                padding: 0.6rem 1rem !important;
+                min-height: 42px !important;
+            }
+            .tw-close .tw-btns {
+                max-width: 320px !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+            .tw-license-btn-wrap {
+                width: 100% !important;
+            }
+            .tw-license-btn-wrap a {
+                width: 100% !important;
+                min-height: 40px !important;
+                padding: 0.55rem 0.95rem !important;
+                font-size: 0.875rem !important;
+                box-sizing: border-box !important;
+            }
+            .tw-info-callout {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                text-align: center !important;
+                padding: 1rem !important;
+            }
+            .tw-info-callout a {
+                width: 100% !important;
+                justify-content: center !important;
+            }
+            .tw-btns-inline {
+                width: 100% !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 0.5rem !important;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-brand {
+                gap: 0.5rem;
+            }
+            .nav-brand img {
+                width: 32px;
+                height: 32px;
+            }
+            .nav-brand-title {
+                font-size: 1.125rem;
+            }
+            .nav-brand-subtitle {
+                font-size: 0.625rem;
+                line-height: 1.15;
+            }
+            .nav-wrapper .tw-btn {
+                padding: 0.4rem 0.65rem !important;
+                font-size: 0.75rem !important;
+                min-height: 32px !important;
+            }
+        }
+
+        /* Side-by-Side Section Layout (.tw-side) */
+        .tw-side {
+            padding: 4.5rem 0;
+            background: #FFFFFF;
+            border-top: 1px solid var(--line);
+        }
+
+        .tw-side.tw-side-alt {
+            background: var(--mist);
+        }
+
+        #faq {
+            padding-bottom: 6.5rem;
+        }
+
+        @media (max-width: 767px) {
+            #faq {
+                padding-bottom: 4.75rem !important;
+            }
+        }
+
+        .tw-side-head {
+            margin-bottom: 2rem;
+            padding-right: 2rem;
+        }
+
+        @media (min-width: 992px) {
+            .tw-side-head {
+                margin-bottom: 0;
+            }
+        }
+
+        .tw-side-head .tw-standfirst {
+            font-size: 1.0625rem;
+        }
+
+        /* Product & Feature Rows (.tw-rows & .tw-row) */
+        .tw-rows {
+            border-top: 1px solid var(--line);
+        }
+
+        .tw-row {
+            display: grid;
+            grid-template-columns: 76px 1fr;
+            gap: 1rem;
+            padding: 1.35rem 0;
+            border-bottom: 1px solid var(--line);
+            align-items: start;
+        }
+
+        @media (min-width: 768px) {
+            .tw-row {
+                grid-template-columns: 110px 1fr 220px;
+                gap: 1.5rem;
+                padding: 1.5rem 0;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .tw-row .tw-buy {
+                grid-column: 1 / -1;
+                width: 100%;
+                margin-top: 0.25rem;
+            }
+            .tw-row .tw-buy .tw-price {
+                display: none;
+            }
+            .tw-row .tw-buy a,
+            .tw-row .tw-buy button {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                text-align: center;
+            }
+            .tw-row-plain {
+                grid-template-columns: 1fr !important;
+                gap: 0.75rem !important;
+            }
+            .tw-row-plain .tw-buy {
+                grid-column: 1 / -1;
+                width: 100%;
+            }
+        }
+
+        .tw-row-plain {
+            grid-template-columns: 1fr auto;
+        }
+
+        .tw-tile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 76px;
+            height: 76px;
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 768px) {
+            .tw-tile {
+                width: 110px;
+                height: 110px;
+            }
+        }
+
+        .tw-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .tw-name {
+            font-family: var(--display);
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--ink);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .tw-one {
+            color: var(--slate);
+            font-size: 0.9375rem;
+            margin: 0.25rem 0 0.5rem;
+            line-height: 1.45;
+        }
+
+        .tw-buy {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5rem;
+            grid-column: 2;
+        }
+
+        @media (min-width: 768px) {
+            .tw-buy {
+                grid-column: auto;
+                align-items: flex-end;
+            }
+        }
+
+        .tw-price {
+            font-family: var(--display);
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--ink);
+            white-space: nowrap;
+        }
+
+        /* Ordered Steps (.tw-steps) */
+        .tw-steps {
+            list-style: none;
+            counter-reset: tw;
+            margin: 0;
+            padding: 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .tw-steps li {
+            counter-increment: tw;
+            display: grid;
+            grid-template-columns: 2.5rem 1fr;
+            gap: 1.25rem;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--line);
+            color: var(--ink);
+            align-items: baseline;
+        }
+
+        .tw-steps li::before {
+            content: counter(tw);
+            font-family: var(--display);
+            font-weight: 600;
+            font-size: 1.75rem;
+            color: var(--teal-deep);
+            line-height: 1;
+        }
+
+        .tw-step-title {
+            font-family: var(--display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 0.25rem;
+        }
+
+        .tw-step-desc {
+            font-size: 0.9375rem;
+            color: var(--slate);
+            line-height: 1.45;
+        }
+
+        /* Comparison Table (.tw-vs) */
+        .tw-table-wrap {
+            width: 100%;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            margin: 1rem 0 0.5rem;
+            background: #FFFFFF;
+        }
+
+        .tw-table-hint {
+            display: none !important;
+        }
+
+        .tw-hide-mob {
+            display: inline;
+        }
+
+        .tw-vs {
+            width: 100%;
+            border-collapse: collapse;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tw-vs th, .tw-vs td {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--line);
+            vertical-align: middle;
+            font-size: 0.9375rem;
+        }
+
+        .tw-vs thead th {
+            font-family: var(--display);
+            font-weight: 600;
+            color: var(--ink);
+            font-size: 1.05rem;
+            background: #FFFFFF;
+        }
+
+        .tw-vs tbody th {
+            font-weight: 500;
+            color: var(--slate);
+        }
+
+        .tw-vs .tw-vs-us {
+            background: rgba(45, 212, 191, 0.08);
+            color: var(--teal-deep);
+            font-weight: 600;
+        }
+
+        .tw-vs thead .tw-vs-us {
+            border-top: 2px solid var(--teal-deep);
+        }
+
+        @media (max-width: 767px) {
+            .tw-hide-mob {
+                display: none !important;
+            }
+            .tw-table-wrap {
+                overflow: hidden !important;
+                overflow-x: hidden !important;
+                margin: 0.75rem 0 0.5rem !important;
+            }
+            .tw-table-wrap .tw-vs {
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                table-layout: fixed !important;
+                margin: 0 !important;
+            }
+            .tw-vs th, .tw-vs td {
+                padding: 0.45rem 0.35rem !important;
+                font-size: 0.75rem !important;
+                line-height: 1.3 !important;
+                word-break: break-word !important;
+            }
+            .tw-vs thead th {
+                font-size: 0.8125rem !important;
+                padding: 0.5rem 0.35rem !important;
+            }
+            .tw-vs th:first-child, .tw-vs td:first-child {
+                width: 52% !important;
+                padding-left: 0.5rem !important;
+                text-align: left !important;
+            }
+            .tw-vs th:nth-child(2), .tw-vs td:nth-child(2) {
+                width: 24% !important;
+                text-align: center !important;
+            }
+            .tw-vs th:nth-child(3), .tw-vs td:nth-child(3) {
+                width: 24% !important;
+                text-align: center !important;
+                padding-right: 0.5rem !important;
+            }
+        }
+
+        /* Lists */
+        .tw-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .tw-list li {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--line);
+            color: var(--slate);
+            font-size: 0.9375rem;
+        }
+
+        .tw-list li:last-child {
+            border-bottom: 0;
+        }
+
+        .tw-icon-check {
+            flex: 0 0 18px;
+            color: var(--teal-deep);
+            font-weight: bold;
+        }
+
+        /* Interactive Tabs for Features */
+        .tw-tabs-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tw-tab-btn {
+            font-family: var(--body);
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 0.55rem 0.85rem;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: #FFFFFF;
+            color: var(--slate);
+            cursor: pointer;
+            transition: all 120ms ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .tw-tab-btn:hover {
+            border-color: var(--ink);
+            color: var(--ink);
+        }
+
+        .tw-tab-btn.active {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        @media (max-width: 767px) {
+            .tw-tabs-nav {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 0.35rem !important;
+                width: 100% !important;
+                overflow: visible !important;
+                margin-top: 0.75rem !important;
+                margin-bottom: 1.25rem !important;
+            }
+            .tw-tab-btn {
+                width: 100% !important;
+                padding: 0.55rem 0.85rem !important;
+                font-size: 0.8125rem !important;
+                border-radius: 8px !important;
+                text-align: left !important;
+                justify-content: flex-start !important;
+                white-space: normal !important;
+                flex-shrink: 0 !important;
+            }
+        }
+
+        .tw-feature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .tw-feature-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.85rem;
+            }
+        }
+
+        .tw-feature-card {
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 0.85rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .tw-feature-card:hover {
+            border-color: var(--teal-deep);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .tw-side-alt .tw-feature-card {
+            background: #FFFFFF;
+        }
+
+        .tw-feature-art {
+            width: 48px;
+            height: 48px;
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            padding: 0;
+            margin: 0;
+        }
+
+        .tw-feature-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .tw-feature-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .tw-feature-card h3 {
+            font-family: var(--display);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0 0 0.2rem;
+            line-height: 1.25;
+        }
+
+        .tw-feature-card p {
+            font-size: 0.8125rem;
+            color: var(--slate);
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        /* License Cards Grid (.tw-license-grid) */
+        .tw-license-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .tw-license-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .tw-license-card {
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .tw-license-card:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .tw-license-card-pro {
+            border: 2px solid var(--teal-deep);
+        }
+
+        .tw-license-badge {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            background: var(--mist);
+            color: var(--slate);
+            border: 1px solid var(--line);
+        }
+
+        .tw-license-card-pro .tw-license-badge {
+            background: rgba(45, 212, 191, 0.15);
+            color: var(--teal-deep);
+            border-color: rgba(45, 212, 191, 0.4);
+        }
+
+        @media (max-width: 576px) {
+            .tw-license-badge {
+                position: static;
+                align-self: flex-start;
+                margin-bottom: 0.75rem;
+                display: inline-block;
+            }
+            .tw-license-card {
+                padding: 1.25rem 1rem;
+            }
+            .tw-license-title {
+                font-size: 1.2rem;
+            }
+        }
+
+        .tw-license-header {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .tw-license-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .tw-license-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .tw-license-title {
+            font-family: var(--display);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.15;
+            margin: 0;
+        }
+
+        .tw-license-subtitle {
+            font-size: 0.8125rem;
+            color: var(--slate);
+            margin: 0.15rem 0 0;
+        }
+
+        .tw-license-desc {
+            font-size: 0.875rem;
+            color: var(--slate);
+            line-height: 1.45;
+            margin-bottom: 1rem;
+            min-height: 2.6em;
+        }
+
+        .tw-license-card-pro .tw-license-desc {
+            color: var(--teal-deep);
+            font-weight: 500;
+        }
+
+        .tw-license-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .tw-license-list li {
+            font-size: 0.8125rem;
+            color: var(--ink);
+            line-height: 1.4;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.45rem;
+        }
+
+        .tw-license-list li::before {
+            content: "•";
+            color: var(--teal-deep);
+            font-weight: bold;
+            font-size: 1rem;
+            line-height: 1.1;
+        }
+
+        .tw-license-btn-wrap {
+            margin-top: auto;
+        }
+
+        .tw-license-btn-wrap a {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* End Band */
+        .tw-band-end {
+            padding: 4.5rem 0;
+            text-align: center;
+        }
+
+        .tw-close .tw-h2 {
+            font-size: 2.25rem;
+            color: var(--ink-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .tw-close p {
+            max-width: 60ch;
+            margin: 0 auto 1.5rem;
+            color: var(--muted-dark);
+            font-size: 1.125rem;
+        }
+
+        .tw-close .tw-btns {
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer.tw-band {
+            padding: 3.5rem 0 2rem;
+            border-top: 1px solid var(--line-dark);
+        }
+
+        footer .tw-h2 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ink-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        footer .tw-list li {
+            border-bottom: 0;
+            padding: 0.25rem 0;
+            color: var(--muted-dark);
+            font-size: 0.875rem;
+        }
+
+        footer a {
+            color: var(--muted-dark);
+            text-decoration: none;
+            transition: color 120ms;
+        }
+
+        footer a:hover {
+            color: var(--teal);
+            text-decoration: underline;
+        }
+
+        .tw-foot-legal {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--line-dark);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.8125rem;
+            color: var(--muted-dark);
+        }
+
+        /* Hero Sublinks (Restraint CTA Pattern) */
+        .tw-hero-sublinks {
+            margin-top: 1.15rem;
+            font-size: 0.875rem;
+            color: var(--muted-dark);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tw-hero-link {
+            color: var(--teal);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s ease, text-decoration 0.15s ease;
+        }
+
+        .tw-hero-link:hover {
+            color: var(--teal-hover);
+            text-decoration: underline;
+        }
+
+        .tw-hero-link-sep {
+            color: rgba(232, 238, 244, 0.3);
+            font-size: 0.75rem;
+        }
+
+        /* ==========================================================================
+           UNIFIED DESIGN SYSTEM (100% Consistent across index, lisensi & tanya-jawab)
+           ========================================================================== */
+
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
+        /* Unified Brand Lockup & Nav Links */
+        .nav-brand img {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+        }
+
+        .nav-brand-title {
+            font-size: 1.3rem;
+            line-height: 1.1;
+        }
+
+        .nav-brand-subtitle {
+            font-size: 0.68rem;
+            line-height: 1.2;
+        }
+
+        .nav-wrapper {
+            gap: 1rem;
+        }
+
+        .nav-menu {
+            gap: 0.3rem;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            height: 36px;
+            padding: 0 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            line-height: 1;
+            color: var(--slate);
+            border-radius: 8px;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--ink);
+            background: var(--mist);
+        }
+
+        .nav-link.active {
+            color: var(--teal-deep);
+            background: rgba(45, 212, 191, 0.12);
+            font-weight: 600;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Unified 3-Tier Button Scale */
+        .tw-btn, .tw-btn-2, .tw-btn-wa, .tw-btn-tw {
+            border-radius: 8px;
+            font-family: var(--body);
+            font-weight: 600;
+            font-size: 0.875rem;
+            line-height: 1.25;
+            letter-spacing: 0;
+            min-height: 42px;
+            padding: 0.55rem 1.15rem;
+            border-width: 1.5px !important;
+            box-shadow: 0 1px 2px rgba(10, 14, 22, 0.06);
+        }
+
+        .tw-btn-lg {
+            min-height: 48px;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.9375rem;
+        }
+
+        .tw-nav-btn {
+            height: 36px !important;
+            min-height: 36px !important;
+            padding: 0 0.95rem !important;
+            font-family: var(--body) !important;
+            font-size: 0.8125rem !important;
+            font-weight: 600 !important;
+            line-height: 1 !important;
+            border-radius: 999px !important;
+            border-width: 1.5px !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+            box-sizing: border-box;
+        }
+
+        .tw-btn {
+            border-color: #0F766E !important;
+        }
+
+        .tw-btn-2 {
+            background: #FFFFFF !important;
+            border-color: #94A3B8 !important;
+            color: var(--ink) !important;
+        }
+
+        .tw-btn-2:hover {
+            background: #F1F5F9 !important;
+            border-color: var(--ink) !important;
+        }
+
+        .tw-band .tw-btn-2 {
+            background: transparent !important;
+            border-color: var(--ink-dark) !important;
+            color: var(--ink-dark) !important;
+        }
+
+        .tw-band .tw-btn-2:hover {
+            background: var(--fill-dark) !important;
+            border-color: #FFFFFF !important;
+        }
+
+        /* Unified Navbar Breakpoint (991px) & Crisp Single-Row Mobile Header */
+        html {
+            scroll-padding-top: 80px;
+        }
+
+        section[id] {
+            scroll-margin-top: 80px;
+        }
+
+        @media (max-width: 991px) {
+            .nav-menu {
+                display: none !important;
+            }
+            .tw-nav-toggle {
+                display: inline-flex !important;
+            }
+            .tw-nav-desktop-only {
+                display: none !important;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .nav-menu {
+                display: flex !important;
+            }
+            .tw-nav-toggle,
+            .tw-mobile-dropdown {
+                display: none !important;
+            }
+        }
+
+        .tw-nav-toggle {
+            border: 1.5px solid #94A3B8 !important;
+            border-radius: 8px !important;
+            width: 38px !important;
+            height: 38px !important;
+            min-width: 38px !important;
+            min-height: 38px !important;
+            padding: 0 !important;
+            background: #FFFFFF !important;
+            color: var(--ink) !important;
+        }
+
+        .tw-mob-tabbar {
+            display: none !important;
+        }
+
+        .tw-mobile-nav-link {
+            padding: 0.72rem 0.4rem;
+            font-size: 0.9375rem;
+            border-radius: 6px;
+        }
+
+        /* Unified Pill Tabs (Fitur Unggulan matching Forum/Admin/Profil) */
+        .tw-tabs-nav .tw-tab-btn {
+            min-height: 38px;
+            padding: 0.45rem 0.95rem !important;
+            font-size: 0.8125rem !important;
+            border-radius: 999px !important;
+            border: 1.5px solid #94A3B8 !important;
+            background: #FFFFFF !important;
+            color: #334155 !important;
+            font-weight: 600;
+            box-shadow: 0 1px 2px rgba(10, 14, 22, 0.04);
+        }
+
+        .tw-tabs-nav .tw-tab-btn:hover {
+            border-color: var(--ink) !important;
+            color: var(--ink) !important;
+            background: #F1F5F9 !important;
+        }
+
+        .tw-tabs-nav .tw-tab-btn.active {
+            background: var(--ink) !important;
+            border-color: var(--ink) !important;
+            color: #FFFFFF !important;
+        }
+
+        /* Unified Card Radii, Chips & Footer */
+        .tw-feature-card,
+        #faq details,
+        #kompatibilitas .tw-side-body > div > div,
+        #lisensi .tw-side-body > div,
+        #faq .tw-side-body > div:last-child,
+        #kontak .tw-side-body > div:last-child {
+            border-radius: 12px !important;
+            border-color: #CBD5E1 !important;
+        }
+
+        .tw-chip, .tw-chip-solid {
+            border-radius: 999px;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.7rem;
+            line-height: 1.3;
+        }
+
+        footer.tw-band {
+            padding: 3.5rem 0 2rem;
+            border-top: 1px solid var(--line-dark);
+        }
+
+        footer .tw-h2 {
+            font-family: var(--display);
+            font-size: 1.0625rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 0.75rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-brand img {
+                width: 34px;
+                height: 34px;
+            }
+            .nav-brand-title {
+                font-size: 1.15rem;
+            }
+            .nav-brand-subtitle {
+                font-size: 0.625rem;
+                line-height: 1.15;
+            }
+            .tw-btn-lg {
+                min-height: 44px !important;
+                padding: 0.65rem 1.15rem !important;
+                font-size: 0.875rem !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-brand img {
+                width: 32px;
+                height: 32px;
+            }
+            .nav-brand-title {
+                font-size: 1.125rem;
+            }
+            .nav-brand-subtitle {
+                font-size: 0.625rem;
+                line-height: 1.15;
+            }
+        }
+
+        /* Hero Login Button, Logged-In Quick Choices & Dialog */
+        .tw-hero-login-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: rgba(45, 212, 191, 0.14);
+            border: 1px solid rgba(45, 212, 191, 0.45);
+            color: var(--teal);
+            font-family: var(--body);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            line-height: 1.2;
+            padding: 0.3rem 0.72rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        .tw-hero-login-btn:hover {
+            background: rgba(45, 212, 191, 0.24);
+            border-color: var(--teal);
+            color: #FFFFFF;
+        }
+
+        html.wan-hero-logged-in #hero-cta-forum {
+            display: none !important;
+        }
+        .tw-hero-session-bar {
+            display: none;
+            margin-top: 0.9rem;
+            padding: 0.85rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(45, 212, 191, 0.32);
+            border-radius: 12px;
+        }
+        .tw-hero-session-bar.is-visible {
+            display: block;
+        }
+        .tw-hero-session-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.65rem;
+            font-size: 0.8125rem;
+            color: var(--ink-dark);
+        }
+        .tw-hero-session-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+        .tw-hero-session-actions .tw-btn,
+        .tw-hero-session-actions .tw-btn-2 {
+            min-height: 38px;
+            padding: 0.45rem 0.95rem;
+            font-size: 0.8125rem;
+            border-radius: 8px;
+        }
+
+        dialog#hero-auth-dialog {
+            margin: auto;
+            padding: 0;
+            background: #FFFFFF;
+            color: var(--ink);
+            border: 1px solid #CBD5E1;
+            border-radius: 14px;
+            max-width: 440px;
+            width: calc(100% - 1.5rem);
+            box-shadow: 0 20px 45px rgba(10, 14, 22, 0.35);
+        }
+        dialog#hero-auth-dialog[open] {
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100dvh - 2rem);
+        }
+        dialog#hero-auth-dialog:modal {
+            overscroll-behavior: contain;
+        }
+        dialog#hero-auth-dialog::backdrop {
+            background: rgba(10, 14, 22, 0.72);
+            backdrop-filter: blur(6px);
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+        .tw-dlg-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .tw-dlg-head h1 {
+            font-family: var(--display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 0;
+            line-height: 1.2;
+        }
+        .tw-dlg-close {
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            color: var(--ink);
+            border-radius: 8px;
+            min-width: 34px;
+            min-height: 34px;
+            padding: 0 0.55rem;
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+        .tw-dlg-body {
+            padding: 1.15rem 1.25rem 1.25rem;
+            overflow-y: auto;
+        }
+        .tw-dlg-field {
+            margin-bottom: 0.9rem;
+        }
+        .tw-dlg-label {
+            display: block;
+            font-family: var(--display);
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.3rem;
+        }
+        .tw-dlg-input {
+            width: 100%;
+            font: inherit;
+            font-size: max(1rem, 0.9rem);
+            color: var(--ink);
+            background: #FFFFFF;
+            border: 1.5px solid #94A3B8;
+            border-radius: 8px;
+            padding: 0.55rem 0.8rem;
+            min-height: 42px;
+        }
+        .tw-dlg-input:focus {
+            outline: none;
+            border-color: var(--teal-deep);
+            box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+        }
+        .tw-dlg-pw-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .tw-dlg-pw-toggle {
+            position: absolute;
+            right: 0.45rem;
+            background: #F3F5F8;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            color: var(--ink);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.28rem 0.55rem;
+            min-height: 30px;
+            cursor: pointer;
+        }
+        .tw-dlg-alert {
+            display: none;
+            padding: 0.65rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            margin-bottom: 0.9rem;
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #991B1B;
+        }
+        .tw-dlg-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            padding: 4px;
+            background: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            margin-bottom: 0.95rem;
+        }
+        .tw-dlg-tab {
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--slate);
+            font-family: var(--display);
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 0.45rem 0.65rem;
+            min-height: 36px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s, border-color 0.15s;
+        }
+        .tw-dlg-tab.is-active {
+            background: #FFFFFF;
+            color: var(--teal-deep);
+            border-color: #CBD5E1;
+            box-shadow: none;
+        }
+        .tw-dlg-hint {
+            font-size: 0.74rem;
+            color: var(--slate);
+            margin-top: 0.25rem;
+            line-height: 1.4;
+        }
+        .tw-dlg-choices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+            gap: 0.65rem;
+            margin: 1rem 0 0.85rem;
+        }
+        @media (max-width: 520px) {
+            .tw-hero-session-actions .tw-btn,
+            .tw-hero-session-actions .tw-btn-2 {
+                flex: 1 1 auto;
+            }
+        }
+
+        /* Add-on layout helpers matching index.html design tokens */
+        .tw-feature-art-photo {
+            aspect-ratio: 16 / 9;
+            padding: 0;
+            background: var(--ink);
+            border-bottom: 1px solid var(--line);
+            overflow: hidden;
+        }
+        .tw-feature-art-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .tw-compat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 0.875rem;
+            margin-bottom: 1.5rem;
+        }
+        .tw-compat-card {
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 1.1rem 1.15rem;
+        }
+        .tw-compat-card h3 {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 1.0625rem;
+            color: var(--ink);
+            margin-bottom: 0.35rem;
+        }
+        .tw-compat-card p {
+            font-size: 0.9rem;
+            color: var(--slate);
+            line-height: 1.5;
+            margin: 0;
+        }
+        .tw-callout-note {
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--teal-deep);
+            border-radius: 8px;
+            padding: 1rem 1.15rem;
+            font-size: 0.9rem;
+            color: var(--slate);
+            line-height: 1.55;
+        }
+        .tw-callout-warn {
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            border-left: 3px solid #D97706;
+            border-radius: 8px;
+            padding: 1rem 1.15rem;
+            font-size: 0.9rem;
+            color: #78350F;
+            line-height: 1.55;
+        }
+        .tw-qris-card {
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 1.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+        .tw-qris-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.75rem;
+            align-items: flex-start;
+        }
+        .tw-qris-box {
+            flex: 0 0 auto;
+            width: 240px;
+            max-width: 100%;
+            background: var(--mist);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 0.75rem;
+            text-align: center;
+        }
+        .tw-qris-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        .tw-qris-info {
+            flex: 1 1 280px;
+        }
+        .tw-doc-single {
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+        .tw-doc-single img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .tw-doc-caption {
+            padding: 0.9rem 1.25rem;
+            border-top: 1px solid var(--line);
+            font-family: var(--display);
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+        .tw-feature-icon-head {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 0.5rem;
+        }
+        .tw-feature-icon-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(15, 118, 110, 0.10);
+            color: var(--teal-deep);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .tw-faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+        .tw-faq-item {
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+            box-shadow: 0 1px 3px rgba(10, 14, 22, 0.03);
+        }
+        .tw-faq-item[open] {
+            border-color: var(--teal-hover);
+            background-color: #FAFBFD;
+        }
+        .tw-faq-summary {
+            padding: 1.1rem 1.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            list-style: none;
+            font-family: var(--display);
+            font-size: 1.0625rem;
+            font-weight: 600;
+            color: var(--ink);
+            user-select: none;
+        }
+        .tw-faq-summary::-webkit-details-marker {
+            display: none;
+        }
+        .tw-faq-chevron {
+            flex-shrink: 0;
+            color: var(--teal-deep);
+            transition: transform 0.2s ease;
+        }
+        .tw-faq-item[open] .tw-faq-chevron {
+            transform: rotate(180deg);
+        }
+        .tw-faq-answer {
+            padding: 0.85rem 1.25rem 1.25rem;
+            color: var(--slate);
+            font-size: 0.9375rem;
+            line-height: 1.65;
+            border-top: 1px solid var(--line);
+        }
+        @media (max-width: 576px) {
+            .tw-qris-box {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+
+    </style>
+
+</head>
+<body id="wrapwrap">
+    <a href="#wrap" class="visually-hidden skip-link" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Lewati ke konten utama</a>
+
+    <!-- Main Navigation Bar -->
+    <header id="top" role="banner">
+        <div class="container">
+            <nav class="nav-wrapper" aria-label="Navigasi Utama">
+                <a href="wandronemapper.html" class="nav-brand" aria-current="page">
+                    <img src="images/mapper-icon.png" alt="WanDrone Mapper Icon" width="44" height="44" style="border-radius: 8px;"/>
+                    <div class="nav-brand-group">
+                        <div class="nav-brand-title">WanDrone Mapper</div>
+                        <div class="nav-brand-subtitle">Pemetaan Foto Udara<br/>&amp; Fotogrametri</div>
+                    </div>
+                </a>
+
+                <ul class="nav-menu" role="menubar">
+                    <li role="none"><a role="menuitem" href="#alur-kerja" class="nav-link">Alur Kerja</a></li>
+                    <li role="none"><a role="menuitem" href="#kompatibilitas" class="nav-link">Perangkat</a></li>
+                    <li role="none"><a role="menuitem" href="#fitur" class="nav-link">Fitur</a></li>
+                    <li role="none"><a role="menuitem" href="#lisensi" class="nav-link">Lisensi</a></li>
+                    <li role="none"><a role="menuitem" href="#kontak" class="nav-link">Kontak</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="streamer.html" class="tw-btn-2 tw-nav-btn tw-nav-desktop-only">
+                        Buka Streamer
+                    </a>
+                    <a href="#download" class="tw-btn tw-nav-btn tw-nav-desktop-only">
+                        Download &darr;
+                    </a>
+                    <button id="tw-nav-toggle" class="tw-nav-toggle" aria-label="Buka Menu" aria-expanded="false" aria-controls="tw-mobile-dropdown" onclick="toggleMobileNav()">
+                        <svg id="tw-nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="tw-mobile-dropdown" class="tw-mobile-dropdown">
+            <div class="container">
+                <ul class="tw-mobile-nav-list">
+                    <li><a href="#download" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link" style="color: var(--teal-deep); font-weight: 700;"><span>Download &amp; Tautan Cepat</span></a></li>
+                    <li><a href="streamer.html" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link" style="color: var(--teal-deep); font-weight: 700;"><span>Buka Streamer</span></a></li>
+                    <li><a href="#alur-kerja" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link"><span>Alur Kerja</span></a></li>
+                    <li><a href="#kompatibilitas" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link"><span>Perangkat</span></a></li>
+                    <li><a href="#dokumentasi" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link"><span>Dokumentasi Antarmuka</span></a></li>
+                    <li><a href="#fitur" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link"><span>Fitur Utama</span></a></li>
+                    <li><a href="#lisensi" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link"><span>Aktivasi Lisensi</span></a></li>
+                    <li><a href="#faq" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link"><span>FAQ</span></a></li>
+                    <li><a href="#kontak" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link"><span>Kontak</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main id="wrap">
+
+        <!-- HERO SECTION -->
+        <section class="tw-band tw-hero" id="hero">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <p style="font-family: var(--mono); font-size: 0.8125rem; font-weight: 600; color: var(--teal); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.65rem;">
+                            Pemetaan Foto Udara &amp; Fotogrametri
+                        </p>
+                        <h1>WanDrone Mapper</h1>
+
+                        <p class="tw-standfirst">
+                            WanDrone Mapper adalah aplikasi pemetaan otomatis interaktif (Grid Zigzag) untuk drone DJI. Dirancang agar pemetaan fotogrametri lebih efisien dengan antarmuka modern dan terintegrasi langsung dengan DJI ekspor KML/KMZ. Rute terbang langsung disuntikkan ke remote via kabel data USB (Direct Inject) tanpa repot cabut-pasang kartu MicroSD.
+                        </p>
+
+                        <div class="tw-btns" style="margin-top: 1.5rem;">
+                            <a href="https://drive.google.com/drive/folders/1MpFWuaMfdDhjKibRTuBrYZ_IxJhWbBf4?usp=sharing" target="_blank" rel="noopener" class="tw-btn tw-btn-lg">Download</a>
+                            <a href="https://www.youtube.com/@wandrone.streamer" target="_blank" rel="noopener" class="tw-btn-2 tw-btn-lg">Tutorial</a>
+                        </div>
+
+                        <div class="tw-hero-sublinks">
+                            <span>*Jika tidak ada lisensi, aplikasi dapat dicoba dengan masa trial 7 hari.</span>
+                            <span class="tw-hero-link-sep">&bull;</span>
+                            <a href="#lisensi" class="tw-hero-link">Lisensi</a>
+                            <span class="tw-hero-link-sep">&bull;</span>
+                            <a href="https://chat.whatsapp.com/HV7g3mxz7kICZTxvIHMhXP" target="_blank" rel="noopener" class="tw-hero-link">Grup WA</a>
+                            <span class="tw-hero-link-sep">&bull;</span>
+                            <a href="https://forms.gle/ZGvHZ9Ds3ebn1jbD9" target="_blank" rel="noopener" class="tw-hero-link">Lapor Bug</a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6" style="margin-top: 2rem; display: flex; align-items: center; justify-content: center;">
+                        <img src="images/mapper-grid-planning.png" alt="Tampilan Grid Planning WanDrone Mapper" width="1600" height="900" fetchpriority="high" style="width: 100%; max-width: 540px; height: auto; display: block; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 30px rgba(45, 212, 191, 0.2)); border-radius: 8px; border: 1px solid rgba(232, 238, 244, 0.14);" loading="eager"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: DOWNLOAD & TAUTAN RESMI (tw-side) -->
+        <section class="tw-side" id="download">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Unduh &amp; Tautan Resmi</h2>
+                        <p class="tw-standfirst">
+                            *Jika tidak ada lisensi, aplikasi dapat dicoba dengan masa trial 7 hari.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8 tw-side-body">
+                        <div class="tw-rows">
+                            <div class="tw-row">
+                                <div class="tw-tile">
+                                    <img src="images/mapper-icon.png" alt="Download WanDrone Mapper" width="64" height="64" style="width: 64px; height: 64px; object-fit: contain; border-radius: 14px;"/>
+                                </div>
+                                <div>
+                                    <a class="tw-name" href="https://drive.google.com/drive/folders/1MpFWuaMfdDhjKibRTuBrYZ_IxJhWbBf4?usp=sharing" target="_blank" rel="noopener">Download</a>
+                                    <p class="tw-one">Unduh installer resmi WanDrone Mapper melalui Google Drive dan coba gratis selama masa trial 7 hari.</p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://drive.google.com/drive/folders/1MpFWuaMfdDhjKibRTuBrYZ_IxJhWbBf4?usp=sharing" class="tw-btn" target="_blank" rel="noopener">Download</a>
+                                </div>
+                            </div>
+
+                            <div class="tw-row">
+                                <div class="tw-tile">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#DC2626" aria-hidden="true"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                                </div>
+                                <div>
+                                    <a class="tw-name" href="https://www.youtube.com/@wandrone.streamer" target="_blank" rel="noopener">Tutorial</a>
+                                    <p class="tw-one">Tonton panduan penggunaan dan tutorial lengkap di kanal YouTube resmi.</p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://www.youtube.com/@wandrone.streamer" class="tw-btn-2" target="_blank" rel="noopener">Tutorial</a>
+                                </div>
+                            </div>
+
+                            <div class="tw-row">
+                                <div class="tw-tile" style="color: var(--teal-deep);">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+                                </div>
+                                <div>
+                                    <a class="tw-name" href="https://docs.google.com/forms/d/e/1FAIpQLSfZ5IepUk44Ks66EMdWurfSzLA9iEO2w_742SQTRO__p13Ydw/viewform?usp=sharing" target="_blank" rel="noopener">Lisensi</a>
+                                    <p class="tw-one">Ajukan aktivasi dan konfirmasi lisensi resmi WanDrone Mapper.</p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfZ5IepUk44Ks66EMdWurfSzLA9iEO2w_742SQTRO__p13Ydw/viewform?usp=sharing" class="tw-btn-2" target="_blank" rel="noopener">Lisensi</a>
+                                </div>
+                            </div>
+
+                            <div class="tw-row">
+                                <div class="tw-tile" style="color: #15803D;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                </div>
+                                <div>
+                                    <a class="tw-name" href="https://chat.whatsapp.com/HV7g3mxz7kICZTxvIHMhXP" target="_blank" rel="noopener">Grup WA</a>
+                                    <p class="tw-one">Bergabung dengan komunitas pengguna di Grup WhatsApp resmi WanDrone.</p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://chat.whatsapp.com/HV7g3mxz7kICZTxvIHMhXP" class="tw-btn-2" target="_blank" rel="noopener">Grup WA</a>
+                                </div>
+                            </div>
+
+                            <div class="tw-row">
+                                <div class="tw-tile" style="color: var(--slate);">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg>
+                                </div>
+                                <div>
+                                    <a class="tw-name" href="https://forms.gle/ZGvHZ9Ds3ebn1jbD9" target="_blank" rel="noopener">Lapor Bug</a>
+                                    <p class="tw-one">Kirim laporan bug atau masukan untuk pengembangan WanDrone Mapper.</p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://forms.gle/ZGvHZ9Ds3ebn1jbD9" class="tw-btn-2" target="_blank" rel="noopener">Lapor Bug</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ALUR KERJA PRAKTIS (tw-side tw-side-alt) -->
+        <section class="tw-side tw-side-alt" id="alur-kerja">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Alur Kerja Praktis WanDrone Mapper</h2>
+                        <p class="tw-standfirst">
+                            4 Langkah Sederhana
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8 tw-side-body">
+                        <ol class="tw-steps">
+                            <li>
+                                <div>
+                                    <div class="tw-step-title">Gambar Area di Peta</div>
+                                    <div class="tw-step-desc">
+                                        Klik titik-titik sudut pada peta satelit untuk menandai batas lahan proyek yang ingin dipetakan.
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <div class="tw-step-title">Atur Parameter</div>
+                                    <div class="tw-step-desc">
+                                        Tentukan tinggi terbang dan tumpang tindih foto. Durasi terbang, baterai, dan jumlah foto dihitung otomatis.
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <div class="tw-step-title">Bagi Misi Baterai</div>
+                                    <div class="tw-step-desc">
+                                        Untuk area luas, geser slider untuk memecah rute menjadi beberapa misi penerbangan agar aman dari habis baterai.
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <div class="tw-step-title">Kirim via Kabel USB</div>
+                                    <div class="tw-step-desc">
+                                        Sambungkan remote ke laptop via kabel USB data (MTP), klik Kirim/Inject, rute langsung muncul di DJI Fly!
+                                    </div>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: DUKUNGAN DRONE NATIVE WAYPOINT (tw-side) -->
+        <section class="tw-side" id="kompatibilitas">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Dukungan Penuh untuk Drone dengan Native Waypoint</h2>
+                        <p class="tw-standfirst">
+                            WanDrone Mapper dirancang untuk bekerja secara native dengan drone DJI yang sudah memiliki kapabilitas fitur Waypoint bawaan di dalam aplikasi DJI Fly. Aplikasi akan secara otomatis menyesuaikan bidang pandang (FOV) kamera berdasarkan pilihan perangkat Anda. Daftar drone yang didukung secara penuh meliputi:
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8 tw-side-body">
+                        <div class="tw-compat-grid">
+                            <div class="tw-compat-card">
+                                <h3>DJI Mini Series:</h3>
+                                <p>Mini 4 Pro, Mini 5 Pro</p>
+                            </div>
+                            <div class="tw-compat-card">
+                                <h3>DJI Air Series:</h3>
+                                <p>Air 3, Air 3S</p>
+                            </div>
+                            <div class="tw-compat-card">
+                                <h3>DJI Mavic 3 Series:</h3>
+                                <p>Mavic 3 Standard/Classic/Pro, Mavic 3 Enterprise (3E), Mavic 3 Thermal (3T), Mavic 3 Multispectral (3M)</p>
+                            </div>
+                            <div class="tw-compat-card">
+                                <h3>DJI Matrice &amp; Lainnya:</h3>
+                                <p>Matrice 30, Matrice 30T, DJI Lito X1</p>
+                            </div>
+                        </div>
+
+                        <div class="tw-callout-note">
+                            <strong>Remote Controller:</strong> Didukung pada DJI RC 2, DJI RC Pro, DJI Smart Controller, dan ponsel/tablet Android controller yang terhubung via kabel data USB (mode MTP).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: DOKUMENTASI ANTARMUKA (tw-side tw-side-alt) -->
+        <section class="tw-side tw-side-alt" id="dokumentasi">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Dokumentasi Antarmuka WanDrone Mapper</h2>
+                        <p class="tw-standfirst">
+                            Tampilan antarmuka perencanaan grid, FOV kamera, injeksi USB MTP, dan pembagian misi baterai.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8 tw-side-body">
+                        <div class="tw-feature-grid">
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-art tw-feature-art-photo">
+                                    <img src="images/mapper-grid-planning.png" alt="Tampilan Grid Planning WanDrone Mapper" width="1600" height="900" loading="lazy"/>
+                                </div>
+                                <div class="tw-feature-body">
+                                    <h3>Tampilan Grid Planning WanDrone Mapper</h3>
+                                </div>
+                            </div>
+
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-art tw-feature-art-photo">
+                                    <img src="images/mapper-camera-fov.png" alt="Tampilan Camera FOV WanDrone Mapper" width="1600" height="900" loading="lazy"/>
+                                </div>
+                                <div class="tw-feature-body">
+                                    <h3>Tampilan Camera FOV WanDrone Mapper</h3>
+                                </div>
+                            </div>
+
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-art tw-feature-art-photo">
+                                    <img src="images/mapper-usb-inject.png" alt="Tampilan Injeksi USB WanDrone Mapper" width="1600" height="900" loading="lazy"/>
+                                </div>
+                                <div class="tw-feature-body">
+                                    <h3>Tampilan Injeksi USB WanDrone Mapper</h3>
+                                </div>
+                            </div>
+
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-art tw-feature-art-photo">
+                                    <img src="images/mapper-split-mission.png" alt="Tampilan Split Mission WanDrone Mapper" width="1600" height="900" loading="lazy"/>
+                                </div>
+                                <div class="tw-feature-body">
+                                    <h3>Tampilan Split Mission WanDrone Mapper</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: FITUR UTAMA (tw-side) -->
+        <section class="tw-side" id="fitur">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Fitur Utama WanDrone Mapper</h2>
+                        <p class="tw-standfirst">
+                            Dirancang agar pemetaan fotogrametri lebih efisien dengan injeksi USB langsung dan dukungan format standar industri.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8 tw-side-body">
+                        <div class="tw-feature-grid">
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-body">
+                                    <div class="tw-feature-icon-head">
+                                        <span class="tw-feature-icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="7" r="1"/><circle cx="4" cy="20" r="1"/><path d="M4.7 19.3 19 5"/><path d="m21 3-3 1 2 2Z"/><path d="M9.26 7.68 5 12l2 5"/><path d="m10 14 5 2 3.5-3.5"/><path d="m18 12 1-1 1 1-1 1Z"/></svg></span>
+                                        <h3 style="margin-bottom:0;">Direct Inject USB (Tanpa Cabut MicroSD)</h3>
+                                    </div>
+                                    <p>Mengirim berkas rute KMZ langsung ke remote DJI via kabel USB data (protokol MTP). Tidak perlu repot mencabut dan memasang kartu memori micro SD.</p>
+                                </div>
+                            </div>
+
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-body">
+                                    <div class="tw-feature-icon-head">
+                                        <span class="tw-feature-icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg></span>
+                                        <h3 style="margin-bottom:0;">Pembagi Misi Pintar (Split Mission)</h3>
+                                    </div>
+                                    <p>Membagi area pemetaan yang luas menjadi beberapa rute sub-misi terpisah secara otomatis dengan slider interaktif, menjamin drone aman dari kehabisan baterai.</p>
+                                </div>
+                            </div>
+
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-body">
+                                    <div class="tw-feature-icon-head">
+                                        <span class="tw-feature-icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg></span>
+                                        <h3 style="margin-bottom:0;">Mode Pemetaan 2D &amp; 3D Cross-Grid</h3>
+                                    </div>
+                                    <p>Mendukung jalur 2D (Jalur Tunggal) untuk foto ortofoto cepat dan hemat baterai, atau mode 3D (Jalur Ganda/Cross-Grid) untuk rekonstruksi 3D yang detail.</p>
+                                </div>
+                            </div>
+
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-body">
+                                    <div class="tw-feature-icon-head">
+                                        <span class="tw-feature-icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></span>
+                                        <h3 style="margin-bottom:0;">Follow Terrain (Kontur Permukaan Tanah)</h3>
+                                    </div>
+                                    <p>Koreksi ketinggian terbang mengikuti perbukitan menggunakan data elevasi (DEM/GeoTIFF lokal atau OpenTopoData online) dengan acuan Titik Takeoff yang aman.</p>
+                                </div>
+                            </div>
+
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-body">
+                                    <div class="tw-feature-icon-head">
+                                        <span class="tw-feature-icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></span>
+                                        <h3 style="margin-bottom:0;">Kalkulator Metrik Fotogrametri Lengkap</h3>
+                                    </div>
+                                    <p>Perhitungan otomatis estimasi waktu terbang, estimasi kebutuhan baterai, jumlah jepretan foto, luas lahan (hektar/m&sup2;), dan resolusi tanah GSD.</p>
+                                </div>
+                            </div>
+
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-body">
+                                    <div class="tw-feature-icon-head">
+                                        <span class="tw-feature-icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+                                        <h3 style="margin-bottom:0;">Impor &amp; Ekspor Format Standar</h3>
+                                    </div>
+                                    <p>Mendukung simpan dan buka file Project JSON, impor batas area KML Google Earth, serta ekspor file KMZ rute Waypoint resmi DJI (format WPML).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: AKTIVASI LISENSI & TRAKTIR KOPI DEVELOPER (tw-side tw-side-alt) -->
+        <section class="tw-side tw-side-alt" id="lisensi">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem;">
+                            <span class="tw-chip-solid">Aktivasi Lisensi</span>
+                        </div>
+                        <h2 class="tw-h2">Traktir Kopi Developer</h2>
+                        <p class="tw-standfirst">
+                            Dengan mentraktir developer, kamu berhak mendapatkan lisensi Wandrone Mapper Lifetime.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8 tw-side-body">
+                        <div class="tw-qris-card">
+                            <div class="tw-qris-layout">
+                                <div class="tw-qris-box">
+                                    <div style="font-family: var(--mono); font-size: 0.72rem; font-weight: 600; color: var(--ink); letter-spacing: 0.03em; margin-bottom: 0.5rem;">SCAN QRIS INI UNTUK MENTRAKTIR</div>
+                                    <img src="images/qris-traktir.png" alt="QRIS Traktir WanDrone" width="600" height="680" loading="lazy"/>
+                                </div>
+                                <div class="tw-qris-info">
+                                    <div style="font-family: var(--display); font-size: 1.25rem; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem;">
+                                        Lisensi terbagi menjadi 3: Device | Personal | Pro | Enterprise
+                                    </div>
+                                    <p style="font-size: 0.9375rem; color: var(--slate); margin-bottom: 0.35rem;">
+                                        Untuk lisensi Personal kami tetapkan biaya kopi sebesar:
+                                    </p>
+                                    <div style="display: flex; align-items: baseline; gap: 0.65rem; margin-bottom: 0.85rem;">
+                                        <span style="font-family: var(--mono); font-size: 1rem; color: #64748B; text-decoration: line-through;">Rp 225.000</span>
+                                        <span style="font-family: var(--display); font-size: 1.65rem; font-weight: 700; color: var(--teal-deep);">Rp 200.000</span>
+                                    </div>
+                                    <p style="font-size: 0.9375rem; color: var(--slate); margin-bottom: 0.75rem;">
+                                        Untuk lisensi Device, Pro dan Enterprise dapat dipesan khusus di nomor <strong>0851 7500 9498</strong> atau langsung klik tombol WhatsApp di bawah.
+                                    </p>
+                                    <p style="font-size: 0.9375rem; color: var(--slate); margin-bottom: 0.75rem;">
+                                        Terima kasih sudah mentraktir developer, semoga aplikasi ini bermanfaat dan membawa berkah. Aamiin.
+                                    </p>
+                                    <p style="font-size: 0.9rem; color: var(--ink); font-weight: 600; margin-bottom: 1rem;">
+                                        Konfirmasi melalui WhatsApp yaa: 085175009498 atau klik tombol di bawah:
+                                    </p>
+                                    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;" class="tw-btns-inline">
+                                        <a href="https://api.whatsapp.com/send?phone=6285175009498&amp;text=Halo%20Developer,%20saya%20sudah%20mentraktir%20dan%20ingin%20aktivasi%20WanDrone%20Mapper" target="_blank" rel="noopener" class="tw-btn-wa tw-btn-lg">WhatsApp</a>
+                                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfZ5IepUk44Ks66EMdWurfSzLA9iEO2w_742SQTRO__p13Ydw/viewform?usp=sharing" target="_blank" rel="noopener" class="tw-btn tw-btn-lg">Konfirmasi Traktir</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: FAQ (tw-side) -->
+        <section class="tw-side" id="faq">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem;">
+                            <span class="tw-chip-solid">FAQ</span>
+                            <span class="tw-chip">Bantuan Informasi</span>
+                        </div>
+                        <h2 class="tw-h2">Pertanyaan Umum (FAQ)</h2>
+                        <p class="tw-standfirst">
+                            Informasi penting seputar penggunaan WanDrone Streamer dan WanDrone Mapper
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8 tw-side-body">
+                        <div class="tw-faq-list">
+                            <details class="tw-faq-item">
+                                <summary class="tw-faq-summary">
+                                    <span>Bagaimana cara kerja Direct Inject USB pada WanDrone Mapper?</span>
+                                    <svg class="tw-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </summary>
+                                <div class="tw-faq-answer">WanDrone Mapper memanfaatkan protokol transfer file langsung (MTP) via kabel data USB Type-C. Ketika remote DJI disambungkan ke laptop, aplikasi mendeteksi direktori penyimpanan misi DJI Fly secara otomatis dan langsung menempatkan berkas KMZ rute ke folder misi tanpa perlu mencabut kartu MicroSD.</div>
+                            </details>
+                            <details class="tw-faq-item">
+                                <summary class="tw-faq-summary">
+                                    <span>Drone DJI apa saja yang didukung oleh WanDrone Mapper?</span>
+                                    <svg class="tw-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </summary>
+                                <div class="tw-faq-answer">Semua drone DJI yang memiliki fitur bawaan Waypoint Mission di aplikasi DJI Fly, antara lain: DJI Mini 4 Pro, Mini 5 Pro, DJI Air 3, Air 3S, Mavic 3 Standard / Classic / Pro, serta Mavic 3 Enterprise Series (3E, 3T, 3M).</div>
+                            </details>
+                            <details class="tw-faq-item">
+                                <summary class="tw-faq-summary">
+                                    <span>Apakah ada masa uji coba (Free Trial) gratis?</span>
+                                    <svg class="tw-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </summary>
+                                <div class="tw-faq-answer">Ya, ada Free Trial selama 7 hari penuh dengan fitur lengkap tanpa batasan. Anda dapat mengunduh dan mencobanya langsung di laptop Anda sebelum memutuskan untuk membeli lisensi permanen (lifetime).</div>
+                            </details>
+                            <details class="tw-faq-item">
+                                <summary class="tw-faq-summary">
+                                    <span>Apakah WanDrone Streamer membutuhkan kuota internet?</span>
+                                    <svg class="tw-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </summary>
+                                <div class="tw-faq-answer">Tidak sama sekali. WanDrone Streamer berjalan sepenuhnya melalui jaringan lokal (Local Area Network / Wi-Fi lokal). Laptop dan remote DJI hanya perlu terhubung ke satu router / hotspot yang sama tanpa memerlukan koneksi paket data internet aktif.</div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION KONTAK & MEDIA SOSIAL -->
+        <section class="tw-side tw-side-alt" id="kontak">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Bantuan Informasi &amp; Kontak Langsung</h2>
+                        <p class="tw-standfirst">
+                            Siap merespon konsultasi aplikasi, aktivasi lisensi, dan kendala teknis setiap hari.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8 tw-side-body">
+                        <div class="tw-rows">
+                            <div class="tw-row">
+                                <div class="tw-tile" style="color: #15803D;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                </div>
+                                <div>
+                                    <span class="tw-name">Kontak Langsung WhatsApp</span>
+                                    <p class="tw-one">Siap merespon konsultasi aplikasi, aktivasi lisensi, dan kendala teknis setiap hari.</p>
+                                    <p class="tw-chips">
+                                        <span class="tw-chip">0851-7500-9498</span>
+                                    </p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://api.whatsapp.com/send?phone=6285175009498&amp;text=Halo%20Admin%20WanDrone,%20saya%20ingin%20tanya%20tentang%20aplikasi%20WanDrone." class="tw-btn-wa" target="_blank" rel="noopener">WhatsApp: 0851-7500-9498</a>
+                                </div>
+                            </div>
+
+                            <div class="tw-row">
+                                <div class="tw-tile">
+                                    <img src="images/icon_tiktok.svg" alt="TikTok @wan.drone" width="52" height="52" style="width: 52px; height: 52px; object-fit: contain; border-radius: 12px;" loading="lazy"/>
+                                </div>
+                                <div>
+                                    <span class="tw-name">TikTok @wan.drone</span>
+                                    <p class="tw-one">Media Sosial Resmi WanDrone APP.</p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://www.tiktok.com/@wan.drone" class="tw-btn-2" target="_blank" rel="noopener">Buka TikTok</a>
+                                </div>
+                            </div>
+
+                            <div class="tw-row">
+                                <div class="tw-tile">
+                                    <img src="images/icon_instagram.svg" alt="Instagram @wan.drone.plg" width="52" height="52" style="width: 52px; height: 52px; object-fit: contain;" loading="lazy"/>
+                                </div>
+                                <div>
+                                    <span class="tw-name">Instagram @wan.drone.plg</span>
+                                    <p class="tw-one">Media Sosial Resmi WanDrone APP.</p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://www.instagram.com/wan.drone.plg" class="tw-btn-2" target="_blank" rel="noopener">Buka Instagram</a>
+                                </div>
+                            </div>
+
+                            <div class="tw-row">
+                                <div class="tw-tile" style="color: var(--teal-deep);">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                </div>
+                                <div>
+                                    <span class="tw-name">Komunitas Grup WhatsApp</span>
+                                    <p class="tw-one">Diskusi sesama pengguna WanDrone Streamer dan WanDrone Mapper.</p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://chat.whatsapp.com/HV7g3mxz7kICZTxvIHMhXP" class="tw-btn-2" target="_blank" rel="noopener">Gabung Grup WA</a>
+                                </div>
+                            </div>
+
+                            <div class="tw-row">
+                                <div class="tw-tile" style="color: var(--slate);">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg>
+                                </div>
+                                <div>
+                                    <span class="tw-name">Formulir Lapor Bug / Masukan</span>
+                                    <p class="tw-one">Laporkan kendala teknis atau kirimkan masukan pengembangan aplikasi.</p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://forms.gle/ZGvHZ9Ds3ebn1jbD9" class="tw-btn-2" target="_blank" rel="noopener">Lapor Bug</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- END BAND -->
+        <section class="tw-band tw-band-end">
+            <div class="container tw-close">
+                <h2 class="tw-h2">Siap merencanakan misi pemetaan Anda?</h2>
+                <p>
+                    *Jika tidak ada lisensi, aplikasi dapat dicoba dengan masa trial 7 hari.
+                </p>
+                <p class="tw-btns">
+                    <a href="https://drive.google.com/drive/folders/1MpFWuaMfdDhjKibRTuBrYZ_IxJhWbBf4?usp=sharing" target="_blank" rel="noopener" class="tw-btn tw-btn-lg">Download WanDrone Mapper</a>
+                    <a href="streamer.html" class="tw-btn-2 tw-btn-lg">Buka WanDrone Streamer</a>
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="tw-band">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4" style="margin-bottom: 1.5rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+                        <img src="images/wandrone-app-favicon.png" alt="WanDrone APP" width="28" height="28" style="border-radius: 6px;"/>
+                        <span style="font-family: var(--display); font-size: 1.25rem; font-weight: 700; color: var(--ink-dark);">WanDrone APP</span>
+                    </div>
+                    <ul class="tw-list">
+                        <li><span>Aplikasi Utilitas Drone DJI</span></li>
+                        <li><span>Solusi perangkat lunak resmi siaran langsung live video (RTMP &amp; WebRTC) dan perencanaan pemetaan foto udara fotogrametri untuk drone DJI.</span></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4" style="margin-bottom: 1.5rem;">
+                    <h3 class="tw-h2">Media Sosial Resmi</h3>
+                    <ul class="tw-list">
+                        <li><a href="https://www.tiktok.com/@wan.drone" target="_blank" rel="noopener">TikTok @wan.drone</a></li>
+                        <li><a href="https://www.instagram.com/wan.drone.plg" target="_blank" rel="noopener">Instagram @wan.drone.plg</a></li>
+                        <li><a href="https://chat.whatsapp.com/HV7g3mxz7kICZTxvIHMhXP" target="_blank" rel="noopener">Komunitas Grup WhatsApp</a></li>
+                        <li><a href="https://forms.gle/ZGvHZ9Ds3ebn1jbD9" target="_blank" rel="noopener">Formulir Lapor Bug / Masukan</a></li>
+                        <li><a href="streamer.html" style="color: var(--teal); font-weight: 600;">Buka WanDrone Streamer &rarr;</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4" style="margin-bottom: 1.5rem;">
+                    <h3 class="tw-h2">Kontak Langsung</h3>
+                    <ul class="tw-list">
+                        <li><span>Siap merespon konsultasi aplikasi, aktivasi lisensi, dan kendala teknis setiap hari.</span></li>
+                        <li><span>WhatsApp: <strong>0851-7500-9498</strong></span></li>
+                        <li style="margin-top: 0.5rem;"><a href="https://api.whatsapp.com/send?phone=6285175009498&amp;text=Halo%20Admin%20WanDrone,%20saya%20ingin%20tanya%20tentang%20aplikasi%20WanDrone." target="_blank" rel="noopener" class="tw-foot-link" style="color: var(--teal); font-weight: 600;">Chat WA &rarr;</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tw-foot-brands" style="margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--line-dark); display: flex; align-items: center; justify-content: center; gap: 2.5rem; flex-wrap: wrap;">
+                <a href="index.html" aria-label="WanDrone" style="display: inline-flex; align-items: center; text-decoration: none; opacity: 0.9; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
+                    <img src="images/wandrone-logo-white.png" alt="WanDrone" width="160" height="38" style="height: 38px; width: auto; max-width: 160px; object-fit: contain; display: block;"/>
+                </a>
+            </div>
+
+            <div class="tw-foot-legal" style="margin-top: 1.5rem; padding-top: 1.25rem;">
+                <span>&copy; 2026 WanDrone APP.</span>
+                <span>DJI &amp; produk terkait adalah merek dagang SZ DJI Technology Co., Ltd.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileNav(forceState) {
+            const dd = document.getElementById('tw-mobile-dropdown');
+            const icon = document.getElementById('tw-nav-icon');
+            const toggleBtn = document.getElementById('tw-nav-toggle');
+            if (!dd) return;
+            const shouldOpen = (forceState !== undefined) ? forceState : !dd.classList.contains('is-open');
+            if (shouldOpen) {
+                dd.classList.add('is-open');
+                if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+                if (icon) {
+                    icon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>';
+                }
+            } else {
+                dd.classList.remove('is-open');
+                if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+                if (icon) {
+                    icon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>';
+                }
+            }
+        }
+    </script>
+    <script src="wandrone-analytics.js?v=20261127" defer></script>
+</body>
+</html>

@@ -1,0 +1,3327 @@
+<!DOCTYPE html>
+<html lang="id-ID" dir="ltr">
+<head>
+    <meta charset="utf-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+    <meta http-equiv="Pragma" content="no-cache"/>
+    <meta http-equiv="Expires" content="0"/>
+    <script>
+        (function () {
+            try {
+                var _rawPilot = localStorage.getItem('wan_pilot_user_session');
+                var _parsedPilot = _rawPilot ? JSON.parse(_rawPilot) : null;
+                if (_parsedPilot && _parsedPilot.username) {
+                    document.documentElement.classList.add('wan-hero-logged-in');
+                }
+            } catch (_) {}
+            if (window.location.protocol === 'file:') return;
+            try {
+                var cur = new URL(window.location.href);
+                if (cur.searchParams.has('_t')) {
+                    cur.searchParams.delete('_t');
+                    window.history.replaceState(null, '', cur.pathname + (cur.search || '') + (cur.hash || ''));
+                } else {
+                    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+                    var isReload = nav ? nav.type === 'reload' : (window.performance && performance.navigation && performance.navigation.type === 1);
+                    var lastTs = Number(sessionStorage.getItem('_wan_reload_ts') || '0');
+                    if (isReload && (!lastTs || Date.now() - lastTs > 1500)) {
+                        sessionStorage.setItem('_wan_reload_ts', String(Date.now()));
+                        cur.searchParams.set('_t', Date.now());
+                        window.location.replace(cur.toString());
+                        return;
+                    }
+                }
+            } catch (_) {}
+            window.addEventListener('pageshow', function (e) {
+                if (e.persisted) {
+                    var u = new URL(window.location.href);
+                    u.searchParams.set('_t', Date.now());
+                    window.location.replace(u.toString());
+                }
+            });
+            document.addEventListener('click', function (e) {
+                if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+                if (!a) return;
+                var rawHref = a.getAttribute('href') || '';
+                if (!rawHref || rawHref.charAt(0) === '#' || /^javascript:|^mailto:|^tel:/i.test(rawHref)) return;
+                if ((a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+                try {
+                    var dest = new URL(a.href, window.location.href);
+                    var now = new URL(window.location.href);
+                    if (dest.origin !== now.origin) return;
+                    var norm = function (p) { return p.replace(/\/index\.html$/i, '/'); };
+                    if (norm(dest.pathname) === norm(now.pathname) && dest.hash) return;
+                    e.preventDefault();
+                    dest.searchParams.set('_t', Date.now());
+                    window.location.href = dest.toString();
+                } catch (_) {}
+            });
+        })();
+    </script>
+    
+    <title>TW Mapper | WanDrone APP</title>
+    <meta name="description" content="Aplikasi pemetaan drone otonom langsung di remote controller RC 2, RC Pro, RC Pro 2, dan HP/Tablet. Rencanakan jalur terbang, ikuti kontur bukit, dan kirim misi tanpa laptop. Tersedia versi coba gratis."/>
+    <link rel="canonical" href="https://www.wandrone.web.id/twmapper"/>
+    
+    <!-- OpenGraph / Social Meta -->
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content="https://www.wandrone.web.id/twmapper"/>
+    <meta property="og:title" content="WanDrone APP | Pemetaan Drone Otonom di Remote Controller"/>
+    <meta property="og:site_name" content="WanDrone"/>
+    <meta property="og:description" content="Aplikasi pemetaan drone otonom langsung di remote controller Anda. Rencanakan jalur terbang, ikuti kontur bukit, dan kirim misi tanpa laptop. Tersedia versi coba gratis."/>
+    <meta property="og:image" content="favicon.png"/>
+    
+    <!-- Favicon WanDrone -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico"/>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png"/>
+    <link rel="apple-touch-icon" href="favicon.png"/>
+
+    <!-- Google Fonts: Barlow Semi Condensed (Headings/Display) + IBM Plex Sans (Body) + JetBrains Mono (Tech/Specs) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+
+    <style>
+        :root {
+            --ink: #0A0E16;
+            --slate: #3A4657;
+            --line: #D6DCE5;
+            --mist: #F3F5F8;
+            --teal: #2DD4BF;
+            --teal-deep: #0F766E;
+            --teal-hover: #22B8A6;
+            --teal-down: #1FA896;
+            --ink-dark: #E8EEF4;
+            --muted-dark: #9FB0C4;
+            --line-dark: rgba(232, 238, 244, 0.14);
+            --fill-dark: rgba(232, 238, 244, 0.10);
+            --display: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+            --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+            --nav-height: 64px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            scroll-padding-top: 100px;
+        }
+
+        #trial-hub,
+        #tutorial-video,
+        #kemudahan,
+        #kompatibilitas,
+        #fitur,
+        #lisensi,
+        #kontak,
+        section[id] {
+            scroll-margin-top: 100px;
+        }
+
+        body {
+            background-color: #FFFFFF;
+            color: var(--slate);
+            font-family: var(--body);
+            font-size: 1rem;
+            line-height: 1.55;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Responsive Grid & Containers matching twstreamer */
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.25rem;
+            padding-right: 1.25rem;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-left: -0.75rem;
+            margin-right: -0.75rem;
+        }
+
+        [class*="col-"] {
+            position: relative;
+            width: 100%;
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+        }
+
+        .col-12 { flex: 0 0 100%; max-width: 100%; }
+        .col-md-4 { flex: 0 0 100%; max-width: 100%; }
+        .col-md-6 { flex: 0 0 100%; max-width: 100%; }
+        .col-lg-4 { flex: 0 0 100%; max-width: 100%; }
+        .col-lg-6 { flex: 0 0 100%; max-width: 100%; }
+        .col-lg-8 { flex: 0 0 100%; max-width: 100%; }
+
+        @media (min-width: 768px) {
+            .col-md-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+            .col-md-6 { flex: 0 0 50%; max-width: 50%; }
+        }
+
+        @media (min-width: 992px) {
+            .col-lg-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+            .col-lg-6 { flex: 0 0 50%; max-width: 50%; }
+            .col-lg-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+        }
+
+        .align-items-center { align-items: center; }
+        .justify-content-between { justify-content: space-between; }
+        .d-flex { display: flex; }
+
+        /* Typography */
+        h1, h2, h3, h4, .tw-h2, .tw-name, .tw-price {
+            font-family: var(--display);
+            font-weight: 600;
+            color: var(--ink);
+            letter-spacing: -0.01em;
+            line-height: 1.15;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+            color: var(--ink-dark);
+        }
+
+        @media (min-width: 768px) {
+            h1 { font-size: 3.25rem; }
+        }
+
+        .tw-h2 {
+            font-size: 1.953rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .tw-standfirst {
+            font-size: 1.125rem;
+            line-height: 1.5;
+            color: var(--slate);
+            margin-bottom: 1.25rem;
+        }
+
+        /* Top Announcement Bar */
+        .tw-announcement {
+            background: #06090e;
+            border-bottom: 1px solid var(--line-dark);
+            padding: 0.5rem 1rem;
+            font-size: 0.8125rem;
+            color: var(--muted-dark);
+            text-align: center;
+        }
+        .tw-announcement strong {
+            color: var(--teal);
+            font-weight: 600;
+        }
+        .tw-announcement a {
+            color: var(--ink-dark);
+            text-decoration: underline;
+            margin-left: 0.5rem;
+            font-weight: 500;
+        }
+        .tw-announcement a:hover {
+            color: var(--teal);
+        }
+
+        /* Navigation Header */
+        header#top {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: var(--nav-height);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .nav-brand img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+        }
+
+        .nav-brand-group {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .nav-brand-title {
+            font-family: var(--display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-brand-subtitle {
+            font-family: var(--body);
+            font-size: 0.68rem;
+            font-weight: 400;
+            color: var(--slate);
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-menu {
+            display: none;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        @media (min-width: 860px) {
+            .nav-menu { display: flex; }
+        }
+
+        .nav-link {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--slate);
+            text-decoration: none;
+            transition: color 120ms;
+        }
+
+        .nav-link:hover {
+            color: var(--teal-deep);
+        }
+
+        /* Mobile Navigation & Tab Bar */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tw-nav-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 0.35rem 0.55rem;
+            font-size: 1.15rem;
+            line-height: 1;
+            color: var(--ink);
+            cursor: pointer;
+            min-height: 36px;
+            min-width: 36px;
+            box-sizing: border-box;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+        .tw-nav-toggle:active {
+            background: var(--mist);
+        }
+
+        .tw-mob-tabbar {
+            display: none;
+            width: 100%;
+            background: #FFFFFF;
+            border-top: 1px solid var(--line);
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .tw-mob-tabbar-track {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            padding: 0.45rem 1rem;
+            scrollbar-width: none;
+            box-sizing: border-box;
+        }
+
+        .tw-mob-tabbar-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tw-mob-tab-item {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--slate);
+            background: var(--mist);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 0.32rem 0.75rem;
+            text-decoration: none;
+            flex-shrink: 0;
+            white-space: nowrap;
+            transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+        }
+
+        .tw-mob-tab-item:active, .tw-mob-tab-item:hover {
+            background: #E2E8F0;
+            color: var(--ink);
+        }
+
+        .tw-mob-tab-item.tw-mob-tab-accent {
+            background: rgba(45, 212, 191, 0.12);
+            border-color: rgba(45, 212, 191, 0.4);
+            color: var(--teal-deep);
+            font-weight: 600;
+        }
+
+        .tw-mobile-dropdown {
+            display: none;
+            background: #FFFFFF;
+            border-top: 1px solid var(--line);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .tw-mobile-dropdown.is-open {
+            display: block;
+        }
+
+        .tw-mobile-nav-list {
+            list-style: none;
+            padding: 0.5rem 0;
+            margin: 0;
+        }
+
+        .tw-mobile-nav-list li {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .tw-mobile-nav-list li:last-child {
+            border-bottom: none;
+        }
+
+        .tw-mobile-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.65rem 0.25rem;
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            transition: color 0.15s;
+        }
+
+        .tw-mobile-nav-link:active {
+            color: var(--teal-deep);
+        }
+
+        #trial-hub,
+        #tutorial-video,
+        #kemudahan,
+        #kompatibilitas,
+        #fitur,
+        #lisensi,
+        #kontak,
+        section[id] {
+            scroll-margin-top: 115px;
+        }
+
+        @media (max-width: 859px) {
+            .tw-nav-toggle {
+                display: inline-flex;
+            }
+            .tw-mob-tabbar {
+                display: block;
+            }
+            .tw-nav-desktop-only {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-brand img {
+                width: 32px;
+                height: 32px;
+            }
+            .nav-brand-title {
+                font-size: 1.15rem;
+            }
+            .nav-brand-subtitle {
+                font-size: 0.62rem;
+            }
+            .tw-hide-narrow {
+                display: none;
+            }
+            .tw-nav-btn {
+                padding: 0.35rem 0.6rem !important;
+                font-size: 0.775rem !important;
+                min-height: 34px !important;
+            }
+            .tw-nav-toggle {
+                padding: 0.3rem 0.5rem !important;
+                min-height: 34px !important;
+                min-width: 34px !important;
+            }
+        }
+
+        @media (min-width: 860px) {
+            .tw-nav-toggle,
+            .tw-mob-tabbar,
+            .tw-mobile-dropdown {
+                display: none !important;
+            }
+            #trial-hub,
+            #tutorial-video,
+            #kemudahan,
+            #kompatibilitas,
+            #fitur,
+            #lisensi,
+            #kontak,
+            section[id] {
+                scroll-margin-top: 80px;
+            }
+        }
+
+        /* Buttons matching twstreamer.app */
+        .tw-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            align-items: center;
+        }
+
+        .tw-btn, .tw-btn-2, .tw-btn-wa, .tw-btn-tw {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--body);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            line-height: 1.2;
+            padding: 0.75rem 1.25rem;
+            min-height: 44px;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            text-decoration: none;
+            transition: background-color 120ms, border-color 120ms, color 120ms;
+            cursor: pointer;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .tw-btn-lg {
+            font-size: 1rem;
+            padding: 0.875rem 1.75rem;
+            min-height: 50px;
+        }
+
+        .tw-btn {
+            background: var(--teal) !important;
+            border-color: var(--teal) !important;
+            color: var(--ink) !important;
+        }
+
+        .tw-btn:hover {
+            background: var(--teal-hover) !important;
+            border-color: var(--teal-hover) !important;
+            color: var(--ink) !important;
+        }
+
+        .tw-btn:active {
+            background: var(--teal-down) !important;
+            border-color: var(--teal-down) !important;
+        }
+
+        .tw-btn-2 {
+            background: transparent !important;
+            border-color: var(--ink) !important;
+            color: var(--ink) !important;
+        }
+
+        .tw-btn-2:hover {
+            background: var(--line) !important;
+            color: var(--ink) !important;
+        }
+
+        .tw-band .tw-btn-2 {
+            border-color: var(--ink-dark) !important;
+            color: var(--ink-dark) !important;
+        }
+
+        .tw-band .tw-btn-2:hover {
+            background: var(--fill-dark) !important;
+            color: var(--ink-dark) !important;
+        }
+
+        .tw-btn-wa {
+            background: #25D366 !important;
+            border-color: #25D366 !important;
+            color: #FFFFFF !important;
+        }
+
+        .tw-btn-wa:hover {
+            background: #20BA5A !important;
+            border-color: #20BA5A !important;
+        }
+
+        .tw-btn-tw {
+            background: #FEF3C7 !important;
+            border-color: #D97706 !important;
+            color: #78350F !important;
+            font-weight: 600;
+        }
+
+        .tw-btn-tw:hover {
+            background: #FDE68A !important;
+            border-color: #B45309 !important;
+            color: #451A03 !important;
+        }
+
+        .tw-band .tw-btn-tw {
+            background: #F59E0B !important;
+            border-color: #F59E0B !important;
+            color: #0A0E16 !important;
+        }
+
+        .tw-band .tw-btn-tw:hover {
+            background: #FBBF24 !important;
+            border-color: #FBBF24 !important;
+            color: #0A0E16 !important;
+        }
+
+        /* Chips / Badges */
+        .tw-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.5rem 0 0.75rem;
+        }
+
+        .tw-chip, .tw-chip-solid {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            line-height: 1.4;
+            padding: 0.15rem 0.5rem;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            color: var(--slate);
+        }
+
+        .tw-chip-solid {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--mist);
+        }
+
+        .tw-band .tw-chip {
+            border-color: var(--line-dark);
+            color: var(--muted-dark);
+        }
+
+        .tw-band .tw-chip-solid {
+            background: rgba(45, 212, 191, 0.15);
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+
+        /* Dark Hero Band */
+        .tw-band {
+            background: var(--ink);
+            color: var(--muted-dark);
+            padding: 4rem 0;
+        }
+
+        .tw-hero {
+            padding-top: 3.5rem;
+            padding-bottom: 4.5rem;
+        }
+
+        .tw-hero .tw-standfirst {
+            color: var(--muted-dark);
+            font-size: 1.25rem;
+            line-height: 1.45;
+            max-width: 62ch;
+        }
+
+        @media (max-width: 767px) {
+            .tw-side {
+                padding: 2.75rem 0 !important;
+            }
+            .tw-side-head {
+                margin-bottom: 1.5rem !important;
+                padding-right: 0 !important;
+            }
+            .tw-h2 {
+                font-size: 1.55rem !important;
+            }
+            .tw-hero {
+                padding: 2.5rem 0 3rem !important;
+            }
+            .tw-hero h1 {
+                font-size: 1.85rem !important;
+                line-height: 1.18 !important;
+            }
+            .tw-hero .tw-standfirst {
+                font-size: 0.95rem !important;
+                line-height: 1.45 !important;
+            }
+            /* All Buttons Normalization on Mobile */
+            .tw-btns {
+                display: flex !important;
+                flex-direction: column !important;
+                width: 100% !important;
+                gap: 0.55rem !important;
+                align-items: stretch !important;
+            }
+            .tw-btns a,
+            .tw-btns button {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+                justify-content: center !important;
+                text-align: center !important;
+            }
+            .tw-btn, .tw-btn-2, .tw-btn-wa, .tw-btn-tw {
+                font-size: 0.875rem !important;
+                padding: 0.55rem 0.95rem !important;
+                min-height: 40px !important;
+                white-space: normal !important;
+                word-break: break-word !important;
+                text-align: center !important;
+                box-sizing: border-box !important;
+                max-width: 100% !important;
+            }
+            .tw-btn-lg {
+                font-size: 0.875rem !important;
+                padding: 0.6rem 1rem !important;
+                min-height: 42px !important;
+            }
+            .tw-close .tw-btns {
+                max-width: 320px !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+            .tw-license-btn-wrap {
+                width: 100% !important;
+            }
+            .tw-license-btn-wrap a {
+                width: 100% !important;
+                min-height: 40px !important;
+                padding: 0.55rem 0.95rem !important;
+                font-size: 0.875rem !important;
+                box-sizing: border-box !important;
+            }
+            .tw-info-callout {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                text-align: center !important;
+                padding: 1rem !important;
+            }
+            .tw-info-callout a {
+                width: 100% !important;
+                justify-content: center !important;
+            }
+            .tw-btns-inline {
+                width: 100% !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 0.5rem !important;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-brand {
+                gap: 0.5rem;
+            }
+            .nav-brand img {
+                width: 32px;
+                height: 32px;
+            }
+            .nav-brand-title {
+                font-size: 1.125rem;
+            }
+            .nav-brand-subtitle {
+                font-size: 0.625rem;
+                line-height: 1.15;
+            }
+            .nav-wrapper .tw-btn {
+                padding: 0.4rem 0.65rem !important;
+                font-size: 0.75rem !important;
+                min-height: 32px !important;
+            }
+        }
+
+        /* Side-by-Side Section Layout (.tw-side) */
+        .tw-side {
+            padding: 4.5rem 0;
+            background: #FFFFFF;
+            border-top: 1px solid var(--line);
+        }
+
+        .tw-side.tw-side-alt {
+            background: var(--mist);
+        }
+
+        #faq {
+            padding-bottom: 6.5rem;
+        }
+
+        @media (max-width: 767px) {
+            #faq {
+                padding-bottom: 4.75rem !important;
+            }
+        }
+
+        .tw-side-head {
+            margin-bottom: 2rem;
+            padding-right: 2rem;
+        }
+
+        @media (min-width: 992px) {
+            .tw-side-head {
+                margin-bottom: 0;
+            }
+        }
+
+        .tw-side-head .tw-standfirst {
+            font-size: 1.0625rem;
+        }
+
+        /* Product & Feature Rows (.tw-rows & .tw-row) */
+        .tw-rows {
+            border-top: 1px solid var(--line);
+        }
+
+        .tw-row {
+            display: grid;
+            grid-template-columns: 76px 1fr;
+            gap: 1rem;
+            padding: 1.35rem 0;
+            border-bottom: 1px solid var(--line);
+            align-items: start;
+        }
+
+        @media (min-width: 768px) {
+            .tw-row {
+                grid-template-columns: 110px 1fr 220px;
+                gap: 1.5rem;
+                padding: 1.5rem 0;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .tw-row .tw-buy {
+                grid-column: 1 / -1;
+                width: 100%;
+                margin-top: 0.25rem;
+            }
+            .tw-row .tw-buy .tw-price {
+                display: none;
+            }
+            .tw-row .tw-buy a,
+            .tw-row .tw-buy button {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                text-align: center;
+            }
+            .tw-row-plain {
+                grid-template-columns: 1fr !important;
+                gap: 0.75rem !important;
+            }
+            .tw-row-plain .tw-buy {
+                grid-column: 1 / -1;
+                width: 100%;
+            }
+        }
+
+        .tw-row-plain {
+            grid-template-columns: 1fr auto;
+        }
+
+        .tw-tile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 76px;
+            height: 76px;
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 768px) {
+            .tw-tile {
+                width: 110px;
+                height: 110px;
+            }
+        }
+
+        .tw-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .tw-name {
+            font-family: var(--display);
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--ink);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .tw-one {
+            color: var(--slate);
+            font-size: 0.9375rem;
+            margin: 0.25rem 0 0.5rem;
+            line-height: 1.45;
+        }
+
+        .tw-buy {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5rem;
+            grid-column: 2;
+        }
+
+        @media (min-width: 768px) {
+            .tw-buy {
+                grid-column: auto;
+                align-items: flex-end;
+            }
+        }
+
+        .tw-price {
+            font-family: var(--display);
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--ink);
+            white-space: nowrap;
+        }
+
+        /* Ordered Steps (.tw-steps) */
+        .tw-steps {
+            list-style: none;
+            counter-reset: tw;
+            margin: 0;
+            padding: 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .tw-steps li {
+            counter-increment: tw;
+            display: grid;
+            grid-template-columns: 2.5rem 1fr;
+            gap: 1.25rem;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--line);
+            color: var(--ink);
+            align-items: baseline;
+        }
+
+        .tw-steps li::before {
+            content: counter(tw);
+            font-family: var(--display);
+            font-weight: 600;
+            font-size: 1.75rem;
+            color: var(--teal-deep);
+            line-height: 1;
+        }
+
+        .tw-step-title {
+            font-family: var(--display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 0.25rem;
+        }
+
+        .tw-step-desc {
+            font-size: 0.9375rem;
+            color: var(--slate);
+            line-height: 1.45;
+        }
+
+        /* Comparison Table (.tw-vs) */
+        .tw-table-wrap {
+            width: 100%;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            margin: 1rem 0 0.5rem;
+            background: #FFFFFF;
+        }
+
+        .tw-table-hint {
+            display: none !important;
+        }
+
+        .tw-hide-mob {
+            display: inline;
+        }
+
+        .tw-vs {
+            width: 100%;
+            border-collapse: collapse;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tw-vs th, .tw-vs td {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--line);
+            vertical-align: middle;
+            font-size: 0.9375rem;
+        }
+
+        .tw-vs thead th {
+            font-family: var(--display);
+            font-weight: 600;
+            color: var(--ink);
+            font-size: 1.05rem;
+            background: #FFFFFF;
+        }
+
+        .tw-vs tbody th {
+            font-weight: 500;
+            color: var(--slate);
+        }
+
+        .tw-vs .tw-vs-us {
+            background: rgba(45, 212, 191, 0.08);
+            color: var(--teal-deep);
+            font-weight: 600;
+        }
+
+        .tw-vs thead .tw-vs-us {
+            border-top: 2px solid var(--teal-deep);
+        }
+
+        @media (max-width: 767px) {
+            .tw-hide-mob {
+                display: none !important;
+            }
+            .tw-table-wrap {
+                overflow: hidden !important;
+                overflow-x: hidden !important;
+                margin: 0.75rem 0 0.5rem !important;
+            }
+            .tw-table-wrap .tw-vs {
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                table-layout: fixed !important;
+                margin: 0 !important;
+            }
+            .tw-vs th, .tw-vs td {
+                padding: 0.45rem 0.35rem !important;
+                font-size: 0.75rem !important;
+                line-height: 1.3 !important;
+                word-break: break-word !important;
+            }
+            .tw-vs thead th {
+                font-size: 0.8125rem !important;
+                padding: 0.5rem 0.35rem !important;
+            }
+            .tw-vs th:first-child, .tw-vs td:first-child {
+                width: 52% !important;
+                padding-left: 0.5rem !important;
+                text-align: left !important;
+            }
+            .tw-vs th:nth-child(2), .tw-vs td:nth-child(2) {
+                width: 24% !important;
+                text-align: center !important;
+            }
+            .tw-vs th:nth-child(3), .tw-vs td:nth-child(3) {
+                width: 24% !important;
+                text-align: center !important;
+                padding-right: 0.5rem !important;
+            }
+        }
+
+        /* Lists */
+        .tw-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .tw-list li {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--line);
+            color: var(--slate);
+            font-size: 0.9375rem;
+        }
+
+        .tw-list li:last-child {
+            border-bottom: 0;
+        }
+
+        .tw-icon-check {
+            flex: 0 0 18px;
+            color: var(--teal-deep);
+            font-weight: bold;
+        }
+
+        /* Interactive Tabs for Features */
+        .tw-tabs-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tw-tab-btn {
+            font-family: var(--body);
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 0.55rem 0.85rem;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: #FFFFFF;
+            color: var(--slate);
+            cursor: pointer;
+            transition: all 120ms ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .tw-tab-btn:hover {
+            border-color: var(--ink);
+            color: var(--ink);
+        }
+
+        .tw-tab-btn.active {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        @media (max-width: 767px) {
+            .tw-tabs-nav {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 0.35rem !important;
+                width: 100% !important;
+                overflow: visible !important;
+                margin-top: 0.75rem !important;
+                margin-bottom: 1.25rem !important;
+            }
+            .tw-tab-btn {
+                width: 100% !important;
+                padding: 0.55rem 0.85rem !important;
+                font-size: 0.8125rem !important;
+                border-radius: 8px !important;
+                text-align: left !important;
+                justify-content: flex-start !important;
+                white-space: normal !important;
+                flex-shrink: 0 !important;
+            }
+        }
+
+        .tw-feature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .tw-feature-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.85rem;
+            }
+        }
+
+        .tw-feature-card {
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 0.85rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .tw-feature-card:hover {
+            border-color: var(--teal-deep);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .tw-side-alt .tw-feature-card {
+            background: #FFFFFF;
+        }
+
+        .tw-feature-art {
+            width: 48px;
+            height: 48px;
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            padding: 0;
+            margin: 0;
+        }
+
+        .tw-feature-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .tw-feature-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .tw-feature-card h3 {
+            font-family: var(--display);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0 0 0.2rem;
+            line-height: 1.25;
+        }
+
+        .tw-feature-card p {
+            font-size: 0.8125rem;
+            color: var(--slate);
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        /* License Cards Grid (.tw-license-grid) */
+        .tw-license-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .tw-license-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .tw-license-card {
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .tw-license-card:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .tw-license-card-pro {
+            border: 2px solid var(--teal-deep);
+        }
+
+        .tw-license-badge {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            background: var(--mist);
+            color: var(--slate);
+            border: 1px solid var(--line);
+        }
+
+        .tw-license-card-pro .tw-license-badge {
+            background: rgba(45, 212, 191, 0.15);
+            color: var(--teal-deep);
+            border-color: rgba(45, 212, 191, 0.4);
+        }
+
+        @media (max-width: 576px) {
+            .tw-license-badge {
+                position: static;
+                align-self: flex-start;
+                margin-bottom: 0.75rem;
+                display: inline-block;
+            }
+            .tw-license-card {
+                padding: 1.25rem 1rem;
+            }
+            .tw-license-title {
+                font-size: 1.2rem;
+            }
+        }
+
+        .tw-license-header {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .tw-license-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .tw-license-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .tw-license-title {
+            font-family: var(--display);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.15;
+            margin: 0;
+        }
+
+        .tw-license-subtitle {
+            font-size: 0.8125rem;
+            color: var(--slate);
+            margin: 0.15rem 0 0;
+        }
+
+        .tw-license-desc {
+            font-size: 0.875rem;
+            color: var(--slate);
+            line-height: 1.45;
+            margin-bottom: 1rem;
+            min-height: 2.6em;
+        }
+
+        .tw-license-card-pro .tw-license-desc {
+            color: var(--teal-deep);
+            font-weight: 500;
+        }
+
+        .tw-license-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .tw-license-list li {
+            font-size: 0.8125rem;
+            color: var(--ink);
+            line-height: 1.4;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.45rem;
+        }
+
+        .tw-license-list li::before {
+            content: "•";
+            color: var(--teal-deep);
+            font-weight: bold;
+            font-size: 1rem;
+            line-height: 1.1;
+        }
+
+        .tw-license-btn-wrap {
+            margin-top: auto;
+        }
+
+        .tw-license-btn-wrap a {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* End Band */
+        .tw-band-end {
+            padding: 4.5rem 0;
+            text-align: center;
+        }
+
+        .tw-close .tw-h2 {
+            font-size: 2.25rem;
+            color: var(--ink-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .tw-close p {
+            max-width: 60ch;
+            margin: 0 auto 1.5rem;
+            color: var(--muted-dark);
+            font-size: 1.125rem;
+        }
+
+        .tw-close .tw-btns {
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer.tw-band {
+            padding: 3.5rem 0 2rem;
+            border-top: 1px solid var(--line-dark);
+        }
+
+        footer .tw-h2 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ink-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        footer .tw-list li {
+            border-bottom: 0;
+            padding: 0.25rem 0;
+            color: var(--muted-dark);
+            font-size: 0.875rem;
+        }
+
+        footer a {
+            color: var(--muted-dark);
+            text-decoration: none;
+            transition: color 120ms;
+        }
+
+        footer a:hover {
+            color: var(--teal);
+            text-decoration: underline;
+        }
+
+        .tw-foot-legal {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--line-dark);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.8125rem;
+            color: var(--muted-dark);
+        }
+
+        /* Hero Sublinks (Restraint CTA Pattern) */
+        .tw-hero-sublinks {
+            margin-top: 1.15rem;
+            font-size: 0.875rem;
+            color: var(--muted-dark);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tw-hero-link {
+            color: var(--teal);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s ease, text-decoration 0.15s ease;
+        }
+
+        .tw-hero-link:hover {
+            color: var(--teal-hover);
+            text-decoration: underline;
+        }
+
+        .tw-hero-link-sep {
+            color: rgba(232, 238, 244, 0.3);
+            font-size: 0.75rem;
+        }
+
+        /* ==========================================================================
+           UNIFIED DESIGN SYSTEM (100% Consistent across index, lisensi & tanya-jawab)
+           ========================================================================== */
+
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
+        /* Unified Brand Lockup & Nav Links */
+        .nav-brand img {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+        }
+
+        .nav-brand-title {
+            font-size: 1.3rem;
+            line-height: 1.1;
+        }
+
+        .nav-brand-subtitle {
+            font-size: 0.68rem;
+            line-height: 1.2;
+        }
+
+        .nav-wrapper {
+            gap: 1rem;
+        }
+
+        .nav-menu {
+            gap: 0.3rem;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            height: 36px;
+            padding: 0 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            line-height: 1;
+            color: var(--slate);
+            border-radius: 8px;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--ink);
+            background: var(--mist);
+        }
+
+        .nav-link.active {
+            color: var(--teal-deep);
+            background: rgba(45, 212, 191, 0.12);
+            font-weight: 600;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Unified 3-Tier Button Scale */
+        .tw-btn, .tw-btn-2, .tw-btn-wa, .tw-btn-tw {
+            border-radius: 8px;
+            font-family: var(--body);
+            font-weight: 600;
+            font-size: 0.875rem;
+            line-height: 1.25;
+            letter-spacing: 0;
+            min-height: 42px;
+            padding: 0.55rem 1.15rem;
+            border-width: 1.5px !important;
+            box-shadow: 0 1px 2px rgba(10, 14, 22, 0.06);
+        }
+
+        .tw-btn-lg {
+            min-height: 48px;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.9375rem;
+        }
+
+        .tw-nav-btn {
+            height: 36px !important;
+            min-height: 36px !important;
+            padding: 0 0.95rem !important;
+            font-family: var(--body) !important;
+            font-size: 0.8125rem !important;
+            font-weight: 600 !important;
+            line-height: 1 !important;
+            border-radius: 999px !important;
+            border-width: 1.5px !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+            box-sizing: border-box;
+        }
+
+        .tw-btn {
+            border-color: #0F766E !important;
+        }
+
+        .tw-btn-2 {
+            background: #FFFFFF !important;
+            border-color: #94A3B8 !important;
+            color: var(--ink) !important;
+        }
+
+        .tw-btn-2:hover {
+            background: #F1F5F9 !important;
+            border-color: var(--ink) !important;
+        }
+
+        .tw-band .tw-btn-2 {
+            background: transparent !important;
+            border-color: var(--ink-dark) !important;
+            color: var(--ink-dark) !important;
+        }
+
+        .tw-band .tw-btn-2:hover {
+            background: var(--fill-dark) !important;
+            border-color: #FFFFFF !important;
+        }
+
+        /* Unified Navbar Breakpoint (991px) & Crisp Single-Row Mobile Header */
+        html {
+            scroll-padding-top: 80px;
+        }
+
+        section[id] {
+            scroll-margin-top: 80px;
+        }
+
+        @media (max-width: 991px) {
+            .nav-menu {
+                display: none !important;
+            }
+            .tw-nav-toggle {
+                display: inline-flex !important;
+            }
+            .tw-nav-desktop-only {
+                display: none !important;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .nav-menu {
+                display: flex !important;
+            }
+            .tw-nav-toggle,
+            .tw-mobile-dropdown {
+                display: none !important;
+            }
+        }
+
+        .tw-nav-toggle {
+            border: 1.5px solid #94A3B8 !important;
+            border-radius: 8px !important;
+            width: 38px !important;
+            height: 38px !important;
+            min-width: 38px !important;
+            min-height: 38px !important;
+            padding: 0 !important;
+            background: #FFFFFF !important;
+            color: var(--ink) !important;
+        }
+
+        .tw-mob-tabbar {
+            display: none !important;
+        }
+
+        .tw-mobile-nav-link {
+            padding: 0.72rem 0.4rem;
+            font-size: 0.9375rem;
+            border-radius: 6px;
+        }
+
+        /* Unified Pill Tabs (Fitur Unggulan matching Forum/Admin/Profil) */
+        .tw-tabs-nav .tw-tab-btn {
+            min-height: 38px;
+            padding: 0.45rem 0.95rem !important;
+            font-size: 0.8125rem !important;
+            border-radius: 999px !important;
+            border: 1.5px solid #94A3B8 !important;
+            background: #FFFFFF !important;
+            color: #334155 !important;
+            font-weight: 600;
+            box-shadow: 0 1px 2px rgba(10, 14, 22, 0.04);
+        }
+
+        .tw-tabs-nav .tw-tab-btn:hover {
+            border-color: var(--ink) !important;
+            color: var(--ink) !important;
+            background: #F1F5F9 !important;
+        }
+
+        .tw-tabs-nav .tw-tab-btn.active {
+            background: var(--ink) !important;
+            border-color: var(--ink) !important;
+            color: #FFFFFF !important;
+        }
+
+        /* Unified Card Radii, Chips & Footer */
+        .tw-feature-card,
+        #faq details,
+        #kompatibilitas .tw-side-body > div > div,
+        #lisensi .tw-side-body > div,
+        #faq .tw-side-body > div:last-child,
+        #kontak .tw-side-body > div:last-child {
+            border-radius: 12px !important;
+            border-color: #CBD5E1 !important;
+        }
+
+        .tw-chip, .tw-chip-solid {
+            border-radius: 999px;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.7rem;
+            line-height: 1.3;
+        }
+
+        footer.tw-band {
+            padding: 3.5rem 0 2rem;
+            border-top: 1px solid var(--line-dark);
+        }
+
+        footer .tw-h2 {
+            font-family: var(--display);
+            font-size: 1.0625rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 0.75rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-brand img {
+                width: 34px;
+                height: 34px;
+            }
+            .nav-brand-title {
+                font-size: 1.15rem;
+            }
+            .nav-brand-subtitle {
+                font-size: 0.625rem;
+                line-height: 1.15;
+            }
+            .tw-btn-lg {
+                min-height: 44px !important;
+                padding: 0.65rem 1.15rem !important;
+                font-size: 0.875rem !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-brand img {
+                width: 32px;
+                height: 32px;
+            }
+            .nav-brand-title {
+                font-size: 1.125rem;
+            }
+            .nav-brand-subtitle {
+                font-size: 0.625rem;
+                line-height: 1.15;
+            }
+        }
+
+        /* Hero Login Button, Logged-In Quick Choices & Dialog */
+        .tw-hero-login-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: rgba(45, 212, 191, 0.14);
+            border: 1px solid rgba(45, 212, 191, 0.45);
+            color: var(--teal);
+            font-family: var(--body);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            line-height: 1.2;
+            padding: 0.3rem 0.72rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        .tw-hero-login-btn:hover {
+            background: rgba(45, 212, 191, 0.24);
+            border-color: var(--teal);
+            color: #FFFFFF;
+        }
+
+        html.wan-hero-logged-in #hero-cta-forum {
+            display: none !important;
+        }
+        .tw-hero-session-bar {
+            display: none;
+            margin-top: 0.9rem;
+            padding: 0.85rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(45, 212, 191, 0.32);
+            border-radius: 12px;
+        }
+        .tw-hero-session-bar.is-visible {
+            display: block;
+        }
+        .tw-hero-session-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.65rem;
+            font-size: 0.8125rem;
+            color: var(--ink-dark);
+        }
+        .tw-hero-session-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+        .tw-hero-session-actions .tw-btn,
+        .tw-hero-session-actions .tw-btn-2 {
+            min-height: 38px;
+            padding: 0.45rem 0.95rem;
+            font-size: 0.8125rem;
+            border-radius: 8px;
+        }
+
+        dialog#hero-auth-dialog {
+            margin: auto;
+            padding: 0;
+            background: #FFFFFF;
+            color: var(--ink);
+            border: 1px solid #CBD5E1;
+            border-radius: 14px;
+            max-width: 440px;
+            width: calc(100% - 1.5rem);
+            box-shadow: 0 20px 45px rgba(10, 14, 22, 0.35);
+        }
+        dialog#hero-auth-dialog[open] {
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100dvh - 2rem);
+        }
+        dialog#hero-auth-dialog:modal {
+            overscroll-behavior: contain;
+        }
+        dialog#hero-auth-dialog::backdrop {
+            background: rgba(10, 14, 22, 0.72);
+            backdrop-filter: blur(6px);
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+        .tw-dlg-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .tw-dlg-head h1 {
+            font-family: var(--display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 0;
+            line-height: 1.2;
+        }
+        .tw-dlg-close {
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            color: var(--ink);
+            border-radius: 8px;
+            min-width: 34px;
+            min-height: 34px;
+            padding: 0 0.55rem;
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+        .tw-dlg-body {
+            padding: 1.15rem 1.25rem 1.25rem;
+            overflow-y: auto;
+        }
+        .tw-dlg-field {
+            margin-bottom: 0.9rem;
+        }
+        .tw-dlg-label {
+            display: block;
+            font-family: var(--display);
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.3rem;
+        }
+        .tw-dlg-input {
+            width: 100%;
+            font: inherit;
+            font-size: max(1rem, 0.9rem);
+            color: var(--ink);
+            background: #FFFFFF;
+            border: 1.5px solid #94A3B8;
+            border-radius: 8px;
+            padding: 0.55rem 0.8rem;
+            min-height: 42px;
+        }
+        .tw-dlg-input:focus {
+            outline: none;
+            border-color: var(--teal-deep);
+            box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+        }
+        .tw-dlg-pw-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .tw-dlg-pw-toggle {
+            position: absolute;
+            right: 0.45rem;
+            background: #F3F5F8;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            color: var(--ink);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.28rem 0.55rem;
+            min-height: 30px;
+            cursor: pointer;
+        }
+        .tw-dlg-alert {
+            display: none;
+            padding: 0.65rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            margin-bottom: 0.9rem;
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #991B1B;
+        }
+        .tw-dlg-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            padding: 4px;
+            background: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            margin-bottom: 0.95rem;
+        }
+        .tw-dlg-tab {
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--slate);
+            font-family: var(--display);
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 0.45rem 0.65rem;
+            min-height: 36px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s, border-color 0.15s;
+        }
+        .tw-dlg-tab.is-active {
+            background: #FFFFFF;
+            color: var(--teal-deep);
+            border-color: #CBD5E1;
+            box-shadow: none;
+        }
+        .tw-dlg-hint {
+            font-size: 0.74rem;
+            color: var(--slate);
+            margin-top: 0.25rem;
+            line-height: 1.4;
+        }
+        .tw-dlg-choices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+            gap: 0.65rem;
+            margin: 1rem 0 0.85rem;
+        }
+        @media (max-width: 520px) {
+            .tw-hero-session-actions .tw-btn,
+            .tw-hero-session-actions .tw-btn-2 {
+                flex: 1 1 auto;
+            }
+        }
+    </style>
+</head>
+<body id="wrapwrap">
+
+    <!-- Main Navigation Bar -->
+    <header id="top" role="banner">
+        <div class="container">
+            <nav class="nav-wrapper" aria-label="Navigasi Utama">
+                <a href="twmapper.html" class="nav-brand" onclick="event.preventDefault(); window.location.href = window.location.protocol === 'file:' ? 'twmapper.html' : 'twmapper.html?_t=' + Date.now();" title="Muat ulang halaman TW Mapper">
+                    <img src="images/twmapper-logo.png" alt="TW Mapper Logo" style="border-radius: 8px;"/>
+                    <div class="nav-brand-group">
+                        <div class="nav-brand-title">TW Mapper</div>
+                        <div class="nav-brand-subtitle">mapping profesional<br/>dengan drone consumer</div>
+                    </div>
+                </a>
+
+                <ul class="nav-menu" role="menubar">
+                    <li role="none"><a role="menuitem" href="index.html" class="nav-link">&larr; Portal</a></li>
+                    <li role="none"><a role="menuitem" href="#kemudahan" class="nav-link">Kemudahan</a></li>
+                    <li role="none"><a role="menuitem" href="#kompatibilitas" class="nav-link">Perangkat</a></li>
+                    <li role="none"><a role="menuitem" href="#fitur" class="nav-link">Fitur</a></li>
+                    <li role="none"><a role="menuitem" href="lisensi.html" class="nav-link">Lisensi</a></li>
+                    <li role="none"><a role="menuitem" href="#kontak" class="nav-link">Kontak</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="tanya-jawab.html" class="tw-btn-2 tw-nav-btn tw-nav-desktop-only">
+                        Forum Tanya Jawab
+                    </a>
+                    <a href="#trial-hub" class="tw-btn tw-nav-btn tw-nav-desktop-only">
+                        Coba Gratis &darr;
+                    </a>
+                    <button id="tw-nav-toggle" class="tw-nav-toggle" aria-label="Buka Menu" onclick="toggleMobileNav()">
+                        <svg id="tw-nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="tw-mobile-dropdown" class="tw-mobile-dropdown">
+            <div class="container">
+                <ul class="tw-mobile-nav-list">
+                    <li><a href="index.html" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg><span>&larr; Portal WanDrone</span></a></li>
+                    <li><a href="#trial-hub" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link" style="color: var(--teal-deep); font-weight: 700;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Coba Gratis Sekarang</span></a></li>
+                    <li><a href="tanya-jawab.html" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link" style="color: var(--teal-deep); font-weight: 700;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span>Forum Tanya Jawab</span></a></li>
+                    <li><a href="#kemudahan" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><polyline points="9 11 12 14 22 4"></polyline></svg><span>Kemudahan</span></a></li>
+                    <li><a href="#kompatibilitas" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg><span>Perangkat</span></a></li>
+                    <li><a href="#fitur" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg><span>Fitur Unggulan</span></a></li>
+                    <li><a href="lisensi.html" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg><span>Lisensi</span></a></li>
+                    <li><a href="#kontak" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg><span>Sosial Media &amp; Kontak</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main id="wrap">
+
+        <!-- HERO SECTION: Authentic twstreamer Dark Band -->
+        <section class="tw-band tw-hero" id="hero">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h1>Pemetaan drone otonom, langsung di remote-mu.</h1>
+
+                        <p class="tw-standfirst">
+                            Rencanakan jalur terbang, ikuti kontur bukit secara presisi, dan kirim misi ke drone secara instan tanpa perlu repot membawa laptop ke lapangan.
+                        </p>
+
+                        <div class="tw-btns" style="margin-top: 1.5rem;">
+                            <a href="#trial-hub" class="tw-btn tw-btn-lg">Coba Gratis Sekarang</a>
+                            <a href="tanya-jawab.html" id="hero-cta-forum" class="tw-btn-2 tw-btn-lg">Forum Tanya Jawab</a>
+                        </div>
+
+                        <div class="tw-hero-sublinks">
+                            <span>Panduan cepat &amp; konsultasi:</span>
+                            <a href="#tutorial-video" class="tw-hero-link">Tonton Tutorial</a>
+                            <span class="tw-hero-link-sep">•</span>
+                            <a href="#kontak" class="tw-hero-link">Kontak</a>
+                            <span class="tw-hero-link-sep">•</span>
+                            <button type="button" id="hero-login-btn" class="tw-hero-login-btn" onclick="openHeroAuthDialog()">Login</button>
+                        </div>
+
+                        <div id="hero-session-bar" class="tw-hero-session-bar" aria-live="polite">
+                            <div class="tw-hero-session-head">
+                                <span id="hero-session-greeting">Masuk Akun WanDrone</span>
+                                <button type="button" onclick="handleHeroLogout()" style="background:none; border:none; color:#FCA5A5; font-size:0.78rem; font-weight:600; cursor:pointer; padding:0.15rem 0.25rem;">Keluar</button>
+                            </div>
+                            <div class="tw-hero-session-actions">
+                                <a href="console-lisensi.html" class="tw-btn">Lisensi WanDrone &rarr;</a>
+                                <a href="tanya-jawab.html" class="tw-btn-2">Forum Tanya Jawab &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6" style="margin-top: 2rem; display: flex; align-items: center; justify-content: center;">
+                        <img src="images/rc2_twmapper.png" alt="RC 2 dengan Layar Aplikasi TW Mapper" width="1000" height="1000" style="width: 100%; max-width: 480px; height: auto; display: block; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 30px rgba(45, 212, 191, 0.2)); border-radius: 6px;" loading="eager"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: ZONA COBA GRATIS & PANDUAN CEPAT (tw-side) -->
+        <section class="tw-side" id="trial-hub">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Mulai dalam 3 menit</h2>
+                        <p class="tw-standfirst">
+                            Dapatkan akses coba gratis, ikuti video panduan instalasi di remote, dan siapkan dokumen teknisnya.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8 tw-side-body">
+                        <div class="tw-rows">
+                            <!-- Row 1: APK Download -->
+                            <div class="tw-row">
+                                <div class="tw-tile">
+                                    <img src="images/twmapper-logo.png" alt="Aplikasi TW-Mapper" style="width: 64px; height: 64px; object-fit: contain; border-radius: 14px;"/>
+                                </div>
+                                <div>
+                                    <a class="tw-name" href="https://drive.google.com/drive/folders/1IRZfSgSEvMGJV2_kuAkfNvauF3xRmXWJ" target="_blank" rel="noopener" data-track="dl_tw_mapper">Aplikasi TW-Mapper</a>
+                                    <p class="tw-one">Pasang langsung di remote controller Anda dan rasakan kemudahan membuat misi pemetaan tanpa biaya di awal.</p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://drive.google.com/drive/folders/1IRZfSgSEvMGJV2_kuAkfNvauF3xRmXWJ" class="tw-btn" target="_blank" rel="noopener" data-track="dl_tw_mapper">Unduh Coba Gratis</a>
+                                </div>
+                            </div>
+
+                            <!-- Row 2: Video Tutorial -->
+                            <div class="tw-row" id="tutorial-video">
+                                <div class="tw-tile">
+                                    <img src="images/icon_youtube.svg" alt="Video Tutorial Instalasi &amp; Terbang" style="width: 64px; height: 64px; object-fit: contain; border-radius: 14px;"/>
+                                </div>
+                                <div>
+                                    <a class="tw-name" href="https://youtu.be/E2kpI9SfVjU?si=HTqeJLG2305BBvSH" target="_blank" rel="noopener" data-track="watch_tutorial">Video Tutorial Instalasi &amp; Terbang</a>
+                                    <p class="tw-one">Panduan visual cara instalasi di remote controller dan langkah demi langkah membuat jalur terbang hingga drone lepas landas.</p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://youtu.be/E2kpI9SfVjU?si=HTqeJLG2305BBvSH" class="tw-btn-2" target="_blank" rel="noopener" data-track="watch_tutorial">Tonton Tutorial</a>
+                                </div>
+                            </div>
+
+                            <!-- Row 3: TW Tweaks -->
+                            <div class="tw-row">
+                                <div class="tw-tile">
+                                    <img src="images/icon_tweaks.svg" alt="TW Tweaks Modul" style="width: 64px; height: 64px; object-fit: contain; border-radius: 14px;"/>
+                                </div>
+                                <div>
+                                    <a class="tw-name" href="https://drive.google.com/drive/folders/12jGLPBkPeKanBH6Q_wQsy15MSNK-XUpF?usp=sharing" target="_blank" rel="noopener" data-track="dl_tw_tweaks">TW Tweaks Modul</a>
+                                    <p class="tw-one">Modul pendukung sistem remote controller untuk mengaktifkan fitur Flash Inject instan (&lt; 1 detik tanpa dummy) serta performa optimal di lapangan.</p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://drive.google.com/drive/folders/12jGLPBkPeKanBH6Q_wQsy15MSNK-XUpF?usp=sharing" class="tw-btn-2" target="_blank" rel="noopener" data-track="dl_tw_tweaks">Unduh Modul</a>
+                                </div>
+                            </div>
+
+                            <!-- Row 4: WD Tweaks -->
+                            <div class="tw-row">
+                                <div class="tw-tile">
+                                    <img src="images/icon_wandrone_tweaks.svg" alt="WD Tweaks" style="width: 64px; height: 64px; object-fit: contain; border-radius: 14px;"/>
+                                </div>
+                                <div>
+                                    <a class="tw-name" href="https://drive.google.com/drive/folders/117QS-GAUmPoId0ijYeh1VBmEfWA1k83Q" target="_blank" rel="noopener" data-track="dl_wandrone_tweaks">WD Tweaks</a>
+                                    <p class="tw-one">Modul pendukung sistem remote controller untuk mengaktifkan fitur Flash Inject instan (&lt; 1 detik tanpa dummy) serta performa optimal di lapangan.</p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://drive.google.com/drive/folders/117QS-GAUmPoId0ijYeh1VBmEfWA1k83Q" class="tw-btn-2" target="_blank" rel="noopener" data-track="dl_wandrone_tweaks">Unduh Modul</a>
+                                </div>
+                            </div>
+
+                            <!-- Row 5: Dokumentasi Teknis -->
+                            <div class="tw-row">
+                                <div class="tw-tile">
+                                    <img src="images/icon_docs.svg" alt="Buku Panduan Teknis" style="width: 64px; height: 64px; object-fit: contain; border-radius: 14px;"/>
+                                </div>
+                                <div>
+                                    <a class="tw-name" href="https://tw-enterprise.github.io/TW-Mapper-Mobile-Docs/" target="_blank" rel="noopener" data-track="open_docs">Buku Panduan Teknis</a>
+                                    <p class="tw-one">Petunjuk lengkap pengoperasian fitur, persiapan file KML, konfigurasi peta offline, dan panduan keselamatan terbang.</p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://tw-enterprise.github.io/TW-Mapper-Mobile-Docs/" class="tw-btn-2" target="_blank" rel="noopener" data-track="open_docs">Buka Panduan</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: 3 KEMUDAHAN UTAMA (tw-side tw-side-alt) -->
+        <section class="tw-side tw-side-alt" id="kemudahan">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Kenapa TW-Mapper</h2>
+                        <p class="tw-standfirst">
+                            Dirancang untuk mengatasi kerumitan membawa laptop, panas terik di lapangan, dan kendala sinyal putus di area terpencil.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8 tw-side-body">
+                        <ol class="tw-steps">
+                            <li>
+                                <div>
+                                    <div class="tw-step-title">100% Mandiri Tanpa Laptop</div>
+                                    <div class="tw-step-desc">
+                                        Cukup bawa remote controller Anda ke lokasi survei. Rencanakan batas area, atur overlap foto, dan atur ketinggian langsung di layar genggam tanpa repot membuka laptop di bawah terik matahari.
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <div class="tw-step-title">Kirim Misi Instan (&lt; 1 Detik)</div>
+                                    <div class="tw-step-desc">
+                                        Fitur Flash Inject menyalurkan rute waypoint yang sudah dihitung langsung ke direktori resmi remote dalam sekejap mata melalui modul pendukung TW Tweaks / WD Tweaks / Fly Mod. Tanpa kabel transfer data, tanpa perlu berkas dummy.
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <div class="tw-step-title">Sinyal Putus Misi Tetap Berjalan</div>
+                                    <div class="tw-step-desc">
+                                        Misi dieksekusi secara otonom oleh otak autopilot firmware drone. Bila sinyal radio terhalang bukit atau pohon, drone tetap menyelesaikan pemotretan mandiri lalu pulang ke titik lepas landas (RTH) dengan selamat.
+                                    </div>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: COCOK DENGAN PERANGKATMU (tw-side) -->
+<section class="tw-side" id="kompatibilitas">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Cocok dengan perangkatmu</h2>
+                        <p class="tw-standfirst">
+                            Gunakan remote controller berlayar terintegrasi maupun smartphone Android dengan remote standar seri RC-N.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8 tw-side-body">
+                        <!-- Remote Controller Grid -->
+                        <h3 class="tw-h2" style="font-size: 1.25rem; margin-bottom: 0.85rem;">Remote Controller yang Didukung</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.875rem; margin-bottom: 2.25rem;">
+                            <!-- RC 2 -->
+                            <div style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 1rem 0.5rem; text-align: center;">
+                                <div style="height: 75px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem;">
+                                    <img src="images/rc2.png" alt="RC 2" style="max-height: 100%; max-width: 100%; object-fit: contain;"/>
+                                </div>
+                                <div style="font-family: var(--display); font-weight: 600; font-size: 0.9375rem; color: var(--ink);">RC 2</div>
+                                <div style="font-size: 0.75rem; color: var(--slate);">Layar 5.5" FHD</div>
+                            </div>
+
+                            <!-- RC Pro -->
+                            <div style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 1rem 0.5rem; text-align: center;">
+                                <div style="height: 75px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem;">
+                                    <img src="images/rcpro.png" alt="RC Pro" style="max-height: 100%; max-width: 100%; object-fit: contain;"/>
+                                </div>
+                                <div style="font-family: var(--display); font-weight: 600; font-size: 0.9375rem; color: var(--ink);">RC Pro</div>
+                                <div style="font-size: 0.75rem; color: var(--slate);">Layar 1000 nits</div>
+                            </div>
+
+                            <!-- RC Pro 2 -->
+                            <div style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 1rem 0.5rem; text-align: center;">
+                                <div style="height: 75px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem;">
+                                    <img src="images/rcpro2.png" alt="RC Pro 2" style="max-height: 100%; max-width: 100%; object-fit: contain;"/>
+                                </div>
+                                <div style="font-family: var(--display); font-weight: 600; font-size: 0.9375rem; color: var(--ink);">RC Pro 2</div>
+                                <div style="font-size: 0.75rem; color: var(--slate);">Generasi Baru</div>
+                            </div>
+
+                            <!-- HP / Tablet RC-N -->
+                            <div style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 1rem 0.5rem; text-align: center;">
+                                <div style="height: 75px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem;">
+                                    <img src="images/rcn.png" alt="HP / Tablet Android Seri RC-N" style="max-height: 100%; max-width: 100%; object-fit: contain;"/>
+                                </div>
+                                <div style="font-family: var(--display); font-weight: 600; font-size: 0.9375rem; color: var(--ink);">HP / Tablet</div>
+                                <div style="font-size: 0.75rem; color: var(--slate);">Seri RC-N1 / N2 / N3</div>
+                            </div>
+                        </div>
+
+                        <!-- Drone Models Grid -->
+                        <h3 class="tw-h2" style="font-size: 1.25rem; margin-bottom: 0.85rem;">Model Drone yang Didukung</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.875rem;">
+                            <!-- Mini 4 Pro -->
+                            <div style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 1rem 0.5rem; text-align: center;">
+                                <div style="height: 75px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem;">
+                                    <img src="images/mini4pro.png" alt="Mini 4 Pro" style="max-height: 100%; max-width: 100%; object-fit: contain;"/>
+                                </div>
+                                <div style="font-family: var(--display); font-weight: 600; font-size: 0.9375rem; color: var(--ink);">Mini 4 Pro</div>
+                            </div>
+
+                            <!-- Mini 5 Pro -->
+                            <div style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 1rem 0.5rem; text-align: center;">
+                                <div style="height: 75px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem;">
+                                    <img src="images/mini5pro.png" alt="Mini 5 Pro" style="max-height: 100%; max-width: 100%; object-fit: contain;"/>
+                                </div>
+                                <div style="font-family: var(--display); font-weight: 600; font-size: 0.9375rem; color: var(--ink);">Mini 5 Pro</div>
+                            </div>
+
+                            <!-- Air 3 -->
+                            <div style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 1rem 0.5rem; text-align: center;">
+                                <div style="height: 75px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem;">
+                                    <img src="images/air3.png" alt="Air 3" style="max-height: 100%; max-width: 100%; object-fit: contain;"/>
+                                </div>
+                                <div style="font-family: var(--display); font-weight: 600; font-size: 0.9375rem; color: var(--ink);">Air 3</div>
+                            </div>
+
+                            <!-- Air 3S -->
+                            <div style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 1rem 0.5rem; text-align: center;">
+                                <div style="height: 75px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem;">
+                                    <img src="images/air3s.png" alt="Air 3S" style="max-height: 100%; max-width: 100%; object-fit: contain;"/>
+                                </div>
+                                <div style="font-family: var(--display); font-weight: 600; font-size: 0.9375rem; color: var(--ink);">Air 3S</div>
+                            </div>
+
+                            <!-- Mavic 3 Series -->
+                            <div style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 1rem 0.5rem; text-align: center;">
+                                <div style="height: 75px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem;">
+                                    <img src="images/mavic3pro.png" alt="Mavic 3 Series" style="max-height: 100%; max-width: 100%; object-fit: contain;"/>
+                                </div>
+                                <div style="font-family: var(--display); font-weight: 600; font-size: 0.9375rem; color: var(--ink);">Mavic 3 Series</div>
+                            </div>
+
+                            <!-- Mavic 4 Pro -->
+                            <div style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 1rem 0.5rem; text-align: center;">
+                                <div style="height: 75px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem;">
+                                    <img src="images/mavic4pro.png" alt="Mavic 4 Pro" style="max-height: 100%; max-width: 100%; object-fit: contain;"/>
+                                </div>
+                                <div style="font-family: var(--display); font-weight: 600; font-size: 0.9375rem; color: var(--ink);">Mavic 4 Pro</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: FITUR UNGGULAN (tw-side tw-side-alt with Interactive Tabs) -->
+        <section class="tw-side tw-side-alt" id="fitur">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Fitur Unggulan</h2>
+                        <p class="tw-standfirst">
+                            Fitur pemetaan cerdas untuk hasil survei presisi, cepat, dan hemat baterai.
+                        </p>
+
+                        <!-- Tab Selection Buttons -->
+                        <div class="tw-tabs-nav">
+                            <button id="tab-btn-1" class="tw-tab-btn active" onclick="switchTab(1)">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 0.4rem; vertical-align: -2px;"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>Lahan &amp; Proyek
+                            </button>
+                            <button id="tab-btn-2" class="tw-tab-btn" onclick="switchTab(2)">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 0.4rem; vertical-align: -2px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>Transfer &amp; Kecepatan
+                            </button>
+                            <button id="tab-btn-3" class="tw-tab-btn" onclick="switchTab(3)">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 0.4rem; vertical-align: -2px;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>Bukit &amp; Struktur 3D
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8 tw-side-body">
+                        <!-- TAB 1: Lahan & Proyek -->
+                        <div id="tab-panel-1" class="tw-feature-grid">
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-art">
+                                    <img src="images/features/feat_kml_multi_boundaries.png" alt="KML Multi-Boundaries" loading="lazy"/>
+                                </div>
+                                <div class="tw-feature-body">
+                                    <h3>KML Multi-Boundaries</h3>
+                                    <p>Muat file KML banyak batas lahan atau sertifikat tanah sekaligus dalam satu proyek.</p>
+                                </div>
+                            </div>
+
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-art">
+                                    <img src="images/features/boustrophedon_grid.png" alt="Grid &amp; Zig-zag Otomatis" loading="lazy"/>
+                                </div>
+                                <div class="tw-feature-body">
+                                    <h3>Grid &amp; Zig-zag Otomatis</h3>
+                                    <p>Kalkulasi otomatis sudut jalur optimal, overlap, dan resolusi tanah (GSD) untuk ortofoto tajam.</p>
+                                </div>
+                            </div>
+
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-art">
+                                    <img src="images/features/speed_clamping.png" alt="Speed Clamping Aman" loading="lazy"/>
+                                </div>
+                                <div class="tw-feature-body">
+                                    <h3>Speed Clamping Aman</h3>
+                                    <p>Mencegah drone terbang terlalu cepat saat memotret sehingga foto bebas blur.</p>
+                                </div>
+                            </div>
+
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-art">
+                                    <img src="images/features/corridor_buffer.png" alt="Asymmetrical Corridor" loading="lazy"/>
+                                </div>
+                                <div class="tw-feature-body">
+                                    <h3>Asymmetrical Corridor</h3>
+                                    <p>Ideal untuk pemetaan koridor jalan raya, jalur transmisi, atau sungai dengan batas asimetris.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: Transfer & Kecepatan -->
+                        <div id="tab-panel-2" class="tw-feature-grid" style="display: none;">
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-art">
+                                    <img src="images/features/flash_inject.png" alt="Flash Inject Instan" loading="lazy"/>
+                                </div>
+                                <div class="tw-feature-body">
+                                    <h3>Flash Inject Instan</h3>
+                                    <p>Injeksi jalur misi tanpa dummy ke aplikasi remote dalam hitungan milidetik melalui integrasi modul TW Tweaks / WD Tweaks / Fly Mod.</p>
+                                </div>
+                            </div>
+
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-art">
+                                    <img src="images/features/fleet_sync.png" alt="Direct &amp; Fleet Sync" loading="lazy"/>
+                                </div>
+                                <div class="tw-feature-body">
+                                    <h3>Direct &amp; Fleet Sync</h3>
+                                    <p>Sinkronisasi proyek dan jalur misi antar sesama remote rekan tim via jaringan lokal tanpa kuota.</p>
+                                </div>
+                            </div>
+
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-art">
+                                    <img src="images/features/offline_maps.png" alt="100% Peta Offline" loading="lazy"/>
+                                </div>
+                                <div class="tw-feature-body">
+                                    <h3>100% Peta Offline</h3>
+                                    <p>Unduh peta satelit sebelum ke lapangan. Citra resolusi tinggi tetap jernih tanpa sinyal seluler.</p>
+                                </div>
+                            </div>
+
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-art">
+                                    <img src="images/features/dem_server.png" alt="Local Elevation Server" loading="lazy"/>
+                                </div>
+                                <div class="tw-feature-body">
+                                    <h3>Local Elevation Server</h3>
+                                    <p>Menyimpan data elevasi kontur permukaan tanah di remote agar fungsi elevasi bekerja offline.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: Bukit & Struktur 3D -->
+                        <div id="tab-panel-3" class="tw-feature-grid" style="display: none;">
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-art">
+                                    <img src="images/features/follow_terrain.png" alt="Follow Terrain (Elevasi Bukit)" loading="lazy"/>
+                                </div>
+                                <div class="tw-feature-body">
+                                    <h3>Follow Terrain (Elevasi Bukit)</h3>
+                                    <p>Drone otomatis terbang naik-turun mengikuti kontur tanah perbukitan sehingga GSD konstan.</p>
+                                </div>
+                            </div>
+
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-art">
+                                    <img src="images/features/split_mission.png" alt="Split Misi Multi-Baterai" loading="lazy"/>
+                                </div>
+                                <div class="tw-feature-body">
+                                    <h3>Split Misi Multi-Baterai</h3>
+                                    <p>Membagi area luas menjadi beberapa sub-misi sesuai kapasitas baterai tanpa area terlewat.</p>
+                                </div>
+                            </div>
+
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-art">
+                                    <img src="images/features/orbit_helix.png" alt="Orbit Helix Spiral 3D" loading="lazy"/>
+                                </div>
+                                <div class="tw-feature-body">
+                                    <h3>Orbit Helix Spiral 3D</h3>
+                                    <p>Pola terbang spiral mengitari objek vertikal (gedung, tower) yang hemat baterai untuk model 3D.</p>
+                                </div>
+                            </div>
+
+                            <div class="tw-feature-card">
+                                <div class="tw-feature-art">
+                                    <img src="images/features/breakpoint_resume.png" alt="Breakpoint Resume Otomatis" loading="lazy"/>
+                                </div>
+                                <div class="tw-feature-body">
+                                    <h3>Breakpoint Resume Otomatis</h3>
+                                    <p>Ganti baterai di tengah jalan, drone otomatis melanjutkan misi langsung dari titik foto terakhir.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: PILIHAN LISENSI (tw-side) -->
+        <section class="tw-side" id="lisensi">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Pilihan lisensi</h2>
+                        <p class="tw-standfirst">
+                            Pilihan paket lisensi resmi untuk remote controller Anda dengan dukungan teknis penuh dan pembaruan berkala.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8 tw-side-body">
+                        <div style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+                            <h3 style="font-family: var(--display); font-size: 1.45rem; font-weight: 700; color: var(--ink); margin-bottom: 0.6rem; line-height: 1.3;">
+                                Siap Meningkatkan Operasional Pemetaan Anda?
+                            </h3>
+                            <p style="font-size: 0.9375rem; color: var(--slate); line-height: 1.6; margin-bottom: 1.5rem;">
+                                Buka potensi penuh remote controller Anda dengan TW-Mapper. Dapatkan rincian paket lisensi, perbandingan fitur, panduan aktivasi, serta akses portal resmi <strong>Lisensi TW</strong>.
+                            </p>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;" class="tw-btns-inline">
+                                <a href="lisensi.html" class="tw-btn tw-btn-lg" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                                    <span>Info Lisensi TW-Mapper &rarr;</span>
+                                </a>
+                                <a href="https://fly.arkana.co.id/tweaker/" target="_blank" rel="noopener" class="tw-btn-tw tw-btn-lg" style="display: inline-flex; align-items: center; gap: 0.45rem;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14L21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+                                    <span>Lisensi TW &nearr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+
+        <!-- SECTION FAQ RINGKAS & TANYA JAWAB (tw-side) -->
+        <section class="tw-side" id="faq">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem;">
+                            <span class="tw-chip-solid">FAQ</span>
+                            <span class="tw-chip">Bantuan Cepat</span>
+                        </div>
+                        <h2 class="tw-h2">Pertanyaan umum</h2>
+                        <p class="tw-standfirst">
+                            Jawaban ringkas seputar operasional TW-Mapper di lapangan, lisensi perangkat, dukungan drone &amp; remote, serta berkas misi.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8 tw-side-body">
+                        <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.5rem;">
+                            
+                            <!-- FAQ Item 1 -->
+                            <details style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; transition: all 0.2s ease; box-shadow: 0 1px 3px rgba(10, 14, 22, 0.03);" ontoggle="this.style.borderColor = this.open ? 'var(--teal-hover)' : 'var(--line)'; this.style.backgroundColor = this.open ? '#FAFBFD' : '#FFFFFF';">
+                                <summary style="padding: 1.1rem 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; font-family: var(--display); font-size: 1.0625rem; font-weight: 600; color: var(--ink); user-select: none;">
+                                    <span>Lisensi TW-Mapper berlaku untuk berapa perangkat (Paket Hobby vs Paket Pro)?</span>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--teal-deep);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </summary>
+                                <div style="padding: 0 1.25rem 1.25rem 1.25rem; color: var(--slate); font-size: 0.9375rem; line-height: 1.65; border-top: 1px solid var(--line); margin-top: 0.25rem; padding-top: 0.85rem;">
+                                    <p style="margin-bottom: 0.5rem;"><strong style="color: var(--ink);">Paket Hobby:</strong> Berlaku resmi untuk 2 perangkat aktif bersamaan (misalnya 1 unit remote controller layar dan 1 unit smartphone Android cadangan).</p>
+                                    <p style="margin-bottom: 0;"><strong style="color: var(--ink);">Paket Pro:</strong> Berlaku resmi untuk 2 perangkat aktif bersamaan (misalnya 1 unit remote controller RC 2 / RC Pro dan 1 unit smartphone Android cadangan) untuk fleksibilitas kerja di lapangan.</p>
+                                </div>
+                            </details>
+
+                            <!-- FAQ Item: Flash Inject & TW Tweaks -->
+                            <details style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; transition: all 0.2s ease; box-shadow: 0 1px 3px rgba(10, 14, 22, 0.03);" ontoggle="this.style.borderColor = this.open ? 'var(--teal-hover)' : 'var(--line)'; this.style.backgroundColor = this.open ? '#FAFBFD' : '#FFFFFF';">
+                                <summary style="padding: 1.1rem 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; font-family: var(--display); font-size: 1.0625rem; font-weight: 600; color: var(--ink); user-select: none;">
+                                    <span>Apakah fitur Flash Inject membutuhkan modul TW Tweaks / Fly Mod?</span>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--teal-deep);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </summary>
+                                <div style="padding: 0 1.25rem 1.25rem 1.25rem; color: var(--slate); font-size: 0.9375rem; line-height: 1.65; border-top: 1px solid var(--line); margin-top: 0.25rem; padding-top: 0.85rem;">
+                                    Ya. Fitur <strong>Injeksi KMZ DJI Fly &amp; Flash Inject Instan</strong> mentransfer rute waypoint secara instan (&lt; 1 detik tanpa berkas dummy) ke aplikasi penerbangan remote dengan integrasi modul <strong>TW Tweaks / Fly Mod</strong>. Fitur injeksi ini sudah <strong>Terbuka</strong> baik pada <strong>Paket Hobby</strong> maupun <strong>Paket Pro</strong> (sedangkan fitur <strong>Drone Tools: FCC Boost, Altitude, ATTI, LED</strong> dikhususkan untuk <strong>Paket Pro</strong>).
+                                </div>
+                            </details>
+
+                            <!-- FAQ Item 2 -->
+                            <details style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; transition: all 0.2s ease; box-shadow: 0 1px 3px rgba(10, 14, 22, 0.03);" ontoggle="this.style.borderColor = this.open ? 'var(--teal-hover)' : 'var(--line)'; this.style.backgroundColor = this.open ? '#FAFBFD' : '#FFFFFF';">
+                                <summary style="padding: 1.1rem 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; font-family: var(--display); font-size: 1.0625rem; font-weight: 600; color: var(--ink); user-select: none;">
+                                    <span>Apakah bisa membuat misi otomatis dari berkas KML, atau harus menggambar manual?</span>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--teal-deep);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </summary>
+                                <div style="padding: 0 1.25rem 1.25rem 1.25rem; color: var(--slate); font-size: 0.9375rem; line-height: 1.65; border-top: 1px solid var(--line); margin-top: 0.25rem; padding-top: 0.85rem;">
+                                    Pemetaan Poligon &amp; Jalur Koridor terbuka penuh di <strong>Paket Hobby</strong> maupun <strong>Paket Pro</strong>. Seluruh parameter penerbangan dapat diatur otomatis di TW-Mapper (ketinggian terbang, kecepatan, interval foto, heading kamera, dan persentase overlap). Khusus pada <strong>Paket Pro</strong>, fitur <strong>Pemetaan Multi-Area / Multi-Blok (KML/KMZ)</strong> serta <strong>Follow Terrain 3D (DEM, GeoTIFF &amp; Kontur)</strong> terbuka penuh untuk menangani banyak blok lahan sekaligus.
+                                </div>
+                            </details>
+
+                            <!-- FAQ Item 3 -->
+                            <details style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; transition: all 0.2s ease; box-shadow: 0 1px 3px rgba(10, 14, 22, 0.03);" ontoggle="this.style.borderColor = this.open ? 'var(--teal-hover)' : 'var(--line)'; this.style.backgroundColor = this.open ? '#FAFBFD' : '#FFFFFF';">
+                                <summary style="padding: 1.1rem 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; font-family: var(--display); font-size: 1.0625rem; font-weight: 600; color: var(--ink); user-select: none;">
+                                    <span>Drone apa saja yang didukung untuk pemetaan dengan TW-Mapper?</span>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--teal-deep);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </summary>
+                                <div style="padding: 0 1.25rem 1.25rem 1.25rem; color: var(--slate); font-size: 0.9375rem; line-height: 1.65; border-top: 1px solid var(--line); margin-top: 0.25rem; padding-top: 0.85rem;">
+                                    TW-Mapper mendukung armada drone modern: <strong>Mini 4 Pro</strong>, <strong>Mini 5 Pro</strong>, <strong>Air 3</strong>, <strong>Air 3S</strong>, <strong>Mavic 3 Series</strong> (Mavic 3, Mavic 3 Classic, Mavic 3 Pro), dan <strong>Mavic 4 Pro</strong>.
+                                </div>
+                            </details>
+
+                            <!-- FAQ Item 4 -->
+                            <details style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; transition: all 0.2s ease; box-shadow: 0 1px 3px rgba(10, 14, 22, 0.03);" ontoggle="this.style.borderColor = this.open ? 'var(--teal-hover)' : 'var(--line)'; this.style.backgroundColor = this.open ? '#FAFBFD' : '#FFFFFF';">
+                                <summary style="padding: 1.1rem 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; font-family: var(--display); font-size: 1.0625rem; font-weight: 600; color: var(--ink); user-select: none;">
+                                    <span>Remote controller apa saja yang didukung untuk TW-Mapper?</span>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--teal-deep);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </summary>
+                                <div style="padding: 0 1.25rem 1.25rem 1.25rem; color: var(--slate); font-size: 0.9375rem; line-height: 1.65; border-top: 1px solid var(--line); margin-top: 0.25rem; padding-top: 0.85rem;">
+                                    TW-Mapper mendukung <strong>RC 2</strong>, <strong>RC Pro</strong>, <strong>RC Pro 2</strong>, serta smartphone atau tablet Android yang terhubung ke remote seri <strong>RC-N</strong> (RC-N1, RC-N2, RC-N3 via TW Tweaks / WD Tweaks / Fly Mod atau Shizuku).
+                                </div>
+                            </details>
+
+                            <!-- FAQ Item 5 -->
+                            <details style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; transition: all 0.2s ease; box-shadow: 0 1px 3px rgba(10, 14, 22, 0.03);" ontoggle="this.style.borderColor = this.open ? 'var(--teal-hover)' : 'var(--line)'; this.style.backgroundColor = this.open ? '#FAFBFD' : '#FFFFFF';">
+                                <summary style="padding: 1.1rem 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; font-family: var(--display); font-size: 1.0625rem; font-weight: 600; color: var(--ink); user-select: none;">
+                                    <span>Apakah aplikasi TW-Mapper membutuhkan koneksi internet saat di lapangan?</span>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--teal-deep);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </summary>
+                                <div style="padding: 0 1.25rem 1.25rem 1.25rem; color: var(--slate); font-size: 0.9375rem; line-height: 1.65; border-top: 1px solid var(--line); margin-top: 0.25rem; padding-top: 0.85rem;">
+                                    Tidak. TW-Mapper didesain 100% mandiri untuk operasional luring (<em>offline</em>). Selama Anda telah mengunduh data cache peta satelit area kerja saat di basecamp atau hotel, remote dan drone dapat menjalankan misi pemetaan secara penuh tanpa memerlukan kuota internet maupun sinyal seluler di remote area.
+                                </div>
+                            </details>
+
+                            <!-- FAQ Item 6: Root / Modifikasi Fisik -->
+                            <details style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; transition: all 0.2s ease; box-shadow: 0 1px 3px rgba(10, 14, 22, 0.03);" ontoggle="this.style.borderColor = this.open ? 'var(--teal-hover)' : 'var(--line)'; this.style.backgroundColor = this.open ? '#FAFBFD' : '#FFFFFF';">
+                                <summary style="padding: 1.1rem 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; font-family: var(--display); font-size: 1.0625rem; font-weight: 600; color: var(--ink); user-select: none;">
+                                    <span>Apakah perlu melakukan modifikasi fisik atau rooting pada drone maupun remote?</span>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--teal-deep);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </summary>
+                                <div style="padding: 0 1.25rem 1.25rem 1.25rem; color: var(--slate); font-size: 0.9375rem; line-height: 1.65; border-top: 1px solid var(--line); margin-top: 0.25rem; padding-top: 0.85rem;">
+                                    <strong>Sama sekali tidak.</strong> Drone dan remote controller Anda tetap 100% berstatus original standar pabrik. Tidak ada pembongkaran perangkat keras (<em>hardware</em>), tidak ada modifikasi firmware yang membahayakan, dan seluruh sistem remote tetap aman.
+                                </div>
+                            </details>
+
+                            <!-- FAQ Item 7: Dynamic Speed Clamping -->
+                            <details style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; transition: all 0.2s ease; box-shadow: 0 1px 3px rgba(10, 14, 22, 0.03);" ontoggle="this.style.borderColor = this.open ? 'var(--teal-hover)' : 'var(--line)'; this.style.backgroundColor = this.open ? '#FAFBFD' : '#FFFFFF';">
+                                <summary style="padding: 1.1rem 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; font-family: var(--display); font-size: 1.0625rem; font-weight: 600; color: var(--ink); user-select: none;">
+                                    <span>Mengapa slider kecepatan drone (speed) dibatasi otomatis dan tidak bisa dinaikkan maksimal?</span>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--teal-deep);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </summary>
+                                <div style="padding: 0 1.25rem 1.25rem 1.25rem; color: var(--slate); font-size: 0.9375rem; line-height: 1.65; border-top: 1px solid var(--line); margin-top: 0.25rem; padding-top: 0.85rem;">
+                                    Sistem TW-Mapper mengaktifkan proteksi cerdas <strong>Dynamic Speed Clamping</strong>. Fitur ini menghitung batas kecepatan terbang aman berdasarkan ketinggian terbang, persentase overlap, dan interval buka-tutup rana kamera (terutama pada resolusi 48 MP). Kecepatan disesuaikan otomatis agar kartu memori MicroSD drone sempat memproses dan menyimpan file foto, mencegah risiko foto terlewat atau tidak terekam (<em>anti foto bolong</em>).
+                                </div>
+                            </details>
+
+                        </div>
+
+                        <!-- Card CTA Forum Tanya Jawab Komunitas -->
+                        <div style="background: var(--mist); border: 1px solid var(--line); border-radius: 8px; padding: 1.35rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+                            <div>
+                                <div style="font-family: var(--display); font-size: 1.125rem; font-weight: 700; color: var(--ink); margin-bottom: 0.25rem;">Punya Pertanyaan Teknis Lain?</div>
+                                <div style="font-size: 0.875rem; color: var(--slate);">Diskusikan kendala pemetaan di lapangan dan temukan solusi bersama tim teknis di Forum Tanya Jawab Komunitas Pilot.</div>
+                            </div>
+                            <a href="tanya-jawab.html" class="tw-btn">
+                                <span>Buka Forum Tanya Jawab Komunitas &rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+
+        <!-- SECTION 6: MEDIA SOSIAL & KONTAK WANDRONE (tw-side tw-side-alt) -->
+        <section class="tw-side tw-side-alt" id="kontak">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Terhubung dengan WanDrone</h2>
+                        <p class="tw-standfirst">
+                            Ikuti media sosial resmi kami untuk tutorial terbaru, tips praktis pemetaan lapangan, dan konsultasi langsung.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8 tw-side-body">
+                        <div class="tw-rows">
+                            <!-- Instagram WanDrone -->
+                            <div class="tw-row">
+                                <div class="tw-tile">
+                                    <img src="images/icon_instagram.svg" alt="Instagram WanDrone" style="width: 64px; height: 64px; object-fit: contain; border-radius: 14px;"/>
+                                </div>
+                                <div>
+                                    <span class="tw-name">Instagram WanDrone</span>
+                                    <p class="tw-one">Update dokumentasi proyek, tips survei drone, dan foto kegiatan pemetaan.</p>
+                                    <p class="tw-chips">
+                                        <span class="tw-chip">@wan.drone.plg</span>
+                                    </p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://instagram.com/wan.drone.plg" class="tw-btn-2" target="_blank" rel="noopener">Kunjungi Instagram</a>
+                                </div>
+                            </div>
+
+                            <!-- Instagram Throttle Warriors -->
+                            <div class="tw-row">
+                                <div class="tw-tile">
+                                    <img src="images/icon_instagram.svg" alt="Instagram Throttle Warriors" style="width: 64px; height: 64px; object-fit: contain; border-radius: 14px;"/>
+                                </div>
+                                <div>
+                                    <span class="tw-name">Instagram Throttle Warriors</span>
+                                    <p class="tw-one">Komunitas dan pengembangan aplikasi TW Streamer &amp; TW-Mapper.</p>
+                                    <p class="tw-chips">
+                                        <span class="tw-chip">@throttle_warriors</span>
+                                    </p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://www.instagram.com/throttle_warriors/" class="tw-btn-2" target="_blank" rel="noopener">Kunjungi Instagram</a>
+                                </div>
+                            </div>
+
+                            <!-- TikTok -->
+                            <div class="tw-row">
+                                <div class="tw-tile">
+                                    <img src="images/icon_tiktok.svg" alt="TikTok WanDrone" style="width: 64px; height: 64px; object-fit: contain; border-radius: 14px;"/>
+                                </div>
+                                <div>
+                                    <span class="tw-name">TikTok Official</span>
+                                    <p class="tw-one">Video pendek tutorial lapangan, ulasan fitur, dan demonstrasi praktis.</p>
+                                    <p class="tw-chips">
+                                        <span class="tw-chip">@wan.drone</span>
+                                    </p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://tiktok.com/@wan.drone" class="tw-btn-2" target="_blank" rel="noopener">Kunjungi TikTok</a>
+                                </div>
+                            </div>
+
+                            <!-- YouTube -->
+                            <div class="tw-row">
+                                <div class="tw-tile">
+                                    <img src="images/icon_youtube.svg" alt="YouTube WanDrone" style="width: 64px; height: 64px; object-fit: contain; border-radius: 14px;"/>
+                                </div>
+                                <div>
+                                    <span class="tw-name">YouTube Channel</span>
+                                    <p class="tw-one">Tutorial lengkap panduan instalasi, pemetaan 3D, dan rekaman webinar teknis.</p>
+                                    <p class="tw-chips">
+                                        <span class="tw-chip">@wandroneapp</span>
+                                    </p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://www.youtube.com/@wandroneapp" class="tw-btn-2" target="_blank" rel="noopener">Buka YouTube</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kontak Resmi: Informasi Lisensi & Product Knowledge -->
+                        <div style="background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; margin-top: 1.5rem;">
+                            <!-- Bagian 1: Informasi Lisensi & Aktivasi (Jejen) -->
+                            <div style="padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); margin-bottom: 1.25rem;">
+                                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
+                                    <div style="font-family: var(--display); font-size: 1.15rem; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 0.5rem;">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--teal-deep); flex-shrink: 0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                        <span>INFORMASI LISENSI &amp; AKTIVASI</span>
+                                    </div>
+                                    <a href="lisensi.html" class="tw-btn-2" style="font-size: 0.8125rem; padding: 0.35rem 0.75rem; min-height: 32px; display: inline-flex; align-items: center;">
+                                        Lihat Informasi Lisensi &rarr;
+                                    </a>
+                                </div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                                    <div>
+                                        <span style="font-size: 0.85rem; color: var(--slate);">Narahubung Lisensi:</span>
+                                        <strong style="font-family: var(--display); font-size: 1.15rem; color: var(--ink); margin-left: 0.25rem;">Jejen</strong>
+                                        <p style="font-size: 0.85rem; color: var(--slate); margin-top: 0.25rem; margin-bottom: 0;">
+                                            Layanan aktivasi perangkat remote controller dan administrasi akun lisensi resmi.
+                                        </p>
+                                    </div>
+                                    <a href="https://wa.me/6285199391551?text=Halo%20Jejen,%20saya%20ingin%20informasi%20lisensi%20TW-Mapper" target="_blank" rel="noopener" class="tw-btn-wa" style="font-size: 0.875rem; padding: 0.5rem 1.1rem; min-height: 38px; display: inline-flex; align-items: center; gap: 0.45rem;">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                        <span>Hubungi Jejen &rarr;</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Bagian 2: Product Knowledge (Ian, Upay & Wan) -->
+                            <div>
+                                <div style="font-family: var(--display); font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--teal-deep); flex-shrink: 0;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                                    <span>PRODUCT KNOWLEDGE &amp; KONSULTASI TEKNIS</span>
+                                </div>
+                                <p style="font-size: 0.875rem; color: var(--slate); margin-bottom: 1rem;">
+                                    Untuk informasi produk, fitur aplikasi, panduan penggunaan, dan konsultasi teknis di lapangan:
+                                </p>
+                                <div class="row">
+                                    <div class="col-md-4" style="margin-bottom: 0.75rem;">
+                                        <div style="background: var(--mist); border: 1px solid #CBD5E1; border-radius: 10px; padding: 0.9rem; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                                            <div style="font-family: var(--display); font-weight: 700; font-size: 1.15rem; color: var(--ink); margin-bottom: 0.6rem;">Ian</div>
+                                            <a href="https://wa.me/6285199391551?text=Halo%20Ian,%20saya%20ingin%20konsultasi%20teknis%20TW-Mapper" target="_blank" rel="noopener" class="tw-btn-2" style="font-size: 0.8125rem; padding: 0.45rem 0.75rem; min-height: 38px; display: inline-flex; align-items: center; justify-content: center; width: 100%; text-decoration: none;">
+                                                <span>Hubungi Ian &rarr;</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4" style="margin-bottom: 0.75rem;">
+                                        <div style="background: var(--mist); border: 1px solid #CBD5E1; border-radius: 10px; padding: 0.9rem; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                                            <div style="font-family: var(--display); font-weight: 700; font-size: 1.15rem; color: var(--ink); margin-bottom: 0.6rem;">Upay</div>
+                                            <a href="https://wa.me/628111969111?text=Halo%20Upay,%20saya%20ingin%20konsultasi%20teknis%20TW-Mapper" target="_blank" rel="noopener" class="tw-btn-2" style="font-size: 0.8125rem; padding: 0.45rem 0.75rem; min-height: 38px; display: inline-flex; align-items: center; justify-content: center; width: 100%; text-decoration: none;">
+                                                <span>Hubungi Upay &rarr;</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4" style="margin-bottom: 0.75rem;">
+                                        <div style="background: var(--mist); border: 1px solid #CBD5E1; border-radius: 10px; padding: 0.9rem; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                                            <div style="font-family: var(--display); font-weight: 700; font-size: 1.15rem; color: var(--ink); margin-bottom: 0.6rem;">Wan</div>
+                                            <a href="https://wa.me/6285175009498?text=Halo%20Wan,%20saya%20ingin%20konsultasi%20teknis%20TW-Mapper" target="_blank" rel="noopener" class="tw-btn-2" style="font-size: 0.8125rem; padding: 0.45rem 0.75rem; min-height: 38px; display: inline-flex; align-items: center; justify-content: center; width: 100%; text-decoration: none;">
+                                                <span>Hubungi Wan &rarr;</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: END BAND (.tw-band.tw-band-end) -->
+        <section class="tw-band tw-band-end">
+            <div class="container tw-close">
+                <h2 class="tw-h2">Siap begitu remote-mu siap.</h2>
+                <p>
+                    Coba gratis sekarang dan diskusikan pertanyaan teknis Anda langsung bersama tim &amp; komunitas pilot di Forum Tanya Jawab.
+                </p>
+                <p class="tw-btns">
+                    <a href="#trial-hub" class="tw-btn tw-btn-lg">Unduh Coba Gratis</a>
+                    <a href="tanya-jawab.html" class="tw-btn-2 tw-btn-lg">Buka Forum Tanya Jawab</a>
+                </p>
+                <div style="margin-top: 1rem; font-size: 0.875rem; color: var(--muted-dark);">
+                    Butuh respon cepat? <a href="https://wa.me/6285175009498" target="_blank" rel="noopener" class="tw-hero-link">Hubungi Kontak &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER (Authentic twstreamer dark footer) -->
+    <footer class="tw-band">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4" style="margin-bottom: 1.5rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+                        <img src="favicon.png" alt="WanDrone" width="28" height="28"/>
+                        <span style="font-family: var(--display); font-size: 1.25rem; font-weight: 700; color: var(--ink-dark);">WanDrone</span>
+                    </div>
+                    <ul class="tw-list">
+                        <li><span>Solusi Pemetaan Drone Otonom</span></li>
+                        <li><span style="display:inline-flex;align-items:center;gap:0.45rem;"><img src="images/icon_instagram.svg" alt="" width="20" height="20" style="width:20px;height:20px;border-radius:5px;flex-shrink:0;"/>Instagram WanDrone: <a href="https://instagram.com/wan.drone.plg" target="_blank" rel="noopener">@wan.drone.plg</a></span></li>
+                        <li><span style="display:inline-flex;align-items:center;gap:0.45rem;"><img src="images/icon_instagram.svg" alt="" width="20" height="20" style="width:20px;height:20px;border-radius:5px;flex-shrink:0;"/>Instagram Throttle Warriors: <a href="https://www.instagram.com/throttle_warriors/" target="_blank" rel="noopener">@throttle_warriors</a></span></li>
+                        <li><span style="display:inline-flex;align-items:center;gap:0.45rem;"><img src="images/icon_tiktok.svg" alt="" width="20" height="20" style="width:20px;height:20px;border-radius:5px;flex-shrink:0;"/>TikTok: <a href="https://tiktok.com/@wan.drone" target="_blank" rel="noopener">@wan.drone</a></span></li>
+                        <li><span style="display:inline-flex;align-items:center;gap:0.45rem;"><img src="images/icon_youtube.svg" alt="" width="20" height="20" style="width:20px;height:20px;border-radius:5px;flex-shrink:0;"/>YouTube: <a href="https://www.youtube.com/@wandroneapp" target="_blank" rel="noopener">@wandroneapp</a></span></li>
+                        <li><a href="wandroneplg.html" style="color: var(--teal); font-weight: 600;">Jasa Sewa Drone Palembang &rarr;</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4" style="margin-bottom: 1.5rem;">
+                    <h3 class="tw-h2">Navigasi</h3>
+                    <ul class="tw-list">
+                        <li><a href="index.html" style="color: var(--teal); font-weight: 600;">&larr; Portal Utama WanDrone</a></li>
+                        <li><a href="#trial-hub" style="color: var(--teal); font-weight: 600;">Zona Coba Gratis &amp; Panduan</a></li>
+                        <li><a href="tanya-jawab.html" style="color: var(--teal); font-weight: 600;">Forum Tanya Jawab Komunitas</a></li>
+                        <li><a href="#kemudahan">3 Kemudahan Utama</a></li>
+                        <li><a href="#fitur">Fitur Unggulan</a></li>
+                        <li><a href="#kompatibilitas">Kompatibilitas Perangkat</a></li>
+                        <li><a href="lisensi.html">Info Lisensi TW-Mapper</a></li>
+                        <li><a href="console-lisensi.html" style="color: var(--teal); font-weight: 600;">Lisensi WanDrone &rarr;</a> <span style="color: var(--muted-dark); font-size: 0.78rem;">(WD Tweaks &amp; Ortho)</span></li>
+                        <li><a href="https://fly.arkana.co.id/tweaker/" target="_blank" rel="noopener" style="color: #FBBF24; font-weight: 600;">Lisensi TW &nearr;</a> <span style="color: var(--muted-dark); font-size: 0.78rem;">(TW-Mapper)</span></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4" style="margin-bottom: 1.5rem;">
+                    <h3 class="tw-h2">Narahubung Resmi</h3>
+                    <ul class="tw-list">
+                        <li><span>Informasi Lisensi: <strong>Jejen</strong></span></li>
+                        <li><span>Product Knowledge: <strong>Ian, Upay &amp; Wan</strong></span></li>
+                        <li style="margin-top: 0.5rem;"><a href="#kontak" class="tw-foot-link" style="color: var(--teal); font-weight: 600;">Lihat Kontak Resmi &rarr;</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Brand & Ecosystem Logos -->
+            <div class="tw-foot-brands" style="margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--line-dark); display: flex; align-items: center; justify-content: center; gap: 2.5rem; flex-wrap: wrap;">
+                <a href="index.html" aria-label="WanDrone" style="display: inline-flex; align-items: center; text-decoration: none; opacity: 0.9; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
+                    <img src="images/wandrone-logo-white.png" alt="WanDrone" style="height: 38px; width: auto; max-width: 160px; object-fit: contain; display: block;"/>
+                </a>
+                <span style="color: var(--line-dark); font-size: 1.25rem; user-select: none;">•</span>
+                <a href="https://www.twstreamer.app/" target="_blank" rel="noopener" aria-label="Throttle Warriors" style="display: inline-flex; align-items: center; text-decoration: none; opacity: 0.9; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
+                    <img src="images/throttle-warrior-logo.png" alt="Throttle Warriors" style="height: 38px; width: auto; max-width: 160px; object-fit: contain; display: block;"/>
+                </a>
+            </div>
+
+            <div class="tw-foot-legal" style="margin-top: 1.5rem; padding-top: 1.25rem;">
+                <span>&copy; 2026 WanDrone.</span>
+                <span>DJI &amp; produk terkait adalah merek dagang SZ DJI Technology Co., Ltd.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Script for Tabs -->
+    <script>
+        function switchTab(index) {
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById('tab-btn-' + i);
+                const panel = document.getElementById('tab-panel-' + i);
+                if (btn && panel) {
+                    if (i === index) {
+                        btn.classList.add('active');
+                        panel.style.display = 'grid';
+                    } else {
+                        btn.classList.remove('active');
+                        panel.style.display = 'none';
+                    }
+                }
+            }
+        }
+
+        function toggleMobileNav(forceState) {
+            const dd = document.getElementById('tw-mobile-dropdown');
+            const icon = document.getElementById('tw-nav-icon');
+            if (!dd) return;
+            const shouldOpen = (forceState !== undefined) ? forceState : !dd.classList.contains('is-open');
+            if (shouldOpen) {
+                dd.classList.add('is-open');
+                if (icon) {
+                    icon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>';
+                }
+            } else {
+                dd.classList.remove('is-open');
+                if (icon) {
+                    icon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>';
+                }
+            }
+        }
+    </script>
+    <!-- MODAL AKUN WANDRONE & PILIHAN TUJUAN -->
+    <dialog id="hero-auth-dialog" closedby="any" aria-labelledby="hero-auth-title">
+        <div class="tw-dlg-head">
+            <h1 id="hero-auth-title">Akun WanDrone</h1>
+            <button type="button" class="tw-dlg-close" aria-label="Tutup" onclick="document.getElementById('hero-auth-dialog').close()">&times;</button>
+        </div>
+        <div class="tw-dlg-body">
+            <!-- Form Masuk / Daftar -->
+            <div id="hero-auth-form-pane">
+                <p style="font-size:0.84rem; color:var(--slate); margin-bottom:0.85rem;">1 akun untuk Lisensi WanDrone (WD Tweak &amp; WanDrone Ortho Color Balance) dan Forum Tanya Jawab.</p>
+
+                <div class="tw-dlg-tabs" role="tablist" aria-label="Mode Akun WanDrone">
+                    <button type="button" id="hero-tab-login" class="tw-dlg-tab is-active" role="tab" aria-selected="true" onclick="switchHeroAuthMode('login')">Masuk</button>
+                    <button type="button" id="hero-tab-register" class="tw-dlg-tab" role="tab" aria-selected="false" onclick="switchHeroAuthMode('register')">Daftar Baru</button>
+                </div>
+
+                <div id="hero-login-alert" class="tw-dlg-alert" role="status" aria-live="polite"></div>
+
+                <form id="hero-login-form" onsubmit="handleHeroLogin(event)">
+                    <div class="tw-dlg-field">
+                        <label class="tw-dlg-label" for="hero-login-username">Username</label>
+                        <input type="text" id="hero-login-username" name="username" class="tw-dlg-input" placeholder="Username Akun WanDrone" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" autofocus required/>
+                    </div>
+                    <div class="tw-dlg-field">
+                        <label class="tw-dlg-label" for="hero-login-password">Kata Sandi</label>
+                        <div class="tw-dlg-pw-wrap">
+                            <input type="password" id="hero-login-password" name="password" class="tw-dlg-input" placeholder="Kata sandi" autocomplete="current-password" enterkeyhint="done" required style="padding-right:4.6rem;"/>
+                            <button type="button" id="hero-pw-toggle" class="tw-dlg-pw-toggle" aria-pressed="false" aria-label="Tampilkan kata sandi" onclick="toggleHeroPassword('hero-login-password', this)">Lihat</button>
+                        </div>
+                    </div>
+                    <button type="submit" id="hero-login-submit" class="tw-btn" style="width:100%; min-height:44px; justify-content:center;">Masuk &rarr;</button>
+                </form>
+
+                <form id="hero-register-form" onsubmit="handleHeroRegister(event)" style="display:none;">
+                    <div class="tw-dlg-field">
+                        <label class="tw-dlg-label" for="hero-reg-fullname">Nama Lengkap</label>
+                        <input type="text" id="hero-reg-fullname" name="name" class="tw-dlg-input" placeholder="Contoh: Hendra Pratama" autocomplete="name" enterkeyhint="next" minlength="2" required/>
+                    </div>
+                    <div class="tw-dlg-field">
+                        <label class="tw-dlg-label" for="hero-reg-contact">WhatsApp atau Email</label>
+                        <input type="text" id="hero-reg-contact" name="contact" class="tw-dlg-input" placeholder="0812xxxxxxx atau email@domain.com" enterkeyhint="next" minlength="5" required/>
+                        <div class="tw-dlg-hint">Privat untuk verifikasi lisensi &amp; notifikasi akun.</div>
+                    </div>
+                    <div class="tw-dlg-field">
+                        <label class="tw-dlg-label" for="hero-reg-username">Username</label>
+                        <input type="text" id="hero-reg-username" name="username" class="tw-dlg-input" placeholder="Minimal 3 karakter, tanpa spasi" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" minlength="3" required/>
+                    </div>
+                    <div class="tw-dlg-field">
+                        <label class="tw-dlg-label" for="hero-reg-password">Kata Sandi</label>
+                        <div class="tw-dlg-pw-wrap">
+                            <input type="password" id="hero-reg-password" name="password" class="tw-dlg-input" placeholder="Minimal 6 karakter" autocomplete="new-password" enterkeyhint="done" minlength="6" required style="padding-right:4.6rem;"/>
+                            <button type="button" id="hero-reg-pw-toggle" class="tw-dlg-pw-toggle" aria-pressed="false" aria-label="Tampilkan kata sandi" onclick="toggleHeroPassword('hero-reg-password', this)">Lihat</button>
+                        </div>
+                    </div>
+                    <button type="submit" id="hero-reg-submit" class="tw-btn" style="width:100%; min-height:44px; justify-content:center;">Daftar Akun WanDrone &rarr;</button>
+                </form>
+            </div>
+
+            <!-- Pilihan Tujuan Setelah Login -->
+            <div id="hero-auth-choices-pane" style="display:none;">
+                <div id="hero-choice-user-badge" style="font-size:0.85rem; color:var(--slate); background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:0.65rem 0.85rem;"></div>
+                <p style="font-size:0.875rem; color:var(--ink); font-weight:600; margin-top:0.9rem; margin-bottom:0;">Pilih halaman tujuan Anda:</p>
+                <div class="tw-dlg-choices">
+                    <a href="console-lisensi.html" class="tw-btn" style="width:100%; justify-content:center; min-height:44px;">Lisensi WanDrone &rarr;</a>
+                    <a href="tanya-jawab.html" class="tw-btn-2" style="width:100%; justify-content:center; min-height:44px;">Forum Tanya Jawab &rarr;</a>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding-top:0.65rem; border-top:1px solid #E2E8F0;">
+                    <button type="button" onclick="handleHeroLogout()" style="background:none; border:none; color:#991B1B; font-size:0.82rem; font-weight:600; cursor:pointer; padding:0.35rem 0;">Keluar dari Akun</button>
+                    <button type="button" class="tw-btn-2" style="min-height:36px; padding:0.35rem 0.85rem; font-size:0.8rem;" onclick="document.getElementById('hero-auth-dialog').close()">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const HERO_PILOT_KEY = 'wan_pilot_user_session';
+        const HERO_SUPA_URL = window.WAN_SUPABASE_URL || 'https://vzrlpyzbqiunkmpmjmqn.supabase.co';
+        const HERO_SUPA_KEY = window.WAN_SUPABASE_ANON_KEY || 'sb_publishable_AxPOTAiZZYuMyiq3_8vieA_FgKUcH1P';
+        let heroSupabaseClient = null;
+        if (window.supabase && HERO_SUPA_URL) {
+            heroSupabaseClient = window.supabase.createClient(HERO_SUPA_URL, HERO_SUPA_KEY);
+        }
+
+        (function initHeroDialogDismiss() {
+            const dlg = document.getElementById('hero-auth-dialog');
+            if (!dlg) return;
+            dlg.addEventListener('close', function () {
+                dlg.returnValue = '';
+            });
+            if (!('closedBy' in HTMLDialogElement.prototype)) {
+                const isOutside = function (e) {
+                    const r = dlg.getBoundingClientRect();
+                    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+                };
+                let pressedOutside = false;
+                dlg.addEventListener('pointerdown', function (e) { pressedOutside = isOutside(e); });
+                dlg.addEventListener('pointerup', function (e) { if (pressedOutside && isOutside(e)) dlg.close(); });
+            }
+        })();
+
+        function normalizeHeroUser(user) {
+            if (user && user.user_login && typeof user.user_login === 'object') {
+                return user.user_login;
+            }
+            return user || null;
+        }
+
+        function getHeroPilotSession() {
+            try {
+                const raw = localStorage.getItem(HERO_PILOT_KEY);
+                const parsed = raw ? normalizeHeroUser(JSON.parse(raw)) : null;
+                if (parsed && parsed.username) return parsed;
+            } catch (_) {}
+            try {
+                const admU = sessionStorage.getItem('wandrone_admin_user');
+                const admP = sessionStorage.getItem('wandrone_admin_pass');
+                const admR = sessionStorage.getItem('wandrone_admin_role');
+                if (admU && admP) {
+                    return { username: admU, full_name: admU, role: admR || 'admin', password_plain: admP };
+                }
+            } catch (_) {}
+            return null;
+        }
+
+        function isHeroAppointedSuperAdmin(username) {
+            const u = String(username || '').trim().toLowerCase();
+            if (!u || u === 'rwandaz') return false;
+            try {
+                const raw = localStorage.getItem('wan_appointed_superadmins_v1');
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) && arr.some(function (x) { return String(x || '').trim().toLowerCase() === u; });
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function isHeroAdminUser(user) {
+            if (!user) return false;
+            const u = String(user.username || '').trim().toLowerCase();
+            const r = String(user.role || '').trim().toLowerCase();
+            return u === 'rwandaz' || r === 'owner' || r === 'superadmin' || r === 'admin' || isHeroAppointedSuperAdmin(u);
+        }
+
+        function showHeroLoginAlert(msg) {
+            const el = document.getElementById('hero-login-alert');
+            if (!el) return;
+            el.textContent = msg || '';
+            el.style.display = msg ? 'block' : 'none';
+        }
+
+        function toggleHeroPassword(inputId, btn) {
+            const input = document.getElementById(inputId || 'hero-login-password');
+            const targetBtn = btn || document.getElementById('hero-pw-toggle');
+            if (!input || !targetBtn) return;
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            targetBtn.textContent = show ? 'Tutup' : 'Lihat';
+            targetBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
+        }
+
+        function getHeroSupabaseClient() {
+            if (!heroSupabaseClient && window.supabase && HERO_SUPA_URL) {
+                heroSupabaseClient = window.supabase.createClient(HERO_SUPA_URL, HERO_SUPA_KEY);
+            }
+            return heroSupabaseClient;
+        }
+
+        function persistHeroSession(userData, password) {
+            const normalized = normalizeHeroUser(userData);
+            if (!normalized) return;
+            normalized.password_plain = password;
+            try {
+                localStorage.setItem(HERO_PILOT_KEY, JSON.stringify(normalized));
+            } catch (_) {}
+
+            if (isHeroAdminUser(normalized)) {
+                const isMain = String(normalized.username || '').toLowerCase() === 'rwandaz' || String(normalized.role || '').toLowerCase() === 'superadmin' || isHeroAppointedSuperAdmin(normalized.username);
+                sessionStorage.setItem('wandrone_admin_user', normalized.username);
+                sessionStorage.setItem('wandrone_admin_pass', password);
+                sessionStorage.setItem('wandrone_admin_role', isMain ? 'superadmin' : 'admin');
+            } else {
+                sessionStorage.removeItem('wandrone_admin_user');
+                sessionStorage.removeItem('wandrone_admin_pass');
+                sessionStorage.removeItem('wandrone_admin_role');
+            }
+        }
+
+        function switchHeroAuthMode(mode) {
+            const isReg = mode === 'register';
+            const loginTab = document.getElementById('hero-tab-login');
+            const regTab = document.getElementById('hero-tab-register');
+            const loginForm = document.getElementById('hero-login-form');
+            const regForm = document.getElementById('hero-register-form');
+            if (loginTab) {
+                loginTab.classList.toggle('is-active', !isReg);
+                loginTab.setAttribute('aria-selected', isReg ? 'false' : 'true');
+            }
+            if (regTab) {
+                regTab.classList.toggle('is-active', isReg);
+                regTab.setAttribute('aria-selected', isReg ? 'true' : 'false');
+            }
+            if (loginForm) loginForm.style.display = isReg ? 'none' : 'block';
+            if (regForm) regForm.style.display = isReg ? 'block' : 'none';
+            showHeroLoginAlert('');
+            const focusEl = document.getElementById(isReg ? 'hero-reg-fullname' : 'hero-login-username');
+            if (focusEl) focusEl.focus();
+        }
+
+        function syncHeroAuthUI() {
+            const user = getHeroPilotSession();
+            const isLoggedIn = !!(user && user.username);
+            const btn = document.getElementById('hero-login-btn');
+            const heroForumBtn = document.getElementById('hero-cta-forum');
+            const bar = document.getElementById('hero-session-bar');
+            const greeting = document.getElementById('hero-session-greeting');
+            const formPane = document.getElementById('hero-auth-form-pane');
+            const choicesPane = document.getElementById('hero-auth-choices-pane');
+            const titleEl = document.getElementById('hero-auth-title');
+            const userBadge = document.getElementById('hero-choice-user-badge');
+
+            document.documentElement.classList.toggle('wan-hero-logged-in', isLoggedIn);
+            if (heroForumBtn) heroForumBtn.hidden = isLoggedIn;
+
+            if (isLoggedIn) {
+                const roleLabel = isHeroAdminUser(user) ? 'Admin' : 'Pengguna';
+                const displayName = user.full_name || user.username;
+                if (btn) btn.textContent = 'Akun: ' + displayName;
+                if (bar) bar.classList.add('is-visible');
+                if (greeting) greeting.textContent = 'Masuk sebagai ' + displayName + ' (' + roleLabel + ')';
+                if (formPane) formPane.style.display = 'none';
+                if (choicesPane) choicesPane.style.display = 'block';
+                if (titleEl) titleEl.textContent = 'Pilih Tujuan';
+                if (userBadge) {
+                    userBadge.textContent = 'Akun WanDrone: ' + displayName + ' (@' + user.username + ') • ' + roleLabel;
+                }
+            } else {
+                if (btn) btn.textContent = 'Login';
+                if (bar) bar.classList.remove('is-visible');
+                if (formPane) formPane.style.display = 'block';
+                if (choicesPane) choicesPane.style.display = 'none';
+                if (titleEl) titleEl.textContent = 'Akun WanDrone';
+            }
+        }
+
+        function openHeroAuthDialog(mode) {
+            syncHeroAuthUI();
+            if (!getHeroPilotSession()) {
+                switchHeroAuthMode(mode === 'register' ? 'register' : 'login');
+            }
+            showHeroLoginAlert('');
+            const dlg = document.getElementById('hero-auth-dialog');
+            if (dlg && !dlg.open) dlg.showModal();
+        }
+
+        async function handleHeroLogin(e) {
+            e.preventDefault();
+            const uInput = document.getElementById('hero-login-username');
+            const pInput = document.getElementById('hero-login-password');
+            const submitBtn = document.getElementById('hero-login-submit');
+            const username = (uInput ? uInput.value : '').trim();
+            const password = pInput ? pInput.value : '';
+
+            if (!username || !password) {
+                showHeroLoginAlert('Masukkan username dan kata sandi.');
+                return;
+            }
+            const client = getHeroSupabaseClient();
+            if (!client) {
+                showHeroLoginAlert('Koneksi autentikasi belum siap. Coba lagi sebentar.');
+                return;
+            }
+
+            showHeroLoginAlert('');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Memeriksa...';
+            }
+
+            try {
+                const { data, error } = await client.rpc('user_login', {
+                    p_username: username,
+                    p_password: password
+                });
+                if (error || !data) {
+                    showHeroLoginAlert((error && error.message) || 'Username atau kata sandi salah.');
+                    if (pInput) pInput.focus();
+                    return;
+                }
+
+                persistHeroSession(data, password);
+                if (pInput) pInput.value = '';
+                syncHeroAuthUI();
+            } catch (err) {
+                showHeroLoginAlert((err && err.message) || 'Gagal menghubungi server.');
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Masuk &rarr;';
+                }
+            }
+        }
+
+        async function handleHeroRegister(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('hero-reg-fullname');
+            const contactInput = document.getElementById('hero-reg-contact');
+            const uInput = document.getElementById('hero-reg-username');
+            const pInput = document.getElementById('hero-reg-password');
+            const submitBtn = document.getElementById('hero-reg-submit');
+
+            const fullName = (nameInput ? nameInput.value : '').trim();
+            const contact = (contactInput ? contactInput.value : '').trim();
+            const username = (uInput ? uInput.value : '').trim();
+            const password = pInput ? pInput.value : '';
+
+            if (fullName.length < 2 || contact.length < 5 || username.length < 3 || password.length < 6) {
+                showHeroLoginAlert('Lengkapi nama (min. 2), kontak (min. 5), username (min. 3), dan sandi (min. 6 karakter).');
+                return;
+            }
+            const client = getHeroSupabaseClient();
+            if (!client) {
+                showHeroLoginAlert('Koneksi pendaftaran belum siap. Coba lagi sebentar.');
+                return;
+            }
+
+            showHeroLoginAlert('');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Mendaftarkan...';
+            }
+
+            try {
+                const { data, error } = await client.rpc('user_register', {
+                    p_username: username,
+                    p_password: password,
+                    p_name: fullName,
+                    p_contact: contact,
+                    p_remotes: [],
+                    p_drones: []
+                });
+                if (error || !data) {
+                    showHeroLoginAlert((error && error.message) || 'Pendaftaran Akun WanDrone gagal.');
+                    if (uInput) uInput.focus();
+                    return;
+                }
+
+                persistHeroSession(data, password);
+                if (pInput) pInput.value = '';
+                syncHeroAuthUI();
+            } catch (err) {
+                showHeroLoginAlert((err && err.message) || 'Gagal menghubungi server.');
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Daftar Akun WanDrone &rarr;';
+                }
+            }
+        }
+
+        function handleHeroLogout() {
+            try { localStorage.removeItem(HERO_PILOT_KEY); } catch (_) {}
+            sessionStorage.removeItem('wandrone_admin_user');
+            sessionStorage.removeItem('wandrone_admin_pass');
+            sessionStorage.removeItem('wandrone_admin_role');
+            syncHeroAuthUI();
+            switchHeroAuthMode('login');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            ['hero-login-username', 'hero-login-password', 'hero-reg-fullname', 'hero-reg-contact', 'hero-reg-username', 'hero-reg-password'].forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('input', function () { showHeroLoginAlert(''); });
+            });
+            syncHeroAuthUI();
+        });
+
+        window.addEventListener('storage', function (e) {
+            if (e.key === HERO_PILOT_KEY || e.key === 'wan_appointed_superadmins_v1' || e.key === null) {
+                syncHeroAuthUI();
+            }
+        });
+        window.addEventListener('focus', syncHeroAuthUI);
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') syncHeroAuthUI();
+        });
+        window.addEventListener('pageshow', function (e) {
+            if (!e.persisted) syncHeroAuthUI();
+        });
+    </script>
+    <script src="wandrone-analytics.js?v=20261127" defer></script>
+</body>
+</html>

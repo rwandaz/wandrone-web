@@ -3,7 +3,7 @@
  * WANDRONE UNIFIED LICENSE ENGINE (Cloud Supabase RPC + Local Hybrid + Crypto)
  * ============================================================================
  * Menyediakan:
- * 1. Katalog Aplikasi: Default hanya WD Tweak (WanDrone Tweak), mendukung tambah aplikasi baru untuk jangka panjang
+ * 1. Katalog Aplikasi: Default WanDrone Tweak (slug: wdtweak), mendukung tambah aplikasi baru untuk jangka panjang
  * 2. Matriks 4 Kelas Lisensi Resmi:
  *    - Trial (7 Hari, Seluruh Fitur Terbuka -> Habis 7 Hari Otomatis Terkunci Semua)
  *    - Hobby (Hanya Waypoint Bridge)
@@ -19,20 +19,20 @@
   const SUPABASE_ANON_KEY = global.WAN_SUPABASE_ANON_KEY || 'sb_publishable_AxPOTAiZZYuMyiq3_8vieA_FgKUcH1P';
   const STORAGE_KEY = 'wan_unified_license_db_v3';
 
-  // Seed Ed25519 resmi ekosistem WanDrone
+  // Seed Ed25519 resmi ekosistem WanDrone & Public Key turunan SPKI-raw yang cocok untuk verifikasi WebCrypto/Rust
   const ED25519_SEED_HEX = '26da56b2154dd05a3ae7cac2f2b2ddd52d0155be7ea087de4ad11cd850f4c262';
   const PKCS8_ED25519_PREFIX_HEX = '302e020100300506032b657004220420';
-  const PUBLIC_KEY_B64URL = 'JtpWshVN0Fo658rC8rLd1S0BVb5-oIfeStEc2FD0wmI';
+  const PUBLIC_KEY_B64URL = 'XIbwDKA1EBoQNjxBZi_aCKcCpF3PlFmHQ9M_RIncxEk';
 
   const DEFAULT_APPLICATIONS = [
     {
       app_slug: 'wdtweak',
-      app_name: 'WanDrone Lisensi',
+      app_name: 'WD Tweak',
       key_prefix: 'WDT',
       platforms: ['android_rc', 'android_phone'],
       crypto_mode: 'ed25519_wandrone1',
       magic_header: 'WANDRONE1',
-      description: 'Lisensi resmi aplikasi ekosistem WanDrone untuk remote controller dan perangkat Android.',
+      description: 'Aplikasi WD Tweak untuk remote controller DJI dan perangkat Android.',
       is_active: true,
       available_features: [
         { key: 'waypoint_bridge', label: 'Waypoint Bridge (Port 8989 & Flash Inject)', desc: 'Injeksi misi KMZ instan tanpa dummy & SQLite Auto-Heal' },
@@ -43,11 +43,60 @@
         { key: 'telemetry_ws', label: 'Live Telemetry WebSocket 10Hz', desc: 'Streaming telemetri OSD real-time ke Mission Control' },
         { key: 'mission_control', label: 'Mission & Gimbal Action Control', desc: 'Kontrol aksi penerbangan, kamera, dan gimbal terintegrasi' }
       ]
+    },
+    {
+      app_slug: 'wdortho',
+      app_name: 'WanDrone Ortho Color Balance',
+      key_prefix: 'WDO',
+      platforms: ['windows'],
+      crypto_mode: 'ed25519_wandrone1',
+      magic_header: 'WANDRONE1',
+      description: 'Aplikasi desktop Windows penyama warna, awan, dan pencahayaan foto peta ortomosaik drone.',
+      is_active: true,
+      available_features: [
+        { key: 'ortho_adjust', label: 'Perataan Belang & Warna RGB', desc: 'Meratakan bayangan belang dan mengatur kanal warna RGB ortomosaik' },
+        { key: 'auto_balance', label: 'Atur Otomatis Warna & Awan', desc: 'Optimalisasi pencahayaan, rona RGB, dan peredam awan otomatis' },
+        { key: 'highres_zoom', label: 'Pratinjau Zoom HD 1:1', desc: 'Memeriksa detail ortomosaik resolusi asli secara tajam' },
+        { key: 'full_export', label: 'Simpan & Ekspor GeoTIFF Utuh', desc: 'Ekspor penuh ke GeoTIFF, BigTIFF, PNG, atau JPEG dengan koordinat peta tetap utuh' }
+      ]
     }
   ];
 
   function buildDefaultTiersForApp(app) {
     const allFeatureKeys = (app.available_features || []).map(function (f) { return f.key; });
+    if (String(app.app_slug || '').toLowerCase() === 'wdortho') {
+      return [
+        {
+          id: app.app_slug + '__trial',
+          app_slug: app.app_slug,
+          tier_slug: 'trial',
+          tier_name: 'Trial (3 Hari)',
+          audience_scope: 'trial',
+          default_duration_plan: 'trial',
+          default_duration_days: 3,
+          default_max_devices: 1,
+          features: allFeatureKeys.slice(),
+          auto_lock_on_expire: true,
+          sort_order: 1,
+          description: 'Membuka seluruh fitur penuh selama 3 hari untuk 1 PC Windows. Otomatis terkunci saat masa uji coba selesai.'
+        },
+        {
+          id: app.app_slug + '__pro',
+          app_slug: app.app_slug,
+          tier_slug: 'pro',
+          tier_name: 'Pro',
+          audience_scope: 'consumer',
+          default_duration_plan: 'yearly',
+          default_duration_days: 365,
+          default_max_devices: 1,
+          features: allFeatureKeys.slice(),
+          auto_lock_on_expire: true,
+          sort_order: 2,
+          description: 'Paket Pro lengkap dengan seluruh fitur WanDrone Ortho Color Balance terbuka (mengunci 1 PC aktif hingga dilepas di portal).'
+        }
+      ];
+    }
+
     const hobbyFeatures = allFeatureKeys.includes('waypoint_bridge')
       ? ['waypoint_bridge']
       : (allFeatureKeys.length ? [allFeatureKeys[0]] : ['waypoint_bridge']);
@@ -165,7 +214,7 @@
         max_devices: 2,
         features: ['waypoint_bridge', 'badge_utilities', 'tuning_fcc', 'unlock_alt_500m', 'atti_mode', 'telemetry_ws', 'mission_control'],
         status: 'active',
-        notes: 'Pembelian Paket Pro Konsumen WanDrone Lisensi (2 Perangkat)',
+        notes: 'Pembelian Paket Pro Konsumen WanDrone Tweak (2 Perangkat)',
         created_by: 'rwandaz',
         created_at: now.toISOString(),
         updated_at: now.toISOString()
@@ -187,7 +236,7 @@
         max_devices: 2,
         features: ['waypoint_bridge'],
         status: 'active',
-        notes: 'Paket Hobby WanDrone Lisensi — Fitur dasar aktif',
+        notes: 'Paket Hobby WanDrone Tweak — Fitur dasar aktif',
         created_by: 'rwandaz',
         created_at: now.toISOString(),
         updated_at: now.toISOString()
@@ -293,7 +342,7 @@
         action_type: 'INIT_SYSTEM',
         license_key: 'WDT-ENT-26-RWND-0001',
         app_slug: 'wdtweak',
-        summary: 'Menginisialisasi WanDrone Lisensi dengan 4 kelas: Trial (7 Hari), Hobby, Pro, Enterprise.',
+        summary: 'Menginisialisasi lisensi WanDrone Tweak dengan 4 kelas: Trial (7 Hari), Hobby, Pro, Enterprise.',
         created_at: now.toISOString()
       }
     ];
@@ -305,6 +354,32 @@
       devices: sampleDevices,
       audit_logs: sampleLogs
     };
+  }
+
+  function normalizeApplicationsList(apps) {
+    const input = Array.isArray(apps) ? apps : [];
+    const normalized = input.map(function (app) {
+      if (!app || typeof app !== 'object') return app;
+      if (app.app_slug === 'wdtweak') {
+        const curName = String(app.app_name || '').trim();
+        if (!curName || curName === 'WanDrone Lisensi' || curName === 'WanDrone Tweak') {
+          return Object.assign({}, app, {
+            app_name: 'WD Tweak',
+            description: 'Aplikasi WD Tweak untuk remote controller DJI dan perangkat Android.'
+          });
+        }
+      }
+      return app;
+    });
+    DEFAULT_APPLICATIONS.forEach(function (defApp) {
+      const exists = normalized.some(function (a) {
+        return a && String(a.app_slug || '').toLowerCase() === defApp.app_slug;
+      });
+      if (!exists) {
+        normalized.push(JSON.parse(JSON.stringify(defApp)));
+      }
+    });
+    return normalized;
   }
 
   function loadLocalDb() {
@@ -324,11 +399,15 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(init));
         return init;
       }
+      parsed.applications = normalizeApplicationsList(parsed.applications);
+      parsed.tiers = Array.isArray(parsed.tiers) ? parsed.tiers : [];
       parsed.applications.forEach(function (app) {
-        if (app && app.app_slug === 'wdtweak' && app.app_name === 'WD Tweak') {
-          app.app_name = 'WanDrone Lisensi';
-          app.description = 'Lisensi resmi aplikasi ekosistem WanDrone untuk remote controller dan perangkat Android.';
-        }
+        buildDefaultTiersForApp(app).forEach(function (defTier) {
+          const hasTier = parsed.tiers.some(function (t) {
+            return t && t.app_slug === defTier.app_slug && t.tier_slug === defTier.tier_slug;
+          });
+          if (!hasTier) parsed.tiers.push(defTier);
+        });
       });
       return syncLocalExpirations(parsed);
     } catch (e) {
@@ -376,7 +455,8 @@
 
     let lockReason = null;
     if (isTimeExpired && lic.tier_slug === 'trial') {
-      lockReason = 'Masa Trial 7 Hari telah habis — seluruh fitur otomatis terkunci semua.';
+      const trialDays = lic.duration_days || (String(lic.app_slug || '').toLowerCase() === 'wdortho' ? 3 : 7);
+      lockReason = 'Masa Trial ' + trialDays + ' Hari telah habis — seluruh fitur otomatis terkunci semua.';
     } else if (isTimeExpired) {
       lockReason = 'Masa aktif lisensi telah habis — seluruh fitur terkunci hingga diperpanjang.';
     } else if (effectiveStatus === 'suspended') {
@@ -451,7 +531,7 @@
   }
 
   /**
-   * Menghasilkan Token Offline Kriptografis Ed25519 (WANDRONE1) untuk WD Tweak
+   * Menghasilkan Token Offline Kriptografis Ed25519 (WANDRONE1) untuk WanDrone Tweak
    */
   async function generateOfflineToken(params) {
     const tierSlug = (params.tier_slug || 'hobby').toLowerCase();
@@ -462,7 +542,8 @@
 
     const customerName = String(params.customer_name || 'WanDrone Pilot').trim().replace(/\n/g, ' ');
     const contact = String(params.customer_contact || '-').trim().replace(/\n/g, ' ') || '-';
-    const licenseKey = String(params.license_key || ('WDT-' + tierSlug.toUpperCase() + '-2026')).trim();
+    const defaultPrefix = String(params.app_slug || '').toLowerCase() === 'wdortho' ? 'WDO' : 'WDT';
+    const licenseKey = String(params.license_key || (defaultPrefix + '-' + tierSlug.toUpperCase() + '-2026')).trim();
     const nowSec = Math.floor(Date.now() / 1000);
     const expiresSec = params.expires_at
       ? Math.floor(Date.parse(params.expires_at) / 1000)
@@ -533,15 +614,17 @@
     const clean = String(tokenStr || '').trim();
     if (!clean) throw new Error('Token atau kunci lisensi kosong.');
 
-    if (/^WDT-(ENT|ENTERPRISE|PRO|HOB|HOBBY|TRIAL|TRI)-/i.test(clean) && clean.indexOf('.') === -1) {
+    if (/^(WDT|WDO)-(ENT|ENTERPRISE|PRO|HOB|HOBBY|TRIAL|TRI)-/i.test(clean) && clean.indexOf('.') === -1) {
       const parts = clean.toUpperCase().split('-');
+      const isOrtho = parts[0] === 'WDO';
       return {
         valid: true,
-        format: 'WDT_LICENSE_KEY',
-        magic: 'WDT',
+        format: parts[0] + '_LICENSE_KEY',
+        magic: parts[0],
+        app_slug: isOrtho ? 'wdortho' : 'wdtweak',
         device_id: expectedDeviceId ? sanitizeDeviceId(expectedDeviceId) : '-',
         license_key: clean.toUpperCase(),
-        customer_name: 'Pemegang Kunci WanDrone Lisensi',
+        customer_name: isOrtho ? 'Pemegang Kunci WanDrone Ortho Color Balance' : 'Pemegang Kunci Lisensi WD Tweak',
         tier_slug: parts[1] === 'ENT' ? 'enterprise' : (parts[1] === 'TRI' ? 'trial' : (parts[1] === 'HOB' ? 'hobby' : parts[1].toLowerCase())),
         issued_at: Math.floor(Date.now() / 1000),
         expires_at: 'never'
@@ -550,7 +633,7 @@
 
     const segments = clean.split('.');
     if (segments.length !== 2) {
-      throw new Error('Format token harus terdiri dari 2 segmen (Payload.Signature) atau Kunci Lisensi WDT resmi.');
+      throw new Error('Format token harus terdiri dari 2 segmen (Payload.Signature) atau Kunci Lisensi WDT / WDO resmi.');
     }
 
     const payloadBytes = base64UrlToBytes(segments[0]);
@@ -617,6 +700,7 @@
     STORAGE_KEY: STORAGE_KEY,
     DEFAULT_APPLICATIONS: DEFAULT_APPLICATIONS,
     buildDefaultTiersForApp: buildDefaultTiersForApp,
+    normalizeApplicationsList: normalizeApplicationsList,
     loadLocalDb: loadLocalDb,
     saveLocalDb: saveLocalDb,
     evaluateLicenseLockState: evaluateLicenseLockState,

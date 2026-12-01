@@ -57,7 +57,7 @@
 
     <title>Console Lisensi | WanDrone APP</title>
     <meta name="theme-color" content="#0A0E16"/>
-    <meta name="description" content="Portal cek status lisensi pengguna dan console admin WanDrone Lisensi."/>
+    <meta name="description" content="Portal cek status lisensi pengguna dan console admin WD Tweak &amp; WanDrone Ortho Color Balance."/>
     <link rel="icon" type="image/x-icon" href="favicon.ico"/>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon.png"/>
     <link rel="apple-touch-icon" href="favicon.png"/>
@@ -67,7 +67,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="wandrone-license-engine.js?v=20261127"></script>
+    <script src="wandrone-license-engine.js?v=20261201"></script>
 
     <style>
         :root {
@@ -1307,7 +1307,7 @@
             <div id="auth-view" class="tw-auth-wrap">
                 <div id="auth-card" class="tw-auth-card">
                     <h2 id="auth-card-title">Akun WanDrone</h2>
-                    <p class="tw-auth-sub">1 akun untuk Konsol WanDrone Lisensi dan Forum Komunitas. Menu admin hanya terbuka untuk administrator.</p>
+                    <p class="tw-auth-sub">1 akun untuk Konsol Lisensi WanDrone (WD Tweak &amp; WanDrone Ortho Color Balance) dan Forum Komunitas.</p>
 
                     <div class="tw-auth-tabs" role="tablist" aria-label="Mode Akun WanDrone">
                         <button type="button" id="auth-tab-login" class="tw-auth-tab is-active" role="tab" aria-selected="true" onclick="switchAuthMode('login')">Masuk</button>
@@ -1400,7 +1400,7 @@
     <footer class="tw-band">
         <div class="container">
             <div class="tw-foot-row">
-                <span>&copy; 2026 WanDrone. Portal Resmi WanDrone Lisensi.</span>
+                <span>&copy; 2026 WanDrone. Portal Resmi Lisensi WD Tweak &amp; WanDrone Ortho Color Balance.</span>
                 <div class="tw-foot-links">
                     <a href="index.html">Halaman Utama</a>
                     <a href="lisensi.html">Info Lisensi</a>
@@ -1413,7 +1413,7 @@
     <!-- MODAL 1: ATUR / TERBITKAN LISENSI -->
     <dialog id="subscription-dialog" closedby="any" aria-labelledby="subscription-title">
         <div class="modal-head">
-            <h2 id="subscription-title">Atur WanDrone Lisensi</h2>
+            <h2 id="subscription-title">Atur Lisensi Aplikasi</h2>
             <button type="button" class="tw-btn-2 tw-btn-sm" onclick="document.getElementById('subscription-dialog').close()">Tutup &times;</button>
         </div>
         <form id="subscription-form" onsubmit="handleSaveSubscription(event)" style="display:flex; flex-direction:column; min-height:0; overflow:hidden;">
@@ -1422,7 +1422,7 @@
                 <div class="form-grid-2">
                     <div class="form-group">
                         <label class="form-label" for="sub-customer-name">Nama Pemilik (Akun WanDrone)</label>
-                        <input type="text" id="sub-customer-name" class="form-control" list="sub-account-list" placeholder="Nama pilot / pilih Akun WanDrone" onchange="onSubAccountPick(this.value)" required/>
+                        <input type="text" id="sub-customer-name" class="form-control" list="sub-account-list" placeholder="Nama pengguna / pilih Akun WanDrone" onchange="onSubAccountPick(this.value)" required/>
                         <datalist id="sub-account-list"></datalist>
                     </div>
                     <div class="form-group">
@@ -1431,15 +1431,15 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="sub-product">Aplikasi</label>
-                        <select id="sub-product" class="form-select" onchange="onSubTierOrPlanChange()"></select>
+                        <select id="sub-product" class="form-select" onchange="onSubProductChange()"></select>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="sub-tier">Kelas Paket</label>
                         <select id="sub-tier" class="form-select" onchange="onSubTierChange()">
-                            <option value="trial">Trial (Semua Fitur)</option>
-                            <option value="hobby">Hobby (Fitur Dasar)</option>
-                            <option value="pro" selected>Pro (Fitur Lengkap)</option>
-                            <option value="enterprise">Enterprise (VIP Owner)</option>
+                            <option value="trial">Trial</option>
+                            <option value="hobby">Hobby</option>
+                            <option value="pro" selected>Pro</option>
+                            <option value="enterprise">Enterprise</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -1470,7 +1470,7 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="sub-init-device">Device ID Awal (Opsional)</label>
-                        <input type="text" id="sub-init-device" class="form-control" style="font-family:var(--mono);" placeholder="16-Hex (cth: A84F9C01E2B47710)"/>
+                        <input type="text" id="sub-init-device" class="form-control" style="font-family:var(--mono);" placeholder="16-Hex (DJI RC / PC Windows)"/>
                     </div>
                 </div>
 
@@ -1841,7 +1841,11 @@
 
             if (licRes.status === 'fulfilled' && !licRes.value.error && licRes.value.data && licRes.value.data.success) {
                 const d = licRes.value.data;
-                if (Array.isArray(d.applications) && d.applications.length) state.applications = d.applications;
+                if (Array.isArray(d.applications) && d.applications.length) {
+                    state.applications = typeof WanLicenseEngine.normalizeApplicationsList === 'function'
+                        ? WanLicenseEngine.normalizeApplicationsList(d.applications)
+                        : d.applications;
+                }
                 if (Array.isArray(d.tiers) && d.tiers.length) state.tiers = d.tiers;
                 if (Array.isArray(d.licenses)) state.licenses = d.licenses;
                 if (Array.isArray(d.devices)) state.devices = d.devices;
@@ -1963,7 +1967,8 @@
                 isAdmin: isAdm,
                 password_plain: passwordPlain,
                 activeLicenseId: null,
-                checkedLicenses: []
+                checkedLicenses: [],
+                accountLicenses: []
             };
             selectedLicenseKeyOrId = '';
             syncSessionStorageFromProfile(norm, passwordPlain);
@@ -1975,6 +1980,25 @@
                 const matched = findMatchingUserLicense(currentUser, false);
                 currentUser.activeLicenseId = matched ? matched.id : null;
                 const client = getSupabaseClient();
+                if (client) {
+                    try {
+                        const myRes = await client.rpc('user_list_my_licenses', {
+                            p_username: uname,
+                            p_password: passwordPlain
+                        });
+                        if (!myRes.error && myRes.data && myRes.data.success) {
+                            if (Array.isArray(myRes.data.applications) && myRes.data.applications.length) {
+                                state.applications = typeof WanLicenseEngine.normalizeApplicationsList === 'function'
+                                    ? WanLicenseEngine.normalizeApplicationsList(myRes.data.applications)
+                                    : myRes.data.applications;
+                            }
+                            if (Array.isArray(myRes.data.tiers) && myRes.data.tiers.length) {
+                                state.tiers = myRes.data.tiers;
+                            }
+                            currentUser.accountLicenses = Array.isArray(myRes.data.licenses) ? myRes.data.licenses : [];
+                        }
+                    } catch (_) {}
+                }
                 const savedKeys = loadSavedLicenseKeysForUser(lowerU);
                 if (client && savedKeys.length) {
                     const results = await Promise.allSettled(savedKeys.map(function (q) {
@@ -2165,10 +2189,10 @@
 
             if (heroKicker) heroKicker.textContent = currentUser.isAdmin ? 'Console Admin' : 'Portal Pengguna';
             if (heroRole) heroRole.textContent = roleTag;
-            if (heroTitle) heroTitle.textContent = 'Lisensi WanDrone';
+            if (heroTitle) heroTitle.textContent = 'Portal & Console Lisensi WanDrone';
             if (heroSub) heroSub.textContent = currentUser.isAdmin
-                ? 'Kelola seluruh lisensi pengguna, kuota perangkat, masa aktif, dan status WanDrone.'
-                : 'Daftar lisensi Anda, masa aktif, fitur terbuka, dan kelola perangkat terikat.';
+                ? 'Kelola seluruh lisensi WD Tweak & WanDrone Ortho Color Balance, kuota perangkat, masa aktif, dan status.'
+                : 'Daftar lisensi WD Tweak & WanDrone Ortho Color Balance Anda, masa aktif, dan perangkat terikat.';
             if (heroAdminActions) {
                 heroAdminActions.classList.toggle('is-hidden', !currentUser.isAdmin);
             }
@@ -2269,9 +2293,10 @@
         // ====================================================================
         // BADGE HELPERS (Bahasa Indonesia Ringkas)
         // ====================================================================
-        function renderTierBadge(tierSlug) {
+        function renderTierBadge(tierSlug, appSlug) {
             const t = String(tierSlug || 'hobby').toLowerCase();
-            if (t === 'trial') return '<span class="tw-badge tw-badge-trial">Trial 7 Hari</span>';
+            const isOrtho = String(appSlug || '').toLowerCase() === 'wdortho';
+            if (t === 'trial') return '<span class="tw-badge tw-badge-trial">' + (isOrtho ? 'Trial 3 Hari' : 'Trial 7 Hari') + '</span>';
             if (t === 'hobby') return '<span class="tw-badge tw-badge-hobby">Hobby</span>';
             if (t === 'pro') return '<span class="tw-badge tw-badge-pro">Pro</span>';
             if (t === 'enterprise') return '<span class="tw-badge tw-badge-vip">Enterprise</span>';
@@ -2295,14 +2320,16 @@
         // ====================================================================
         function renderAdminLicenseCardHtml(l, showOwnerHeader) {
             const devs = getDevicesForLicense(l.id);
+            const appLabel = resolveLicenseAppName(l);
             const featText = l.is_locked
                 ? 'Terkunci'
                 : (l.tier_slug === 'hobby' ? 'Fitur Dasar' : 'Semua Fitur');
+            const defaultTrialDays = String(l.app_slug || '').toLowerCase() === 'wdortho' ? 3 : 7;
             const expText = l.duration_plan === 'lifetime'
                 ? 'Permanen'
                 : (l.expires_at
                     ? (l.is_expired ? 'Habis' : 'Sisa ' + l.remaining_days + ' hari')
-                    : ((l.duration_days || 7) + ' Hari'));
+                    : ((l.duration_days || defaultTrialDays) + ' Hari'));
 
             const devChips = devs.length === 0
                 ? '<span style="font-size:0.76rem; color:var(--muted);">Belum ada perangkat terikat.</span>'
@@ -2320,7 +2347,8 @@
                             ? '<div style="font-weight:700; color:var(--ink); font-size:0.9rem; margin-bottom:0.2rem;">' + esc(l.customer_name) + ' <span style="font-weight:400; color:var(--muted); font-size:0.78rem;">(' + esc(l.customer_contact) + ')</span></div>'
                             : '') +
                         '<div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap; margin-bottom:0.35rem;">' +
-                            renderTierBadge(l.tier_slug) +
+                            '<span class="tw-badge tw-badge-hobby" style="background:#F1F5F9; color:#0F172A; border-color:#CBD5E1;">' + esc(appLabel) + '</span>' +
+                            renderTierBadge(l.tier_slug, l.app_slug) +
                             renderStatusBadge(l) +
                             '<span style="font-family:var(--mono); font-size:0.75rem; color:var(--slate);">' + esc(expText) + '</span>' +
                             '<span style="font-size:0.75rem; color:var(--slate);">&bull; ' + esc(featText) + '</span>' +
@@ -2345,29 +2373,49 @@
         }
 
         // ====================================================================
-        // ADMIN: KELAS PAKET
+        // ADMIN: KELAS PAKET (MULTI APLIKASI: WD TWEAK & ORTHO COLOR BALANCE)
         // ====================================================================
         function renderAdminCatalog() {
-            const app = (state.applications || [])[0] || WanLicenseEngine.DEFAULT_APPLICATIONS[0];
-            const tiers = (state.tiers || []).filter(function (t) { return t.app_slug === app.app_slug; });
+            const apps = typeof WanLicenseEngine.normalizeApplicationsList === 'function'
+                ? WanLicenseEngine.normalizeApplicationsList(state.applications || [])
+                : (state.applications || WanLicenseEngine.DEFAULT_APPLICATIONS);
 
-            const cardsHtml = tiers.map(function (t) {
-                const featCount = (t.features || []).length;
-                return '<div class="tw-card" style="margin-bottom:0;">' +
-                    '<div class="tw-card-head">' +
-                        '<h3>' + esc(t.tier_name) + '</h3>' +
-                        renderTierBadge(t.tier_slug) +
+            const blocksHtml = apps.map(function (app) {
+                let tiers = (state.tiers || []).filter(function (t) { return t.app_slug === app.app_slug; });
+                if (!tiers.length && typeof WanLicenseEngine.buildDefaultTiersForApp === 'function') {
+                    tiers = WanLicenseEngine.buildDefaultTiersForApp(app);
+                }
+                const cardsHtml = tiers.map(function (t) {
+                    const featCount = (t.features || []).length;
+                    return '<div class="tw-card" style="margin-bottom:0;">' +
+                        '<div class="tw-card-head">' +
+                            '<h3>' + esc(t.tier_name) + '</h3>' +
+                            renderTierBadge(t.tier_slug, app.app_slug) +
+                        '</div>' +
+                        '<p style="font-size:0.82rem; color:var(--slate); margin-bottom:0.85rem;">' + esc(t.description) + '</p>' +
+                        '<div class="tw-detail-row"><span>Durasi Standar</span><strong>' + (t.default_duration_days ? t.default_duration_days + ' Hari' : 'Permanen') + '</strong></div>' +
+                        '<div class="tw-detail-row"><span>Maks. Perangkat</span><strong>' + t.default_max_devices + ' Unit</strong></div>' +
+                        '<div class="tw-detail-row"><span>Akses Fitur</span><strong>' + (t.tier_slug === 'hobby' ? 'Fitur Dasar' : featCount + ' Modul Penuh') + '</strong></div>' +
+                        '<div class="tw-detail-row"><span>Saat Kedaluwarsa</span><strong>' + (t.auto_lock_on_expire ? 'Terkunci Otomatis' : 'Tetap Aktif') + '</strong></div>' +
+                    '</div>';
+                }).join('');
+
+                return '<div style="margin-bottom:1.5rem;">' +
+                    '<div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.75rem;">' +
+                        '<div>' +
+                            '<h3 style="margin:0; font-size:1.15rem; color:var(--ink);">' + esc(app.app_name) + '</h3>' +
+                            '<p style="margin:0.15rem 0 0; font-size:0.8rem; color:var(--muted);">' + esc(app.description || '') + '</p>' +
+                        '</div>' +
+                        '<div style="display:flex; align-items:center; gap:0.4rem;">' +
+                            '<span class="tw-badge tw-badge-active" style="font-family:var(--mono);">Prefix: ' + esc(app.key_prefix || 'WAN') + '</span>' +
+                            '<span class="tw-badge tw-badge-hobby">' + esc((app.platforms || []).join(', ')) + '</span>' +
+                        '</div>' +
                     '</div>' +
-                    '<p style="font-size:0.82rem; color:var(--slate); margin-bottom:0.85rem;">' + esc(t.description) + '</p>' +
-                    '<div class="tw-detail-row"><span>Durasi Standar</span><strong>' + (t.default_duration_days ? t.default_duration_days + ' Hari' : 'Permanen') + '</strong></div>' +
-                    '<div class="tw-detail-row"><span>Maks. Perangkat</span><strong>' + t.default_max_devices + ' Unit</strong></div>' +
-                    '<div class="tw-detail-row"><span>Akses Fitur</span><strong>' + (t.tier_slug === 'hobby' ? 'Fitur Dasar' : featCount + ' Modul Penuh') + '</strong></div>' +
-                    '<div class="tw-detail-row"><span>Saat Kedaluwarsa</span><strong>' + (t.auto_lock_on_expire ? 'Terkunci Otomatis' : 'Tetap Aktif') + '</strong></div>' +
+                    '<div class="tw-grid-2">' + cardsHtml + '</div>' +
                 '</div>';
             }).join('');
 
-            document.getElementById('workspace-content').innerHTML =
-                '<div class="tw-grid-2">' + cardsHtml + '</div>';
+            document.getElementById('workspace-content').innerHTML = blocksHtml;
         }
 
         // ====================================================================
@@ -2452,7 +2500,7 @@
                     if (userLics.length > 0) {
                         const first = userLics[0];
                         const extra = userLics.length > 1 ? '<span class="tw-tab-badge">+' + (userLics.length - 1) + '</span>' : '';
-                        summaryHtml = renderTierBadge(first.tier_slug) + ' ' + renderStatusBadge(first) + ' ' + extra;
+                        summaryHtml = renderTierBadge(first.tier_slug, first.app_slug) + ' ' + renderStatusBadge(first) + ' ' + extra;
                     }
 
                     let detailHtml = '';
@@ -2555,6 +2603,7 @@
         function getCurrentUserLicenses() {
             if (!currentUser.authenticated) return [];
             const savedKeys = loadSavedLicenseKeysForUser(currentUser.username);
+            const accountList = Array.isArray(currentUser.accountLicenses) ? currentUser.accountLicenses : [];
             const remoteList = Array.isArray(currentUser.checkedLicenses) ? currentUser.checkedLicenses : [];
             const evs = getEvaluatedLicenses();
             const merged = [];
@@ -2568,6 +2617,7 @@
                 merged.push(lic);
             }
 
+            accountList.forEach(pushUnique);
             remoteList.forEach(pushUnique);
             findLicensesForUser(currentUser).forEach(pushUnique);
             evs.forEach(function (l) {
@@ -2581,6 +2631,37 @@
             });
 
             return merged;
+        }
+
+        async function refreshUserOwnLicenses() {
+            if (!currentUser.authenticated || currentUser.isAdmin || !currentUser.password_plain) return;
+            const client = getSupabaseClient();
+            if (!client) {
+                showToast('Server sedang tidak terhubung.');
+                return;
+            }
+            try {
+                const myRes = await client.rpc('user_list_my_licenses', {
+                    p_username: currentUser.username,
+                    p_password: currentUser.password_plain
+                });
+                if (!myRes.error && myRes.data && myRes.data.success) {
+                    if (Array.isArray(myRes.data.applications) && myRes.data.applications.length) {
+                        state.applications = typeof WanLicenseEngine.normalizeApplicationsList === 'function'
+                            ? WanLicenseEngine.normalizeApplicationsList(myRes.data.applications)
+                            : myRes.data.applications;
+                    }
+                    if (Array.isArray(myRes.data.tiers) && myRes.data.tiers.length) {
+                        state.tiers = myRes.data.tiers;
+                    }
+                    currentUser.accountLicenses = Array.isArray(myRes.data.licenses) ? myRes.data.licenses : [];
+                    updateTabCounts();
+                    switchSection(currentSection);
+                    showToast('Data lisensi & perangkat akun disegarkan.');
+                }
+            } catch (err) {
+                showToast((err && err.message) || 'Gagal menyegarkan data akun.');
+            }
         }
 
         function toggleSelectedLicense(encodedKey) {
@@ -2644,12 +2725,39 @@
             if (lic.duration_plan === 'lifetime') return 'Permanen';
             if (lic.is_expired) return 'Habis';
             if (lic.expires_at) return 'Sisa ' + Math.max(0, Number(lic.remaining_days) || 0) + ' hari';
-            return (lic.duration_days || 7) + ' Hari';
+            const defDays = String(lic.app_slug || '').toLowerCase() === 'wdortho' ? 3 : 7;
+            return (lic.duration_days || defDays) + ' Hari';
+        }
+
+        function resolveLicenseAppName(lic) {
+            const apps = typeof WanLicenseEngine.normalizeApplicationsList === 'function'
+                ? WanLicenseEngine.normalizeApplicationsList(state.applications || [])
+                : (state.applications || []);
+            const slug = String((lic && lic.app_slug) || 'wdtweak').toLowerCase();
+            if (slug === 'wdortho') {
+                const matchedOrtho = apps.find(function (a) { return String(a.app_slug || '').toLowerCase() === 'wdortho'; });
+                return (matchedOrtho && matchedOrtho.app_name) || 'WanDrone Ortho Color Balance';
+            }
+            const matched = apps.find(function (a) { return String(a.app_slug || '').toLowerCase() === slug; });
+            if (matched && matched.app_name && matched.app_name !== 'WanDrone Lisensi' && matched.app_name !== 'WanDrone Tweak') {
+                return matched.app_name;
+            }
+            if (lic && lic.app_name && lic.app_name !== 'WanDrone Lisensi' && lic.app_name !== 'WanDrone Tweak') {
+                return lic.app_name;
+            }
+            return 'WD Tweak';
         }
 
         function renderLicenseDetailHtml(lic, includeAdminControls) {
             const devs = getLicenseDevicesList(lic);
-            const allModules = [
+            const appSlug = String((lic && lic.app_slug) || 'wdtweak').toLowerCase();
+            const orthoModules = [
+                { code: 'CLR', key: 'ortho_adjust', title: 'Perataan Belang & Warna RGB' },
+                { code: 'AUTO', key: 'auto_balance', title: 'Atur Otomatis Warna & Awan' },
+                { code: 'ZOOM', key: 'highres_zoom', title: 'Pratinjau Zoom HD 1:1' },
+                { code: 'EXP', key: 'full_export', title: 'Simpan & Ekspor GeoTIFF Utuh' }
+            ];
+            const tweakModules = [
                 { code: 'WP', key: 'waypoint_bridge', title: 'Waypoint Bridge & Flash Inject' },
                 { code: 'UI', key: 'badge_utilities', title: 'Floating Badge Utilities' },
                 { code: 'RF', key: 'tuning_fcc', title: 'FCC Signal Boost' },
@@ -2657,8 +2765,10 @@
                 { code: 'ATTI', key: 'atti_mode', title: 'ATTI Flight Mode' },
                 { code: 'TLM', key: 'telemetry_ws', title: 'Live Telemetry & Mission Control' }
             ];
+            const allModules = appSlug === 'wdortho' ? orthoModules : tweakModules;
 
-            const durDays = Math.max(1, Number(lic.duration_days) || 7);
+            const defaultTrial = appSlug === 'wdortho' ? 3 : 7;
+            const durDays = Math.max(1, Number(lic.duration_days) || defaultTrial);
             const pct = lic.duration_plan === 'lifetime'
                 ? 100
                 : (lic.is_expired ? 100 : Math.max(8, Math.min(100, Math.round(((Number(lic.remaining_days) || 0) / durDays) * 100))));
@@ -2678,7 +2788,7 @@
             const sisaText = getLicenseRemainingLabel(lic);
             const validUntilText = lic.duration_plan === 'lifetime'
                 ? 'Permanen'
-                : (lic.expires_at ? new Date(lic.expires_at).toLocaleDateString('id-ID') : ((lic.duration_days || 7) + ' Hari'));
+                : (lic.expires_at ? new Date(lic.expires_at).toLocaleDateString('id-ID') : ((lic.duration_days || defaultTrial) + ' Hari'));
             const canEditThis = includeAdminControls && !String(lic.id || '').startsWith('remote-');
 
             const devChips = devs.length === 0
@@ -2713,6 +2823,7 @@
                 '<div class="tw-grid-2">' +
                     '<div class="tw-card" style="margin-bottom:0;">' +
                         '<div class="tw-card-head"><h3>Ringkasan Lisensi</h3></div>' +
+                        '<div class="tw-detail-row"><span>Aplikasi</span><strong>' + esc(resolveLicenseAppName(lic)) + '</strong></div>' +
                         '<div class="tw-detail-row"><span>Pemilik</span><strong>' + esc(lic.customer_name || currentUser.full_name || '-') + '</strong></div>' +
                         '<div class="tw-detail-row"><span>Kontak</span><strong>' + esc(lic.customer_contact || currentUser.contact_info || '-') + '</strong></div>' +
                         '<div class="tw-detail-row"><span>Kunci Lisensi</span><strong style="font-family:var(--mono); font-size:0.8rem;">' + esc(lic.license_key) + '</strong></div>' +
@@ -2761,11 +2872,11 @@
                 }
                 return '<div class="tw-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">' +
                     '<div>' +
-                        '<h3 style="font-size:1.1rem; margin-bottom:0.2rem;">Belum Ada Lisensi di Daftar</h3>' +
-                        '<p style="font-size:0.84rem; color:var(--slate);">Akun terhubung: <strong>' + esc(currentUser.full_name) + '</strong> (@' + esc(currentUser.username) + (currentUser.contact_info ? ' &bull; ' + esc(currentUser.contact_info) : '') + '). Masukkan Kunci Lisensi atau Device ID di atas.</p>' +
+                        '<h3 style="font-size:1.1rem; margin-bottom:0.2rem;">Belum Ada Lisensi pada Akun @' + esc(currentUser.username) + '</h3>' +
+                        '<p style="font-size:0.84rem; color:var(--slate);">Lisensi WD Tweak maupun WanDrone Ortho Color Balance yang terhubung ke akun Anda tampil otomatis di sini. Untuk Trial 3 Hari WanDrone Ortho Color Balance, cukup login langsung dari aplikasinya.</p>' +
                     '</div>' +
                     '<div class="tw-row-actions">' +
-                        '<a href="tanya-jawab.html" class="tw-btn-2">Forum &amp; Profil</a>' +
+                        '<button type="button" class="tw-btn-2" onclick="refreshUserOwnLicenses()">Segarkan Akun</button>' +
                         '<a href="lisensi.html#kontak-resmi" class="tw-btn-2">Hubungi Jejen &rarr;</a>' +
                     '</div>' +
                 '</div>';
@@ -2800,7 +2911,8 @@
                             '</div>' +
                         '</div>' +
                         '<div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">' +
-                            renderTierBadge(lic.tier_slug) +
+                            '<span class="tw-badge tw-badge-hobby" style="background:#F1F5F9; color:#0F172A; border-color:#CBD5E1;">' + esc(resolveLicenseAppName(lic)) + '</span>' +
+                            renderTierBadge(lic.tier_slug, lic.app_slug) +
                             renderStatusBadge(lic) +
                             '<span style="font-family:var(--mono); font-size:0.74rem; color:var(--slate);">' + esc(sisaText) + '</span>' +
                             '<span style="font-size:0.75rem; font-weight:700; color:var(--teal-deep); margin-left:0.2rem;">' + (isExpanded ? 'Tutup &#9652;' : 'Detail &#9662;') + '</span>' +
@@ -2841,13 +2953,17 @@
             const userCheckCardHtml = !isAdm
                 ? '<div class="tw-card" style="margin-bottom:1rem;">' +
                     '<div class="tw-card-head">' +
-                        '<h2>Cek &amp; Tambah Lisensi</h2>' +
-                        '<span class="tw-badge tw-badge-pro">Akun: @' + esc(currentUser.username) + '</span>' +
+                        '<div>' +
+                            '<h2>Lisensi Akun @' + esc(currentUser.username) + '</h2>' +
+                            '<p style="font-size:0.82rem; color:var(--slate); margin:0.2rem 0 0;">Login di aplikasi <strong>WanDrone Ortho Color Balance</strong> atau <strong>WD Tweak</strong> otomatis mengenali ID perangkat dan mengunci 1 perangkat pada akun Anda hingga dilepas di sini.</p>' +
+                        '</div>' +
+                        '<div class="tw-row-actions">' +
+                            '<button type="button" class="tw-btn-2 tw-btn-sm" onclick="refreshUserOwnLicenses()">Segarkan Akun</button>' +
+                        '</div>' +
                     '</div>' +
-                    '<p style="font-size:0.84rem; color:var(--slate);">Masukkan <strong>Kunci Lisensi</strong> atau <strong>Device ID 16-Hex</strong> untuk menambahkan atau membuka detail lisensi Anda.</p>' +
                     '<form id="portal-self-check-form" class="tw-check-row" onsubmit="handlePortalLicenseCheck(event)">' +
-                        '<label for="portal-license-query" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">Kunci Lisensi atau Device ID 16-Hex</label>' +
-                        '<input type="text" id="portal-license-query" class="form-control" placeholder="Kunci Lisensi atau Device ID 16-Hex..." value="' + esc(portalLastQuery) + '" required autocorrect="off" autocapitalize="none" spellcheck="false"/>' +
+                        '<label for="portal-license-query" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">Cari manual Kunci Lisensi atau Device ID</label>' +
+                        '<input type="text" id="portal-license-query" class="form-control" placeholder="Opsional: Cari manual Kunci Lisensi / Device ID..." value="' + esc(portalLastQuery) + '" required autocorrect="off" autocapitalize="none" spellcheck="false"/>' +
                         '<button type="submit" class="tw-btn">Periksa</button>' +
                     '</form>' +
                     (portalCheckError
@@ -2907,17 +3023,20 @@
             const blocksHtml = lics.map(function (lic) {
                 const devs = getLicenseDevicesList(lic);
                 const devRows = devs.length === 0
-                    ? '<div style="font-size:0.82rem; color:var(--muted); padding:0.5rem 0;">Belum ada perangkat terikat pada lisensi ini.</div>'
+                    ? '<div style="font-size:0.82rem; color:var(--muted); padding:0.5rem 0;">Belum ada perangkat terkunci pada lisensi ini. Login di aplikasi untuk mengikat perangkat secara otomatis.</div>'
                     : devs.map(function (d) {
                         return '<div class="tw-lic-box" style="margin-top:0.5rem; margin-bottom:0;">' +
                             '<div style="display:flex; justify-content:space-between; align-items:center; gap:0.65rem; flex-wrap:wrap;">' +
                                 '<div>' +
                                     '<div style="font-weight:700; color:var(--ink); font-size:0.9rem;">' + esc(d.device_name || 'Perangkat') + '</div>' +
-                                    '<div style="font-family:var(--mono); font-size:0.78rem; color:var(--teal-deep);">' + esc(d.device_id) + '</div>' +
+                                    '<div style="font-family:var(--mono); font-size:0.78rem; color:var(--teal-deep);">ID: ' + esc(d.device_id) + '</div>' +
                                 '</div>' +
-                                (d.offline_token
-                                    ? '<button type="button" class="copy-chip" onclick="copyText(\'' + esc(d.offline_token) + '\')">Salin Token Offline &#x29C9;</button>'
-                                    : '') +
+                                '<div class="tw-row-actions">' +
+                                    (d.offline_token
+                                        ? '<button type="button" class="copy-chip" onclick="copyText(\'' + esc(d.offline_token) + '\')">Salin Token &#x29C9;</button>'
+                                        : '') +
+                                    '<button type="button" class="tw-btn-danger tw-btn-sm" onclick="removeDeviceSlot(\'' + esc(lic.id) + '\', \'' + esc(d.device_id) + '\')">Lepas Perangkat</button>' +
+                                '</div>' +
                             '</div>' +
                         '</div>';
                     }).join('');
@@ -2925,9 +3044,9 @@
                 return '<div class="tw-card">' +
                     '<div class="tw-card-head">' +
                         '<div>' +
-                            '<h3 style="margin-bottom:0.2rem;">' + esc(lic.customer_name || currentUser.full_name) + '</h3>' +
+                            '<h3 style="margin-bottom:0.2rem;">' + esc(resolveLicenseAppName(lic)) + ' &bull; ' + esc(lic.customer_name || currentUser.full_name) + '</h3>' +
                             '<div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">' +
-                                renderTierBadge(lic.tier_slug) +
+                                renderTierBadge(lic.tier_slug, lic.app_slug) +
                                 renderStatusBadge(lic) +
                                 '<span style="font-family:var(--mono); font-size:0.78rem; color:var(--teal-deep);">' + esc(lic.license_key) + '</span>' +
                             '</div>' +
@@ -2942,14 +3061,66 @@
         }
 
         // ====================================================================
-        // MODAL KELOLA LISENSI (Admin)
+        // MODAL KELOLA LISENSI (Admin Multi-Aplikasi: WD Tweak & Ortho)
         // ====================================================================
+        function getRegisteredApplications() {
+            return typeof WanLicenseEngine.normalizeApplicationsList === 'function'
+                ? WanLicenseEngine.normalizeApplicationsList(state.applications || [])
+                : (state.applications || WanLicenseEngine.DEFAULT_APPLICATIONS || []);
+        }
+
+        function getTrialDaysForApp(appSlug) {
+            const slug = String(appSlug || 'wdtweak').toLowerCase();
+            const tierRec = (state.tiers || []).find(function (t) {
+                return String(t.app_slug || '').toLowerCase() === slug && t.tier_slug === 'trial';
+            });
+            if (tierRec && tierRec.default_duration_days) {
+                return Number(tierRec.default_duration_days);
+            }
+            return slug === 'wdortho' ? 3 : 7;
+        }
+
+        function syncTierOptionsForSelectedApp(preferredTier) {
+            const appSlug = String((document.getElementById('sub-product') && document.getElementById('sub-product').value) || 'wdtweak').toLowerCase();
+            const tierSel = document.getElementById('sub-tier');
+            const planSel = document.getElementById('sub-plan');
+            if (!tierSel) return;
+
+            const trialDays = getTrialDaysForApp(appSlug);
+            const orthoMode = appSlug === 'wdortho';
+            const optionsHtml = orthoMode
+                ? '<option value="trial">Trial (' + trialDays + ' Hari — Semua Fitur)</option>' +
+                  '<option value="pro">Pro (Semua Fitur Penuh)</option>'
+                : '<option value="trial">Trial (' + trialDays + ' Hari — Semua Fitur)</option>' +
+                  '<option value="hobby">Hobby (Fitur Dasar)</option>' +
+                  '<option value="pro">Pro (Fitur Lengkap)</option>' +
+                  '<option value="enterprise">Enterprise (VIP Owner)</option>';
+
+            const prevVal = preferredTier || tierSel.value || 'pro';
+            tierSel.innerHTML = optionsHtml;
+            const validValues = orthoMode ? ['trial', 'pro'] : ['trial', 'hobby', 'pro', 'enterprise'];
+            tierSel.value = validValues.includes(prevVal) ? prevVal : 'pro';
+
+            if (planSel) {
+                const trialOpt = planSel.querySelector('option[value="trial"]');
+                if (trialOpt) {
+                    trialOpt.textContent = 'Trial — ' + trialDays + ' Hari';
+                }
+            }
+        }
+
         function populateProductSelect() {
             const sel = document.getElementById('sub-product');
             if (!sel) return;
-            sel.innerHTML = (state.applications || []).map(function (a) {
+            const apps = getRegisteredApplications();
+            sel.innerHTML = apps.map(function (a) {
                 return '<option value="' + esc(a.app_slug) + '">' + esc(a.app_name) + '</option>';
             }).join('');
+        }
+
+        function onSubProductChange() {
+            syncTierOptionsForSelectedApp();
+            onSubTierChange();
         }
 
         function formatIsoDateLocal(ms) {
@@ -2961,14 +3132,16 @@
         }
 
         function onSubTierChange() {
+            const appSlug = String((document.getElementById('sub-product') && document.getElementById('sub-product').value) || 'wdtweak').toLowerCase();
             const tier = document.getElementById('sub-tier').value;
             const planSel = document.getElementById('sub-plan');
             const devInput = document.getElementById('sub-device-limit');
             if (tier === 'trial') {
                 if (planSel.value !== 'custom') planSel.value = 'trial';
                 if (!document.getElementById('sub-id').value) devInput.value = 1;
-            } else if (planSel.value === 'trial') {
-                planSel.value = 'yearly';
+            } else {
+                if (planSel.value === 'trial') planSel.value = 'yearly';
+                if (!document.getElementById('sub-id').value) devInput.value = appSlug === 'wdortho' ? 1 : 2;
             }
             onSubTierOrPlanChange();
         }
@@ -2993,14 +3166,15 @@
         }
 
         function computeDurationFromForm() {
+            const appSlug = String((document.getElementById('sub-product') && document.getElementById('sub-product').value) || 'wdtweak').toLowerCase();
             const plan = document.getElementById('sub-plan').value;
             const terms = Math.max(1, Number(document.getElementById('sub-terms').value) || 1);
             let durationDays = null;
             let expiresAt = null;
 
             if (plan === 'trial') {
-                durationDays = 7;
-                expiresAt = new Date(Date.now() + 7 * 86400000).toISOString();
+                durationDays = getTrialDaysForApp(appSlug);
+                expiresAt = new Date(Date.now() + durationDays * 86400000).toISOString();
             } else if (plan === 'monthly') {
                 durationDays = 30 * terms;
                 expiresAt = new Date(Date.now() + durationDays * 86400000).toISOString();
@@ -3029,12 +3203,14 @@
         }
 
         function onSubTierOrPlanChange() {
+            const appSlug = String((document.getElementById('sub-product') && document.getElementById('sub-product').value) || 'wdtweak').toLowerCase();
             const tier = document.getElementById('sub-tier').value;
             const plan = document.getElementById('sub-plan').value;
             const termsWrap = document.getElementById('sub-terms-wrap');
             const customDaysWrap = document.getElementById('sub-custom-days-wrap');
             const customDateWrap = document.getElementById('sub-custom-date-wrap');
             const ruleBox = document.getElementById('sub-tier-rule-box');
+            const trialDays = getTrialDaysForApp(appSlug);
 
             const isPeriodic = plan === 'monthly' || plan === 'yearly';
             const isCustom = plan === 'custom';
@@ -3053,11 +3229,11 @@
                 : ('Aktif ' + calc.durationDays + ' hari (hingga ' + new Date(calc.expiresAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + ').');
 
             if (tier === 'trial') {
-                ruleBox.innerHTML = '<strong>Trial:</strong> Semua fitur terbuka lalu terkunci otomatis saat habis. ' + durInfo;
+                ruleBox.innerHTML = '<strong>Trial (' + trialDays + ' Hari):</strong> Semua fitur terbuka lalu terkunci otomatis saat habis. ' + durInfo;
             } else if (tier === 'hobby') {
                 ruleBox.innerHTML = '<strong>Hobby:</strong> Fitur dasar terbuka. ' + durInfo;
             } else if (tier === 'pro') {
-                ruleBox.innerHTML = '<strong>Pro:</strong> Seluruh fitur operasional terbuka untuk konsumen. ' + durInfo;
+                ruleBox.innerHTML = '<strong>Pro:</strong> Seluruh fitur aplikasi terbuka penuh. ' + durInfo;
             } else if (tier === 'enterprise') {
                 ruleBox.innerHTML = '<strong>Enterprise:</strong> Akses penuh khusus pilihan Owner. ' + durInfo;
             }
@@ -3082,14 +3258,15 @@
                 document.getElementById('sub-customer-name').value = lic.customer_name || '';
                 document.getElementById('sub-customer-contact').value = lic.customer_contact || '';
                 document.getElementById('sub-product').value = lic.app_slug || 'wdtweak';
-                document.getElementById('sub-tier').value = lic.tier_slug || 'pro';
+                syncTierOptionsForSelectedApp(lic.tier_slug || 'pro');
 
+                const trialDef = getTrialDaysForApp(lic.app_slug || 'wdtweak');
                 const remDays = lic.expires_at ? Math.max(1, Math.ceil((Date.parse(lic.expires_at) - Date.now()) / 86400000)) : (lic.duration_days || 30);
                 let planVal = lic.duration_plan || 'yearly';
                 if (!['trial', 'monthly', 'yearly', 'custom', 'lifetime'].includes(planVal)) {
                     planVal = 'custom';
                 }
-                if (lic.tier_slug === 'trial' && (lic.duration_days && lic.duration_days !== 7)) {
+                if (lic.tier_slug === 'trial' && (lic.duration_days && lic.duration_days !== trialDef)) {
                     planVal = 'custom';
                 }
                 document.getElementById('sub-plan').value = planVal;
@@ -3113,7 +3290,7 @@
                 document.getElementById('sub-customer-name').value = '';
                 document.getElementById('sub-customer-contact').value = '';
                 document.getElementById('sub-product').value = 'wdtweak';
-                document.getElementById('sub-tier').value = 'pro';
+                syncTierOptionsForSelectedApp('pro');
                 document.getElementById('sub-plan').value = 'yearly';
                 document.getElementById('sub-terms').value = 1;
                 document.getElementById('sub-custom-days').value = 30;
@@ -3252,16 +3429,28 @@
             const initDev = WanLicenseEngine.sanitizeDeviceId(document.getElementById('sub-init-device').value);
             const notes = document.getElementById('sub-notes').value.trim();
 
-            const features = tier === 'hobby'
-                ? ['waypoint_bridge']
-                : ['waypoint_bridge', 'badge_utilities', 'tuning_fcc', 'unlock_alt_500m', 'atti_mode', 'telemetry_ws', 'mission_control'];
+            const appList = getRegisteredApplications();
+            const matchedApp = appList.find(function (a) { return String(a.app_slug || '').toLowerCase() === String(appSlug).toLowerCase(); });
+            const keyPrefix = (matchedApp && matchedApp.key_prefix) || (String(appSlug).toLowerCase() === 'wdortho' ? 'WDO' : 'WDT');
+            const appPlatform = (matchedApp && Array.isArray(matchedApp.platforms) && matchedApp.platforms[0]) || (String(appSlug).toLowerCase() === 'wdortho' ? 'windows' : 'android_rc');
+            const matchedTier = (state.tiers || []).find(function (t) {
+                return String(t.app_slug || '').toLowerCase() === String(appSlug).toLowerCase() && t.tier_slug === tier;
+            });
+            const allAppFeatures = (matchedApp && Array.isArray(matchedApp.available_features) && matchedApp.available_features.length)
+                ? matchedApp.available_features.map(function (f) { return f.key; })
+                : (String(appSlug).toLowerCase() === 'wdortho'
+                    ? ['ortho_adjust', 'auto_balance', 'highres_zoom', 'full_export']
+                    : ['waypoint_bridge', 'badge_utilities', 'tuning_fcc', 'unlock_alt_500m', 'atti_mode', 'telemetry_ws', 'mission_control']);
+            const features = (matchedTier && Array.isArray(matchedTier.features) && matchedTier.features.length)
+                ? matchedTier.features.slice()
+                : (tier === 'hobby' && String(appSlug).toLowerCase() === 'wdtweak' ? ['waypoint_bridge'] : allAppFeatures);
 
             let initTokenStr = '';
             const nowIso = new Date().toISOString();
             const tierCode = tier === 'enterprise' ? 'ENT' : (tier === 'trial' ? 'TRI' : (tier === 'hobby' ? 'HOB' : 'PRO'));
             const randHex = function () { return Math.floor(0x1000 + Math.random() * 0xEFFF).toString(16).toUpperCase(); };
             const existingLic = id ? (state.licenses || []).find(function (l) { return l.id === id; }) : null;
-            const provisionalKey = existingLic ? existingLic.license_key : ('WDT-' + tierCode + '-26-' + randHex() + '-' + randHex());
+            const provisionalKey = existingLic ? existingLic.license_key : (keyPrefix + '-' + tierCode + '-26-' + randHex() + '-' + randHex());
 
             if (initDev.length >= 6) {
                 try {
@@ -3286,9 +3475,14 @@
                     String(u.full_name || '').toLowerCase() === nl ||
                     (u.contact_info && String(u.contact_info).toLowerCase() === cl);
             });
-            const resolvedOrg = subTargetUsername
-                ? ('@' + subTargetUsername)
-                : (matchedAcc ? ('@' + matchedAcc.username) : ((existingLic && existingLic.organization) || '-'));
+            const resolvedAccountUsername = (
+                subTargetUsername ||
+                (matchedAcc ? matchedAcc.username : '') ||
+                (existingLic && existingLic.account_username ? existingLic.account_username : '')
+            ).trim().toLowerCase();
+            const resolvedOrg = resolvedAccountUsername
+                ? ('@' + resolvedAccountUsername)
+                : ((existingLic && existingLic.organization) || '-');
             if (matchedAcc && !selectedAdminUsername) {
                 selectedAdminUsername = String(matchedAcc.username || '').toLowerCase();
             }
@@ -3300,6 +3494,7 @@
                     const payload = {
                         app_slug: appSlug,
                         tier_slug: tier,
+                        account_username: resolvedAccountUsername,
                         customer_name: name,
                         customer_contact: contact,
                         organization: resolvedOrg,
@@ -3316,7 +3511,7 @@
                     if (expiresAt) payload.custom_expires_at = expiresAt;
                     if (initDev.length >= 6) {
                         payload.initial_device_id = initDev;
-                        payload.initial_device_name = 'Remote / Perangkat';
+                        payload.initial_device_name = appPlatform === 'windows' ? 'Windows PC' : 'Remote / Perangkat';
                         payload.initial_offline_token = initTokenStr;
                     }
                     const { data, error } = await client.rpc('admin_upsert_license', {
@@ -3386,8 +3581,8 @@
                         id: 'dev-' + Date.now(),
                         license_id: targetLic.id,
                         device_id: initDev,
-                        device_name: 'Remote / Perangkat',
-                        platform: 'android_rc',
+                        device_name: appPlatform === 'windows' ? 'Windows PC' : 'Remote / Perangkat',
+                        platform: appPlatform,
                         offline_token: initTokenStr,
                         first_activated_at: nowIso,
                         last_seen_at: nowIso,
@@ -3515,6 +3710,17 @@
         function resolveAccessibleLicense(licId) {
             if (!currentUser.authenticated) return null;
             const targetId = String(licId || '').trim();
+            const accountMatch = (currentUser.accountLicenses || []).find(function (c) {
+                return c.id === targetId || c.license_key === targetId;
+            });
+            if (accountMatch && !currentUser.isAdmin) {
+                return {
+                    lic: accountMatch,
+                    isRemote: true,
+                    isAccountLinked: true,
+                    devs: Array.isArray(accountMatch.devices) ? accountMatch.devices : []
+                };
+            }
             const remoteChecked = (currentUser.checkedLicenses || []).find(function (c) {
                 return c.id === targetId || c.license_key === targetId;
             });
@@ -3583,8 +3789,8 @@
                                 '</div>' +
                                 '<div class="tw-row-actions">' +
                                     '<button type="button" class="tw-btn-2 tw-btn-sm" onclick="copyText(\'' + esc(token) + '\')">Salin Token</button>' +
-                                    (currentUser.isAdmin && !resolved.isRemote
-                                        ? '<button type="button" class="tw-btn-danger tw-btn-sm" onclick="removeDeviceSlot(\'' + esc(lic.id) + '\', \'' + esc(d.device_id) + '\')">Hapus</button>'
+                                    ((currentUser.isAdmin && !resolved.isRemote) || resolved.isAccountLinked || !resolved.isRemote
+                                        ? '<button type="button" class="tw-btn-danger tw-btn-sm" onclick="removeDeviceSlot(\'' + esc(lic.id) + '\', \'' + esc(d.device_id) + '\')">Lepas Perangkat</button>'
                                         : '') +
                                 '</div>' +
                             '</div>' +
@@ -3598,8 +3804,8 @@
                 ? '<div style="background:var(--mist); border:1px solid var(--line); border-radius:10px; padding:0.9rem;">' +
                     '<div style="font-weight:700; font-size:0.85rem; color:var(--ink); margin-bottom:0.5rem;">+ Daftarkan Perangkat (Sisa Slot: ' + Math.max(0, lic.max_devices - devs.length) + ')</div>' +
                     '<div class="tw-check-row" style="margin-top:0;">' +
-                        '<input type="text" id="modal-new-dev-id" class="form-control" placeholder="Device ID 16-Hex" autocorrect="off" autocapitalize="none" spellcheck="false"/>' +
-                        '<input type="text" id="modal-new-dev-name" class="form-control" style="font-family:var(--body);" placeholder="Nama Perangkat (cth: RC 2)"/>' +
+                        '<input type="text" id="modal-new-dev-id" class="form-control" placeholder="Device ID (PC Windows / DJI RC)" autocorrect="off" autocapitalize="none" spellcheck="false"/>' +
+                        '<input type="text" id="modal-new-dev-name" class="form-control" style="font-family:var(--body);" placeholder="Nama Perangkat (cth: Laptop Kerja / RC 2)"/>' +
                         '<button type="button" class="tw-btn" onclick="bindDeviceFromModal(\'' + esc(lic.id) + '\')">Aktifkan</button>' +
                     '</div>' +
                   '</div>'
@@ -3714,16 +3920,64 @@
         }
 
         async function removeDeviceSlot(licId, deviceId) {
-            if (!currentUser.authenticated || !currentUser.isAdmin) {
+            if (!currentUser.authenticated) {
                 showToast('Akses ditolak.');
                 return;
             }
+            const resolved = resolveAccessibleLicense(licId);
+            if (!currentUser.isAdmin && !resolved) {
+                showToast('Lisensi bukan milik akun Anda.');
+                return;
+            }
+
+            const client = getSupabaseClient();
+            if (!currentUser.isAdmin) {
+                if (client && currentUser.password_plain && isUuid(licId)) {
+                    try {
+                        const { data, error } = await client.rpc('user_unbind_my_device', {
+                            p_username: currentUser.username,
+                            p_password: currentUser.password_plain,
+                            p_license_id: licId,
+                            p_device_id: deviceId
+                        });
+                        if (error) {
+                            showToast(error.message || 'Gagal melepas perangkat dari server.');
+                            return;
+                        }
+                        if (data && data.success) {
+                            currentUser.accountLicenses = Array.isArray(data.licenses) ? data.licenses : [];
+                        }
+                    } catch (err) {
+                        showToast((err && err.message) || 'Gagal menghubungi server.');
+                        return;
+                    }
+                } else {
+                    if (Array.isArray(currentUser.accountLicenses)) {
+                        currentUser.accountLicenses.forEach(function (al) {
+                            if (al.id === licId || al.license_key === licId) {
+                                al.devices = (al.devices || []).filter(function (d) { return d.device_id !== deviceId; });
+                            }
+                        });
+                    }
+                    state.devices = (state.devices || []).filter(function (d) {
+                        return !(d.license_id === licId && d.device_id === deviceId);
+                    });
+                    WanLicenseEngine.saveLocalDb(state);
+                }
+
+                updateTabCounts();
+                switchSection(currentSection);
+                const dlgU = document.getElementById('customer-devices-dialog');
+                if (dlgU && dlgU.open) openCustomerDevicesDialog(licId);
+                showToast('Perangkat ' + deviceId + ' dilepas. Akun sekarang bebas dipindahkan ke perangkat lain.');
+                return;
+            }
+
             state.devices = (state.devices || []).filter(function (d) {
                 return !(d.license_id === licId && d.device_id === deviceId);
             });
             WanLicenseEngine.saveLocalDb(state);
 
-            const client = getSupabaseClient();
             if (isUuid(licId) && client && currentUser.password_plain) {
                 try {
                     const { data, error } = await client.rpc('admin_manage_license_action', {

@@ -62,15 +62,15 @@
         })();
     </script>
 
-    <title>WanDrone Ortho Color Balance | Perata Warna Peta Ortomosaik</title>
-    <meta name="description" content="Aplikasi Windows untuk menyamakan warna, pencahayaan, dan bayangan awan pada foto peta ortomosaik drone dengan koordinat GeoTIFF tetap utuh. Tersedia coba gratis."/>
+    <title>WanDrone Ortho Color Balance | Perata Warna Peta Ortomosaik &amp; Foto Drone</title>
+    <meta name="description" content="Aplikasi Windows untuk menyamakan warna, pencahayaan, dan bayangan awan pada peta ortomosaik (GeoTIFF, BigTIFF, ECW) maupun batch foto mentah drone sebelum dijahit, dengan koordinat GeoTIFF, EXIF, dan XMP DJI tetap utuh. Tersedia coba gratis."/>
     <link rel="canonical" href="https://www.wandrone.web.id/wandroneocb"/>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website"/>
-    <meta property="og:title" content="WanDrone Ortho Color Balance | Perata Warna Peta Ortomosaik"/>
+    <meta property="og:title" content="WanDrone Ortho Color Balance | Perata Warna Peta Ortomosaik &amp; Foto Drone"/>
     <meta property="og:site_name" content="WanDrone Ortho Color Balance"/>
-    <meta property="og:description" content="Ratakan belang bayangan awan dan warna peta ortomosaik drone langsung di PC Windows. Tersedia coba gratis 3 hari penuh."/>
+    <meta property="og:description" content="Ratakan belang bayangan awan peta ortomosaik (GeoTIFF/BigTIFF/ECW) dan selaraskan warna batch foto mentah drone sebelum dijahit langsung di PC Windows. Tersedia coba gratis 3 hari penuh."/>
     <meta property="og:url" content="https://www.wandrone.web.id/wandroneocb"/>
     <meta property="og:image" content="https://www.wandrone.web.id/images/wandrone-ocb-icon.png"/>
 
@@ -603,8 +603,16 @@
             padding: 0 0.85rem;
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 0.5rem;
             font-size: 0.74rem;
+        }
+
+        .ocb-titlebar-left {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            min-width: 0;
         }
 
         .ocb-titlebar img {
@@ -619,6 +627,69 @@
             font-weight: 600;
             font-size: 0.82rem;
             color: var(--ink-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ocb-titlebar-pills {
+            display: none;
+            align-items: center;
+            gap: 0.3rem;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 520px) {
+            .ocb-titlebar-pills { display: inline-flex; }
+        }
+
+        .ocb-titlebar-pill {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            color: var(--muted-dark);
+            background: #101622;
+            border: 1px solid #243044;
+            border-radius: 4px;
+            padding: 0.1rem 0.36rem;
+            line-height: 1.2;
+        }
+
+        .ocb-titlebar-pill.is-teal {
+            color: var(--teal);
+            border-color: rgba(45, 212, 191, 0.35);
+            background: rgba(16, 42, 46, 0.75);
+        }
+
+        .ocb-mode-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.3rem;
+            background: #070B12;
+            padding: 0.22rem;
+            border-radius: 7px;
+            border: 1px solid #243044;
+        }
+
+        .ocb-mode-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--muted-dark);
+            font-family: var(--body);
+            font-size: 0.71rem;
+            font-weight: 600;
+            padding: 0.32rem 0.55rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .ocb-mode-btn:hover { color: var(--ink-dark); }
+
+        .ocb-mode-btn[aria-selected="true"] {
+            background: #102A2E;
+            border-color: rgba(45, 212, 191, 0.42);
+            color: var(--teal);
         }
 
         .ocb-app-body {
@@ -653,6 +724,10 @@
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 0.35rem;
             width: 100%;
+        }
+
+        .ocb-side-steps.is-batch {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         @media (min-width: 640px) {
@@ -1426,10 +1501,10 @@
             <div class="container">
                 <div class="row row-center">
                     <div class="col-lg-5">
-                        <h1>Ratakan warna &amp; bayangan peta ortomosaikmu.</h1>
+                        <h1>Ratakan warna peta ortomosaik &amp; foto mentah drone.</h1>
 
                         <p class="tw-standfirst">
-                            Samakan belang pencahayaan, redam bayangan awan, dan selaraskan warna peta ortomosaik drone langsung di PC Windows dengan koordinat GeoTIFF tetap utuh. Tersedia versi coba gratis.
+                            Samakan belang pencahayaan, redam bayangan awan, dan selaraskan warna peta ortomosaik (GeoTIFF, BigTIFF, ECW) maupun folder foto mentah sebelum dijahit langsung di PC Windows—dengan koordinat peta, EXIF, dan XMP DJI tetap utuh.
                         </p>
 
                         <div class="tw-btns">
@@ -1460,16 +1535,24 @@
                         <div class="ocb-stage-wrap">
                             <div class="ocb-app-window" aria-label="Simulasi interaktif aplikasi WanDrone Ortho Color Balance">
                                 <div class="ocb-titlebar">
-                                    <img src="images/wandrone-ocb-icon.png" alt="" width="16" height="16"/>
-                                    <span class="ocb-titlebar-name">WanDrone Ortho Color Balance</span>
+                                    <div class="ocb-titlebar-left">
+                                        <img src="images/wandrone-ocb-icon.png" alt="" width="16" height="16"/>
+                                        <span class="ocb-titlebar-name">WanDrone Ortho Color Balance</span>
+                                        <span class="ocb-titlebar-pill">v0.1.3</span>
+                                    </div>
+                                    <div class="ocb-titlebar-pills" aria-hidden="true">
+                                        <span class="ocb-titlebar-pill">ID</span>
+                                        <span class="ocb-titlebar-pill">Gelap</span>
+                                        <span class="ocb-titlebar-pill is-teal">PRO</span>
+                                    </div>
                                 </div>
 
                                 <div class="ocb-app-body">
                                     <div class="ocb-app-sidebar">
-                                        <div class="ocb-side-steps">
+                                        <div class="ocb-side-steps" id="ocb-sim-steps">
                                             <div class="ocb-side-step">
                                                 <strong>1. Pilih Foto</strong>
-                                                <span>TIF / PNG / JPG</span>
+                                                <span>TIF / ECW / PNG / JPG</span>
                                             </div>
                                             <div class="ocb-side-step is-active">
                                                 <strong>2. Atur Warna</strong>
@@ -1481,7 +1564,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="ocb-side-meta">
+                                        <div class="ocb-side-meta" id="ocb-sim-meta">
                                             <div class="ocb-side-meta-row"><span>Ukuran</span><span>1.84 GB</span></div>
                                             <div class="ocb-side-meta-row"><span>Resolusi</span><span>28,400×21,600</span></div>
                                             <div class="ocb-side-meta-row"><span>Peta</span><span style="color: var(--teal);">GeoTIFF Aktif</span></div>
@@ -1489,6 +1572,11 @@
                                     </div>
 
                                     <div class="ocb-app-main">
+                                        <div class="ocb-mode-switch" role="tablist" aria-label="Mode kerja aplikasi">
+                                            <button type="button" role="tab" class="ocb-mode-btn" data-mode="ortho" aria-selected="true" onclick="setSimMode('ortho')">1 File Peta (Orto)</button>
+                                            <button type="button" role="tab" class="ocb-mode-btn" data-mode="batch" aria-selected="false" onclick="setSimMode('batch')">Foto Mentah (Per Foto)</button>
+                                        </div>
+
                                         <div class="ocb-toolbar">
                                             <div class="ocb-preset-group" role="group" aria-label="Mode cepat simulasi">
                                                 <button type="button" class="ocb-preset-btn" data-preset="strong" aria-pressed="false" onclick="setSimPreset('strong')">Kuat</button>
@@ -1497,7 +1585,7 @@
                                             </div>
 
                                             <div class="ocb-readout" id="ocb-sim-readout">
-                                                <span>Cahaya: <strong>90%</strong></span>
+                                                <span>Terang: <strong>90%</strong></span>
                                                 <span>Warna: <strong>85%</strong></span>
                                             </div>
                                         </div>
@@ -1598,8 +1686,8 @@
                                                 </svg>
                                             </div>
 
-                                            <span class="ocb-tag ocb-tag-before">Asli (Belang &amp; Awan)</span>
-                                            <span class="ocb-tag ocb-tag-after">Hasil (Seimbang)</span>
+                                            <span class="ocb-tag ocb-tag-before" id="ocb-tag-before">Asli (Belang &amp; Awan)</span>
+                                            <span class="ocb-tag ocb-tag-after" id="ocb-tag-after">Hasil (Seimbang)</span>
                                             <div class="ocb-split-line" aria-hidden="true"></div>
                                             <div class="ocb-split-handle" aria-hidden="true">
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -1608,8 +1696,8 @@
                                             <input type="range" class="ocb-range-overlay" id="ocb-split-range" min="10" max="90" value="52" aria-label="Geser pembanding simulasi Asli dan Hasil" oninput="updateSplitPosition(this.value)"/>
                                         </div>
 
-                                        <div class="ocb-stage-caption">
-                                            <span>Simulasi interaktif: geser garis atau pilih mode cepat di atas.</span>
+                                        <div class="ocb-stage-caption" id="ocb-stage-caption">
+                                            <span>Simulasi interaktif: pilih mode kerja, geser garis, atau coba mode cepat di atas.</span>
                                         </div>
                                     </div>
                                 </div>
@@ -1639,7 +1727,7 @@
                                 </div>
                                 <div>
                                     <span class="tw-name">Aplikasi WanDrone Ortho Color Balance</span>
-                                    <p class="tw-one">Installer standalone untuk Windows 10/11 (64-bit). Klaim Trial 3 Hari penuh langsung dari menu login di dalam aplikasi.</p>
+                                    <p class="tw-one">Installer standalone untuk Windows 10/11 (64-bit) dengan pembaruan OTA di dalam aplikasi. Klaim Trial 3 Hari penuh untuk mode Ortomosaik &amp; Foto Mentah langsung dari menu login.</p>
                                 </div>
                                 <div class="tw-buy">
                                     <a href="https://drive.google.com/drive/folders/1O3x37aHS0emDL_XdvDvVBbwAzcYh1b9y" target="_blank" rel="noopener noreferrer" class="tw-btn" data-track="ocb_dl_trial">Unduh Coba Gratis</a>
@@ -1648,11 +1736,11 @@
 
                             <div class="tw-row">
                                 <div class="tw-tile">
-                                    <img src="images/icon_map_format.svg" alt="Dukungan Format Peta &amp; Ekspor Utuh" width="64" height="64" loading="lazy"/>
+                                    <img src="images/icon_map_format.svg" alt="Dukungan Format Peta &amp; Foto Mentah" width="64" height="64" loading="lazy"/>
                                 </div>
                                 <div>
-                                    <span class="tw-name">Dukungan Format Peta &amp; Ekspor Utuh</span>
-                                    <p class="tw-one">Buka file GeoTIFF, BigTIFF (10 GB+), PNG, dan JPEG hasil Agisoft Metashape, Pix4D, DJI Terra, atau WebODM tanpa perlu konfigurasi tambahan.</p>
+                                    <span class="tw-name">Dukungan Format Peta &amp; Foto Mentah</span>
+                                    <p class="tw-one">Buka peta GeoTIFF, BigTIFF (10 GB+), ECW (baca via GDAL / OSGeo4W / QGIS), PNG, dan JPEG—maupun folder foto mentah sebelum dijahit di Agisoft Metashape, Pix4D, DJI Terra, atau WebODM.</p>
                                 </div>
                             </div>
                         </div>
@@ -1668,37 +1756,81 @@
                     <div class="col-lg-4 tw-side-head">
                         <h2 class="tw-h2">Kenapa Ortho Color Balance</h2>
                         <p class="tw-standfirst">
-                            Dirancang agar surveyor dan tim GIS dapat meratakan belang awan pada peta ortomosaik besar tanpa membuat koordinat bergeser.
+                            Dirancang agar surveyor dan tim GIS dapat meratakan belang pada satu peta ortomosaik besar maupun menyamakan warna ratusan foto mentah sebelum dijahit.
                         </p>
+
+                        <div class="tw-tabs-nav" id="workflow-tabs-nav" role="tablist" aria-label="Pilih alur kerja">
+                            <button type="button" role="tab" id="tab-flow-ortho" class="tw-tab-btn" aria-selected="true" onclick="selectWorkflowTab('ortho')">1 File Peta (Orto)</button>
+                            <button type="button" role="tab" id="tab-flow-batch" class="tw-tab-btn" aria-selected="false" onclick="selectWorkflowTab('batch')">Foto Mentah (Batch)</button>
+                        </div>
                     </div>
 
                     <div class="col-lg-8">
-                        <ol class="tw-steps">
-                            <li>
-                                <div>
-                                    <div class="tw-step-title">Pilih Foto Peta Ortomosaik</div>
-                                    <div class="tw-step-desc">
-                                        Tarik &amp; lepas file GeoTIFF/BigTIFF, PNG, atau JPEG ke aplikasi. File peta besar tetap ringan dibuka dan digeser lewat pembacaan overview piramida.
+                        <div id="panel-flow-ortho" role="tabpanel" aria-labelledby="tab-flow-ortho" tabindex="0">
+                            <ol class="tw-steps">
+                                <li>
+                                    <div>
+                                        <div class="tw-step-title">Pilih File Peta Ortomosaik</div>
+                                        <div class="tw-step-desc">
+                                            Tarik &amp; lepas file GeoTIFF/BigTIFF, ECW (via GDAL), PNG, atau JPEG ke aplikasi. Peta besar 10 GB+ tetap ringan dibuka lewat pembacaan overview piramida.
+                                        </div>
                                     </div>
-                                </div>
-                            </li>
-                            <li>
-                                <div>
-                                    <div class="tw-step-title">Ratakan Warna, Cahaya &amp; Awan</div>
-                                    <div class="tw-step-desc">
-                                        Gunakan tombol Auto Cahaya &amp; Auto RGB, mode cepat (Kuat, Normal, Halus), atau Titik Acuan sambil memeriksa detail dengan Zoom HD 1:1 dan garis pembanding.
+                                </li>
+                                <li>
+                                    <div>
+                                        <div class="tw-step-title">Ratakan Warna, Cahaya &amp; Awan</div>
+                                        <div class="tw-step-desc">
+                                            Gunakan tombol Auto Cahaya &amp; Auto RGB, mode cepat (Kuat, Normal, Halus), Redam Awan &amp; Silau, Terangkan Bayangan Awan, atau Titik Acuan sambil memeriksa detail lewat Zoom HD 1:1.
+                                        </div>
                                     </div>
-                                </div>
-                            </li>
-                            <li>
-                                <div>
-                                    <div class="tw-step-title">Simpan Tanpa Merusak Koordinat Peta</div>
-                                    <div class="tw-step-desc">
-                                        Ekspor penuh ke GeoTIFF/BigTIFF (Tiled + Overviews untuk QGIS/ArcGIS), PNG, atau JPEG dengan koordinat peta, area transparan NoData, EXIF, dan XMP tetap utuh.
+                                </li>
+                                <li>
+                                    <div>
+                                        <div class="tw-step-title">Simpan Tanpa Merusak Koordinat Peta</div>
+                                        <div class="tw-step-desc">
+                                            Pakai 1-klik Ikuti File Asli atau atur skala (Asli 100%, 50%, 25%, Maks 8.000 px), struktur Tiled + Overviews, serta kompresi Deflate/LZW dengan koordinat GeoTIFF, Alpha NoData, EXIF, dan XMP tetap utuh.
+                                        </div>
                                     </div>
-                                </div>
-                            </li>
-                        </ol>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <div id="panel-flow-batch" role="tabpanel" aria-labelledby="tab-flow-batch" hidden="until-found">
+                            <ol class="tw-steps">
+                                <li>
+                                    <div>
+                                        <div class="tw-step-title">Pilih Folder atau Blok Foto Mentah</div>
+                                        <div class="tw-step-desc">
+                                            Tarik folder atau pilih banyak foto mentah drone (.jpg, .png, .tif) sebelum diproses di Agisoft Metashape, Pix4D, DJI Terra, atau WebODM.
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div>
+                                        <div class="tw-step-title">Tandai 1–10 Foto Acuan Warna</div>
+                                        <div class="tw-step-desc">
+                                            Pilih sampel foto dengan pencahayaan paling seimbang langsung dari galeri thumbnail, atau klik Pakai Saran otomatis berdasarkan analisis pencahayaan.
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div>
+                                        <div class="tw-step-title">Preview Filmstrip &amp; Atur Per Foto</div>
+                                        <div class="tw-step-desc">
+                                            Periksa hasil Asli vs Hasil tiap foto lewat filmstrip. Sesuaikan foto tertentu sebagai Kustom, Samakan ke Semua, atau Reset ke Global.
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div>
+                                        <div class="tw-step-title">Ekspor Aman ke Folder Baru</div>
+                                        <div class="tw-step-desc">
+                                            Folder tujuan baru dibuat otomatis agar foto mentah asli tetap aman, dengan penamaan asli atau _normalized, dukungan Resume Mode, serta metadata kamera EXIF &amp; XMP DJI (drone-dji:*) tetap utuh.
+                                        </div>
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1711,13 +1843,14 @@
                     <div class="col-lg-4 tw-side-head">
                         <h2 class="tw-h2">Fitur unggulan</h2>
                         <p class="tw-standfirst">
-                            Kendali pencahayaan, warna RGB, dan ekspor file besar yang presisi untuk standar deliverable pemetaan.
+                            Kendali pencahayaan, warna RGB, normalisasi batch foto mentah, dan ekspor file besar yang presisi untuk standar deliverable pemetaan.
                         </p>
 
-                        <div class="tw-tabs-nav" role="tablist" aria-label="Kategori fitur">
+                        <div class="tw-tabs-nav" id="feature-tabs-nav" role="tablist" aria-label="Kategori fitur">
                             <button type="button" role="tab" id="tab-cahaya" class="tw-tab-btn" aria-selected="true" onclick="selectFeatureTab('cahaya')">Cahaya &amp; Awan</button>
                             <button type="button" role="tab" id="tab-rgb" class="tw-tab-btn" aria-selected="false" onclick="selectFeatureTab('rgb')">Warna &amp; RGB</button>
                             <button type="button" role="tab" id="tab-engine" class="tw-tab-btn" aria-selected="false" onclick="selectFeatureTab('engine')">Ekspor &amp; GeoTIFF</button>
+                            <button type="button" role="tab" id="tab-batch" class="tw-tab-btn" aria-selected="false" onclick="selectFeatureTab('batch')">Foto Mentah (Batch)</button>
                         </div>
                     </div>
 
@@ -1730,7 +1863,7 @@
                                     </div>
                                     <div>
                                         <h3>Ratakan Terang &amp; Warna</h3>
-                                        <p>Menyamakan perbedaan pencahayaan dan rona antar jalur terbang drone di seluruh bidang peta.</p>
+                                        <p>Menyamakan perbedaan pencahayaan dan rona antar jalur terbang dengan mode cepat (Kuat, Normal, Halus) atau slider manual.</p>
                                     </div>
                                 </div>
                                 <div class="tw-feature-card">
@@ -1738,8 +1871,8 @@
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
                                     </div>
                                     <div>
-                                        <h3>Redam Silau &amp; Bayangan Awan</h3>
-                                        <p>Mengangkat area gelap bekas bayangan awan dan menekan pantulan awan putih berlebih.</p>
+                                        <h3>Redam Awan &amp; Terangkan Bayangan</h3>
+                                        <p>Dua kendali terpisah untuk menekan silau awan/kabut putih berlebih sekaligus mengangkat area gelap bekas bayangan awan.</p>
                                     </div>
                                 </div>
                                 <div class="tw-feature-card">
@@ -1747,8 +1880,8 @@
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                                     </div>
                                     <div>
-                                        <h3>Proteksi Area Ekstrem</h3>
-                                        <p>Menjaga detail atap terang dan bayangan pekat, serta melewati tepi transparan (NoData).</p>
+                                        <h3>Proteksi Area Ekstrem &amp; NoData</h3>
+                                        <p>Menjaga detail atap terang dan bayangan pekat dengan ambang batas yang dapat diatur, serta melewati tepi transparan (NoData).</p>
                                     </div>
                                 </div>
                                 <div class="tw-feature-card">
@@ -1756,8 +1889,8 @@
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
                                     </div>
                                     <div>
-                                        <h3>Titik Acuan &amp; Detail Grid</h3>
-                                        <p>Pilih area dengan pencahayaan terbaik sebagai patokan warna peta dan atur kepadatan grid.</p>
+                                        <h3>Titik Acuan, Detail Grid &amp; Auto</h3>
+                                        <p>Pilih area patokan warna secara interaktif, atur kepadatan grid (8×–64×), atau jalankan tombol Auto Cahaya sekali klik.</p>
                                     </div>
                                 </div>
                             </div>
@@ -1771,7 +1904,7 @@
                                     </div>
                                     <div>
                                         <h3>Kontrol Merah, Hijau &amp; Biru</h3>
-                                        <p>Atur penguatan masing-masing kanal RGB dan keseimbangan nada lewat tombol Auto RGB atau manual.</p>
+                                        <p>Atur penguatan masing-masing kanal RGB dan keseimbangan nada otomatis lewat tombol Auto RGB atau manual.</p>
                                     </div>
                                 </div>
                                 <div class="tw-feature-card">
@@ -1780,7 +1913,7 @@
                                     </div>
                                     <div>
                                         <h3>Bayangan, Sorotan &amp; Gamma</h3>
-                                        <p>Pulihkan area terlalu terang, terangkan bayangan gelap, serta sesuaikan kontras dan gamma.</p>
+                                        <p>Pulihkan area terlalu terang, terangkan bayangan gelap, serta sesuaikan kecerahan, kontras, dan gamma.</p>
                                     </div>
                                 </div>
                                 <div class="tw-feature-card">
@@ -1797,8 +1930,8 @@
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                                     </div>
                                     <div>
-                                        <h3>Pratinjau Zoom HD 1:1</h3>
-                                        <p>Periksa detail piksel resolusi asli sebelum ekspor lengkap dengan dukungan Undo dan Redo.</p>
+                                        <h3>Zoom HD 1:1 &amp; Undo/Redo</h3>
+                                        <p>Periksa ketajaman piksel resolusi asli hingga 16× sebelum ekspor, lengkap dengan riwayat Undo dan Redo.</p>
                                     </div>
                                 </div>
                             </div>
@@ -1811,8 +1944,8 @@
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon></svg>
                                     </div>
                                     <div>
-                                        <h3>Koordinat GeoTIFF &amp; EXIF Utuh</h3>
-                                        <p>Tag proyeksi peta GeoTIFF, Alpha transparan, EXIF kamera, dan XMP disalin utuh ke file hasil.</p>
+                                        <h3>GeoTIFF, BigTIFF &amp; Baca ECW</h3>
+                                        <p>Mendukung peta 10 GB+, baca file .ecw melalui GDAL/OSGeo4W/QGIS tanpa mengubah file asli, dan ekspor utuh ke GeoTIFF/BigTIFF.</p>
                                     </div>
                                 </div>
                                 <div class="tw-feature-card">
@@ -1820,8 +1953,8 @@
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
                                     </div>
                                     <div>
-                                        <h3>Tiled + Pyramid Overviews</h3>
-                                        <p>Dukungan struktur Tiled, kompresi Deflate/LZW, dan overview agar cepat dibuka di QGIS &amp; ArcGIS.</p>
+                                        <h3>1-Klik Ikuti Asli &amp; Tiled Overviews</h3>
+                                        <p>Tombol Ikuti File Asli, pilihan skala (100%, 50%, 25%, Maks 8.000 px), struktur Tiled, kompresi Deflate/LZW, dan overviews cepat di QGIS &amp; ArcGIS.</p>
                                     </div>
                                 </div>
                                 <div class="tw-feature-card">
@@ -1830,7 +1963,7 @@
                                     </div>
                                     <div>
                                         <h3>Pemrosesan Paralel &amp; Jeda Aman</h3>
-                                        <p>Memproses ortomosaik besar secara paralel dengan kendali Jeda, Lanjut, dan Batal kapan saja.</p>
+                                        <p>Memproses ortomosaik besar secara paralel dengan pembatas memori adaptif serta kendali Jeda, Lanjut, dan Batal kapan saja.</p>
                                     </div>
                                 </div>
                                 <div class="tw-feature-card">
@@ -1838,8 +1971,49 @@
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path></svg>
                                     </div>
                                     <div>
-                                        <h3>Update Otomatis dari Aplikasi</h3>
-                                        <p>Pembaruan aplikasi dapat diperiksa dan dipasang langsung dari dalam jendela aplikasi.</p>
+                                        <h3>Tema Gelap/Terang, ID/EN &amp; OTA</h3>
+                                        <p>Antarmuka datar dengan tema Gelap &amp; Terang, pilihan bahasa Indonesia &amp; English, serta update otomatis dari aplikasi.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="panel-batch" role="tabpanel" aria-labelledby="tab-batch" hidden="until-found">
+                            <div class="tw-feature-grid">
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Foto Acuan Cerdas (Pakai Saran)</h3>
+                                        <p>Memindai folder foto mentah dan merekomendasikan 1–10 foto dengan pencahayaan paling seimbang sebagai patokan warna proyek.</p>
+                                    </div>
+                                </div>
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M12 6v12"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Preview Filmstrip &amp; Kustom Per Foto</h3>
+                                        <p>Tinjau Asli vs Hasil tiap foto lewat filmstrip, sesuaikan foto tertentu (Kustom), atau klik Samakan ke Semua.</p>
+                                    </div>
+                                </div>
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Folder Baru + EXIF &amp; XMP DJI Utuh</h3>
+                                        <p>Otomatis membuat folder hasil baru (nama asli atau _normalized, output Asli/JPG/TIFF) dengan EXIF &amp; XMP drone-dji:* tetap utuh.</p>
+                                    </div>
+                                </div>
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Resume Mode &amp; Kontrol Jeda</h3>
+                                        <p>Melewati foto yang sudah selesai jika ekspor dilanjutkan kembali, lengkap dengan tombol Jeda, Lanjut, dan Batal aman.</p>
                                     </div>
                                 </div>
                             </div>
@@ -1863,10 +2037,10 @@
                     <div class="col-lg-8">
                         <div class="ocb-card">
                             <h3 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 0.6rem;">
-                                Siap Merapikan Hasil Ortomosaik Proyek Anda?
+                                Siap Merapikan Peta &amp; Foto Proyek Anda?
                             </h3>
                             <p style="font-size: 0.9375rem; color: var(--slate); line-height: 1.6; margin-bottom: 1.5rem;">
-                                Tersedia uji coba gratis 3 hari penuh dan Paket Pro untuk operasional survei dan pemetaan. Pelajari detail lisensi, aturan pindah PC, atau kelola perangkat melalui portal resmi <strong>Lisensi WanDrone</strong>.
+                                Tersedia uji coba gratis 3 hari penuh (0x pindah PC, offline maks. 24 jam) dan Paket Pro (maks. 3x pindah/30 hari, offline maks. 7 hari) yang membuka seluruh fitur Ortomosaik GeoTIFF/ECW maupun Batch Foto Mentah. Pelajari detail lisensi atau kelola perangkat melalui portal resmi <strong>Lisensi WanDrone</strong>.
                             </p>
                             <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
                                 <a href="lisensi-wandroneocb.html" class="tw-btn tw-btn-lg">Info Lisensi OCB &rarr;</a>
@@ -1885,7 +2059,7 @@
                     <div class="col-lg-4 tw-side-head">
                         <h2 class="tw-h2">Pertanyaan umum</h2>
                         <p class="tw-standfirst">
-                            Jawaban singkat seputar format GeoTIFF, ukuran file besar, cara mencoba gratis 3 hari, dan manajemen perangkat.
+                            Jawaban singkat seputar format GeoTIFF &amp; ECW, batch foto mentah sebelum dijahit, ukuran file besar, uji coba gratis 3 hari, dan manajemen perangkat.
                         </p>
                     </div>
 
@@ -1899,23 +2073,37 @@
                             </details>
 
                             <details class="ocb-faq-item">
+                                <summary>Bagaimana cara membuka file peta berformat .ecw?</summary>
+                                <div class="ocb-faq-body">
+                                    Aplikasi dapat membaca file <code>.ecw</code> menggunakan runtime GDAL + driver ECW (misalnya dari instalasi OSGeo4W atau QGIS di PC Anda) yang dapat diarahkan lewat tombol <em>Pilih Folder GDAL...</em>. File <code>.ecw</code> asli tidak diubah dan hasilnya diekspor ke GeoTIFF/BigTIFF agar koordinat peta tetap terjaga.
+                                </div>
+                            </details>
+
+                            <details class="ocb-faq-item">
+                                <summary>Apakah bisa menyamakan warna foto mentah drone sebelum dijahit?</summary>
+                                <div class="ocb-faq-body">
+                                    Bisa. Gunakan mode <strong>Foto Mentah (Per Foto)</strong> untuk membuka satu folder atau banyak foto (<code>.jpg</code>, <code>.png</code>, <code>.tif</code>), tandai 1–10 foto acuan (atau klik <em>Pakai Saran</em>), tinjau hasilnya lewat filmstrip, lalu ekspor ke folder baru dengan metadata EXIF kamera dan XMP DJI (<code>drone-dji:*</code>) tetap utuh sebelum masuk ke Agisoft Metashape, Pix4D, DJI Terra, atau WebODM.
+                                </div>
+                            </details>
+
+                            <details class="ocb-faq-item">
                                 <summary>Apakah mampu membuka file ortomosaik berukuran sangat besar?</summary>
                                 <div class="ocb-faq-body">
-                                    Ya. Aplikasi membaca piramida overview dan memproses tile secara paralel agar file BigTIFF berkapasitas besar tetap lancar dibuka, di-zoom 1:1, dan disimpan tanpa membebani memori secara berlebihan.
+                                    Ya. Aplikasi membaca piramida overview dan memproses tile secara paralel agar file BigTIFF berkapasitas besar (10 GB+) tetap lancar dibuka, diperiksa lewat Zoom HD 1:1, dan diekspor (skala Asli 100%, 50%, 25%, atau Maks 8.000 px) tanpa membebani memori secara berlebihan.
                                 </div>
                             </details>
 
                             <details class="ocb-faq-item">
                                 <summary>Bagaimana cara mencoba gratis selama 3 hari?</summary>
                                 <div class="ocb-faq-body">
-                                    Unduh dan pasang aplikasi di PC Windows Anda, lalu masuk menggunakan Akun WanDrone (atau daftar langsung di jendela login aplikasi). Uji coba gratis 3 hari dengan seluruh fitur aktif otomatis pada PC tersebut.
+                                    Unduh dan pasang aplikasi di PC Windows Anda, lalu masuk menggunakan Akun WanDrone (atau klik <em>Buat Akun</em> di jendela login aplikasi). Uji coba gratis 3 hari penuh untuk semua mode (Ortomosaik, ECW &amp; Foto Mentah) aktif otomatis pada PC tersebut (0x pindah PC, mode offline maks. 24 jam).
                                 </div>
                             </details>
 
                             <details class="ocb-faq-item">
                                 <summary>Bagaimana jika saya ingin pindah ke laptop atau PC lain?</summary>
                                 <div class="ocb-faq-body">
-                                    Untuk pengguna Paket Pro, Anda dapat melepas ikatan perangkat lama melalui halaman <a href="console-lisensi.html" style="color: var(--teal-deep); font-weight: 600;">Lisensi WanDrone</a> lalu masuk kembali dari PC baru (maksimal 3x pindah perangkat dalam 30 hari).
+                                    Untuk pengguna Paket Pro, Anda dapat melepas ikatan perangkat lama melalui halaman <a href="console-lisensi.html" style="color: var(--teal-deep); font-weight: 600;">Lisensi WanDrone</a> lalu masuk kembali dari PC baru (maksimal 3x pindah perangkat dalam 30 hari, serta dukungan mode offline hingga 7 hari).
                                 </div>
                             </details>
                         </div>
@@ -1963,7 +2151,7 @@
                         <span style="font-family: var(--display); font-size: 1.2rem; font-weight: 700; color: #FFFFFF;">WanDrone Ortho Color Balance</span>
                     </div>
                     <ul class="tw-list">
-                        <li><span>Solusi perata warna, pencahayaan &amp; bayangan peta ortomosaik drone.</span></li>
+                        <li><span>Solusi perata warna, pencahayaan &amp; bayangan peta ortomosaik dan foto mentah drone.</span></li>
                         <li><span style="display:inline-flex;align-items:center;gap:0.45rem;"><img src="images/icon_instagram.svg" alt="" width="20" height="20" style="width:20px;height:20px;border-radius:5px;flex-shrink:0;"/>Instagram: <a href="https://instagram.com/wan.drone.plg" target="_blank" rel="noopener noreferrer">@wan.drone.plg</a></span></li>
                         <li><span style="display:inline-flex;align-items:center;gap:0.45rem;"><img src="images/icon_tiktok.svg" alt="" width="20" height="20" style="width:20px;height:20px;border-radius:5px;flex-shrink:0;"/>TikTok: <a href="https://tiktok.com/@wan.drone" target="_blank" rel="noopener noreferrer">@wan.drone</a></span></li>
                     </ul>
@@ -2089,27 +2277,97 @@
             box.style.setProperty('--split', pct + '%');
         }
 
+        var simCurrentMode = 'ortho';
+        var simCurrentPreset = 'natural';
+
         var SIM_PRESETS = {
             strong: { light: '100%', color: '95%', filter: 'contrast(1.06) saturate(1.12) brightness(1.03)' },
             natural: { light: '90%', color: '85%', filter: 'contrast(1.02) saturate(1.04) brightness(1.0)' },
             soft: { light: '65%', color: '60%', filter: 'contrast(0.98) saturate(0.95) brightness(0.98)' }
         };
 
-        function setSimPreset(key) {
-            var cfg = SIM_PRESETS[key] || SIM_PRESETS.natural;
-            var afterLayer = document.getElementById('ocb-after-layer');
-            var readout = document.getElementById('ocb-sim-readout');
-            if (afterLayer) afterLayer.style.filter = cfg.filter;
-            if (readout) {
-                readout.innerHTML = '<span>Cahaya: <strong>' + cfg.light + '</strong></span><span>Warna: <strong>' + cfg.color + '</strong></span>';
+        var SIM_MODES = {
+            ortho: {
+                stepsHtml: '<div class="ocb-side-step"><strong>1. Pilih Foto</strong><span>TIF / ECW / PNG / JPG</span></div><div class="ocb-side-step is-active"><strong>2. Atur Warna</strong><span>Asli &amp; Hasil</span></div><div class="ocb-side-step"><strong>3. Simpan</strong><span>Simpan file baru</span></div>',
+                metaHtml: '<div class="ocb-side-meta-row"><span>Ukuran</span><span>1.84 GB</span></div><div class="ocb-side-meta-row"><span>Resolusi</span><span>28,400×21,600</span></div><div class="ocb-side-meta-row"><span>Peta</span><span style="color: var(--teal);">GeoTIFF Aktif</span></div>',
+                beforeTag: 'Asli (Belang &amp; Awan)',
+                afterTag: 'Hasil (Seimbang)',
+                caption: 'Simulasi interaktif: pilih mode kerja, geser garis, atau coba mode cepat di atas.'
+            },
+            batch: {
+                stepsHtml: '<div class="ocb-side-step"><strong>1. Pilih Foto</strong><span>Folder / Multi-file</span></div><div class="ocb-side-step"><strong>2. Foto Acuan</strong><span>Pilih sampel warna</span></div><div class="ocb-side-step is-active"><strong>3. Preview &amp; Atur</strong><span>Cek satu per satu</span></div><div class="ocb-side-step"><strong>4. Ekspor Folder</strong><span>Simpan ke folder baru</span></div>',
+                metaHtml: '<div class="ocb-side-meta-row"><span>Total Foto</span><span>248</span></div><div class="ocb-side-meta-row"><span>Ukuran</span><span>2.64 GB</span></div><div class="ocb-side-meta-row"><span>Foto Acuan</span><span style="color: var(--teal);">6 Terpilih</span></div>',
+                beforeTag: 'Asli (Foto Mentah)',
+                afterTag: 'Hasil (Seragam)',
+                caption: 'Mode Foto Mentah: ratakan warna 248 foto mengikuti 6 foto acuan dengan EXIF &amp; XMP DJI utuh.'
             }
+        };
+
+        function updateSimReadout() {
+            var cfg = SIM_PRESETS[simCurrentPreset] || SIM_PRESETS.natural;
+            var readout = document.getElementById('ocb-sim-readout');
+            if (!readout) return;
+            if (simCurrentMode === 'batch') {
+                readout.innerHTML = '<span>Foto: <strong>14 / 248</strong></span><span>EXIF &amp; XMP: <strong>Utuh</strong></span>';
+            } else {
+                readout.innerHTML = '<span>Terang: <strong>' + cfg.light + '</strong></span><span>Warna: <strong>' + cfg.color + '</strong></span>';
+            }
+        }
+
+        function setSimMode(mode) {
+            simCurrentMode = (mode === 'batch') ? 'batch' : 'ortho';
+            var m = SIM_MODES[simCurrentMode];
+            var stepsEl = document.getElementById('ocb-sim-steps');
+            var metaEl = document.getElementById('ocb-sim-meta');
+            var beforeTagEl = document.getElementById('ocb-tag-before');
+            var afterTagEl = document.getElementById('ocb-tag-after');
+            var captionEl = document.getElementById('ocb-stage-caption');
+            if (stepsEl) {
+                stepsEl.innerHTML = m.stepsHtml;
+                stepsEl.classList.toggle('is-batch', simCurrentMode === 'batch');
+            }
+            if (metaEl) metaEl.innerHTML = m.metaHtml;
+            if (beforeTagEl) beforeTagEl.innerHTML = m.beforeTag;
+            if (afterTagEl) afterTagEl.innerHTML = m.afterTag;
+            if (captionEl) captionEl.innerHTML = '<span>' + m.caption + '</span>';
+            document.querySelectorAll('.ocb-mode-btn').forEach(function (btn) {
+                btn.setAttribute('aria-selected', btn.getAttribute('data-mode') === simCurrentMode ? 'true' : 'false');
+            });
+            updateSimReadout();
+        }
+
+        function setSimPreset(key) {
+            simCurrentPreset = key in SIM_PRESETS ? key : 'natural';
+            var cfg = SIM_PRESETS[simCurrentPreset];
+            var afterLayer = document.getElementById('ocb-after-layer');
+            if (afterLayer) afterLayer.style.filter = cfg.filter;
             document.querySelectorAll('.ocb-preset-btn').forEach(function (btn) {
-                btn.setAttribute('aria-pressed', btn.getAttribute('data-preset') === key ? 'true' : 'false');
+                btn.setAttribute('aria-pressed', btn.getAttribute('data-preset') === simCurrentPreset ? 'true' : 'false');
+            });
+            updateSimReadout();
+        }
+
+        function selectWorkflowTab(flowKey) {
+            var keys = ['ortho', 'batch'];
+            keys.forEach(function (k) {
+                var tab = document.getElementById('tab-flow-' + k);
+                var panel = document.getElementById('panel-flow-' + k);
+                var active = (k === flowKey);
+                if (tab) tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                if (panel) {
+                    if (active) {
+                        panel.removeAttribute('hidden');
+                        panel.setAttribute('tabindex', '0');
+                    } else {
+                        panel.setAttribute('hidden', 'until-found');
+                        panel.removeAttribute('tabindex');
+                    }
+                }
             });
         }
 
         function selectFeatureTab(tabKey) {
-            var keys = ['cahaya', 'rgb', 'engine'];
+            var keys = ['cahaya', 'rgb', 'engine', 'batch'];
             keys.forEach(function (k) {
                 var tab = document.getElementById('tab-' + k);
                 var panel = document.getElementById('panel-' + k);
@@ -2127,30 +2385,56 @@
             });
         }
 
-        (function initFeatureTabs() {
-            var tablist = document.querySelector('.tw-tabs-nav');
-            if (!tablist) return;
-            var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
-            tablist.addEventListener('keydown', function (e) {
-                var idx = tabs.indexOf(document.activeElement);
-                if (idx === -1) return;
-                if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-                    e.preventDefault();
-                    var next = e.key === 'ArrowRight'
-                        ? (idx + 1) % tabs.length
-                        : (idx - 1 + tabs.length) % tabs.length;
-                    tabs[next].focus();
-                    selectFeatureTab(tabs[next].id.replace('tab-', ''));
-                }
-            });
-            ['cahaya', 'rgb', 'engine'].forEach(function (k) {
-                var p = document.getElementById('panel-' + k);
-                if (p) {
-                    p.addEventListener('beforematch', function () {
-                        selectFeatureTab(k);
-                    });
-                }
-            });
+        (function initTabs() {
+            var flowTablist = document.getElementById('workflow-tabs-nav');
+            if (flowTablist) {
+                var flowTabs = Array.prototype.slice.call(flowTablist.querySelectorAll('[role="tab"]'));
+                flowTablist.addEventListener('keydown', function (e) {
+                    var idx = flowTabs.indexOf(document.activeElement);
+                    if (idx === -1) return;
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        var next = e.key === 'ArrowRight'
+                            ? (idx + 1) % flowTabs.length
+                            : (idx - 1 + flowTabs.length) % flowTabs.length;
+                        flowTabs[next].focus();
+                        selectWorkflowTab(flowTabs[next].id.replace('tab-flow-', ''));
+                    }
+                });
+                ['ortho', 'batch'].forEach(function (k) {
+                    var p = document.getElementById('panel-flow-' + k);
+                    if (p) {
+                        p.addEventListener('beforematch', function () {
+                            selectWorkflowTab(k);
+                        });
+                    }
+                });
+            }
+
+            var tablist = document.getElementById('feature-tabs-nav');
+            if (tablist) {
+                var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+                tablist.addEventListener('keydown', function (e) {
+                    var idx = tabs.indexOf(document.activeElement);
+                    if (idx === -1) return;
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        var next = e.key === 'ArrowRight'
+                            ? (idx + 1) % tabs.length
+                            : (idx - 1 + tabs.length) % tabs.length;
+                        tabs[next].focus();
+                        selectFeatureTab(tabs[next].id.replace('tab-', ''));
+                    }
+                });
+                ['cahaya', 'rgb', 'engine', 'batch'].forEach(function (k) {
+                    var p = document.getElementById('panel-' + k);
+                    if (p) {
+                        p.addEventListener('beforematch', function () {
+                            selectFeatureTab(k);
+                        });
+                    }
+                });
+            }
         })();
 
         // Akun WanDrone Dialog (matching index.html)

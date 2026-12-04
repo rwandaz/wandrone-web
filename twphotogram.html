@@ -523,7 +523,6 @@
         @media (min-width: 992px) {
             .twp-stage-wrap {
                 margin-block-start: 0;
-                padding-bottom: 0.75rem;
             }
         }
 
@@ -539,42 +538,6 @@
             width: 100%;
             height: auto;
             display: block;
-        }
-
-        .twp-stage-satellite {
-            margin-top: 0.75rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.55rem 0.85rem;
-            border-radius: 8px;
-            background: rgba(16, 22, 34, 0.94);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
-            font-family: var(--mono);
-            font-size: 0.74rem;
-            color: var(--ink-dark);
-        }
-
-        @media (min-width: 992px) {
-            .twp-stage-satellite {
-                position: absolute;
-                right: 1rem;
-                bottom: 0;
-                margin-top: 0;
-            }
-        }
-
-        .twp-sat-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 999px;
-            background: var(--teal);
-            flex-shrink: 0;
-        }
-
-        .twp-sat-sep {
-            color: rgba(232, 238, 244, 0.28);
         }
 
         /* Sections */
@@ -1006,7 +969,7 @@
             <div class="container">
                 <ul class="tw-mobile-nav-list">
                     <li><a href="#unduh" class="tw-mobile-nav-link" style="color: var(--teal-deep); font-weight: 700;" onclick="toggleMobileNav(false)">Unduh Close Beta</a></li>
-                    <li><a href="https://wa.me/6285175009498?text=Halo,%20saya%20ingin%20bergabung%20Close%20Beta%20TW%20Photogram" target="_blank" rel="noopener noreferrer" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Gabung Close Beta (0851-7500-9498)</a></li>
+                    <li><a href="https://wa.me/6285175009498?text=Halo,%20saya%20ingin%20bergabung%20Close%20Beta%20TW%20Photogram" target="_blank" rel="noopener noreferrer" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Gabung Close Beta</a></li>
                     <li><a href="#alur-kerja" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Alur Kerja</a></li>
                     <li><a href="#kemampuan" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Kemampuan</a></li>
                     <li><a href="#spesifikasi" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Spesifikasi</a></li>
@@ -1055,12 +1018,6 @@
                                      fetchpriority="high"
                                      loading="eager"/>
                             </div>
-                            <div class="twp-stage-satellite" aria-label="Status aplikasi">
-                                <span class="twp-sat-dot" aria-hidden="true"></span>
-                                <span>Close Beta &middot; v0.1.1-alpha</span>
-                                <span class="twp-sat-sep">|</span>
-                                <span>WGS 84 / UTM</span>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -1086,7 +1043,7 @@
                                 </div>
                                 <div>
                                     <span class="tw-name">TW Photogram (Close Beta)</span>
-                                    <p class="tw-one">Siap langsung dijalankan di komputer Anda tanpa instalasi tambahan. Sudah tersedia 24 contoh foto drone siap pakai untuk langsung dicoba.</p>
+                                    <p class="tw-one">Siap langsung dijalankan di komputer Anda tanpa instalasi tambahan.</p>
                                 </div>
                                 <div class="tw-buy">
                                     <a href="https://drive.google.com/drive/folders/1Sq8vESXkC-QvWLOokcw9SgUGmfHWL0LU?hl=ID" target="_blank" rel="noopener noreferrer" class="tw-btn" data-track="photogram_dl_main">Unduh Close Beta</a>
@@ -1112,10 +1069,10 @@
                                 </div>
                                 <div>
                                     <span class="tw-name">Gabung Penguji Close Beta</span>
-                                    <p class="tw-one">Ingin ikut menguji atau memberi masukan? Hubungi WhatsApp <strong>0851-7500-9498</strong> untuk bergabung ke daftar penguji Close Beta.</p>
+                                    <p class="tw-one">Ingin ikut menguji atau memberi masukan? Klik tombol di samping untuk bergabung ke daftar penguji Close Beta.</p>
                                 </div>
                                 <div class="tw-buy">
-                                    <a href="https://wa.me/6285175009498?text=Halo,%20saya%20ingin%20bergabung%20Close%20Beta%20TW%20Photogram" target="_blank" rel="noopener noreferrer" class="tw-btn-wa" data-track="photogram_wa_join">WhatsApp 0851-7500-9498</a>
+                                    <a href="https://wa.me/6285175009498?text=Halo,%20saya%20ingin%20bergabung%20Close%20Beta%20TW%20Photogram" target="_blank" rel="noopener noreferrer" class="tw-btn-wa" data-track="photogram_wa_join">Gabung via WhatsApp</a>
                                 </div>
                             </div>
                         </div>
@@ -1434,11 +1391,11 @@
                                 Tersedia Terbatas untuk Pengujian Close Beta
                             </h3>
                             <p style="font-size: 0.9375rem; color: var(--slate); line-height: 1.6; margin-bottom: 1.5rem;">
-                                Informasi paket dan harga lisensi resmi akan diumumkan menyusul sebelum rilis penuh. Selama masa <strong>Close Beta</strong>, Anda dapat mengunduh aplikasi uji coba dan bergabung menjadi penguji melalui WhatsApp <strong>0851-7500-9498</strong>.
+                                Informasi paket dan harga lisensi resmi akan diumumkan menyusul sebelum rilis penuh. Selama masa <strong>Close Beta</strong>, Anda dapat mengunduh aplikasi uji coba dan bergabung menjadi penguji melalui tombol WhatsApp di bawah ini.
                             </p>
                             <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
                                 <a href="https://drive.google.com/drive/folders/1Sq8vESXkC-QvWLOokcw9SgUGmfHWL0LU?hl=ID" target="_blank" rel="noopener noreferrer" class="tw-btn tw-btn-lg" data-track="photogram_dl_license_section">Unduh Close Beta &rarr;</a>
-                                <a href="https://wa.me/6285175009498?text=Halo,%20saya%20ingin%20bergabung%20Close%20Beta%20TW%20Photogram" target="_blank" rel="noopener noreferrer" class="tw-btn-wa tw-btn-lg">Gabung via WhatsApp (0851-7500-9498)</a>
+                                <a href="https://wa.me/6285175009498?text=Halo,%20saya%20ingin%20bergabung%20Close%20Beta%20TW%20Photogram" target="_blank" rel="noopener noreferrer" class="tw-btn-wa tw-btn-lg">Gabung via WhatsApp</a>
                             </div>
                         </div>
                     </div>
@@ -1467,9 +1424,9 @@
                             </details>
 
                             <details class="twp-faq-item">
-                                <summary>Bagaimana cara mencoba jika belum punya foto survei sendiri?</summary>
+                                <summary>Foto drone apa saja yang bisa diolah?</summary>
                                 <div class="twp-faq-body">
-                                    Di dalam paket unduhan sudah tersedia 24 contoh foto drone beserta 4 titik kontrol (GCP) siap pakai. Anda dapat langsung memuatnya dari dalam aplikasi untuk mencoba seluruh tahapan pengolahan.
+                                    Seluruh foto udara drone yang memiliki data lokasi GPS di dalam berkas fotonya dapat langsung dimasukkan dan diolah, serta dapat dilengkapi dengan file titik kontrol lapangan (GCP) bila ada.
                                 </div>
                             </details>
 
@@ -1483,7 +1440,7 @@
                             <details class="twp-faq-item">
                                 <summary>Bagaimana cara bergabung ke Close Beta dan kapan lisensi dirilis?</summary>
                                 <div class="twp-faq-body">
-                                    Saat ini aplikasi masih berada di tahap Close Beta dengan status lisensi Coming Soon. Untuk bergabung menjadi penguji Close Beta atau melaporkan masukan, silakan hubungi WhatsApp <strong>0851-7500-9498</strong>.
+                                    Saat ini aplikasi masih berada di tahap Close Beta dengan status lisensi Coming Soon. Untuk bergabung menjadi penguji Close Beta atau melaporkan masukan, silakan gunakan tombol WhatsApp pada halaman ini.
                                 </div>
                             </details>
                         </div>
@@ -1507,11 +1464,11 @@
                         <div class="twp-card" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
                             <div>
                                 <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem;">Pendaftaran Penguji &amp; Laporan Masukan</h3>
-                                <p style="font-size: 0.9rem; color: var(--slate);">Hubungi langsung melalui WhatsApp <strong>0851-7500-9498</strong> untuk bergabung ke Close Beta atau melaporkan kendala.</p>
+                                <p style="font-size: 0.9rem; color: var(--slate);">Klik tombol di samping untuk bergabung ke Close Beta atau melaporkan kendala melalui WhatsApp.</p>
                             </div>
                             <a href="https://wa.me/6285175009498?text=Halo,%20saya%20ingin%20bergabung%20Close%20Beta%20TW%20Photogram" target="_blank" rel="noopener noreferrer" class="tw-btn-wa tw-btn-lg" data-track="photogram_wa_contact">
                                 <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                                <span>WhatsApp 0851-7500-9498</span>
+                                <span>Gabung via WhatsApp</span>
                             </a>
                         </div>
                     </div>
@@ -1551,8 +1508,7 @@
                     <h3 class="tw-h2">Close Beta</h3>
                     <ul class="tw-list">
                         <li><span>Status Lisensi: <strong>Coming Soon</strong></span></li>
-                        <li><span>WhatsApp: <strong>0851-7500-9498</strong></span></li>
-                        <li style="margin-top: 0.45rem;"><a href="https://wa.me/6285175009498?text=Halo,%20saya%20ingin%20bergabung%20Close%20Beta%20TW%20Photogram" target="_blank" rel="noopener noreferrer" style="color: var(--teal); font-weight: 600;">Gabung Close Beta &rarr;</a></li>
+                        <li style="margin-top: 0.65rem;"><a href="https://wa.me/6285175009498?text=Halo,%20saya%20ingin%20bergabung%20Close%20Beta%20TW%20Photogram" target="_blank" rel="noopener noreferrer" class="tw-btn-wa" style="min-height: 36px; padding: 0.4rem 0.95rem; font-size: 0.8125rem;">Gabung Close Beta &rarr;</a></li>
                     </ul>
                 </div>
             </div>

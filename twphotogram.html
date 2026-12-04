@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="id-ID" dir="ltr">
+<head>
+    <meta charset="UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+    <meta http-equiv="Pragma" content="no-cache"/>
+    <meta http-equiv="Expires" content="0"/>
+    <script>
+        (function () {
+            if (window.location.protocol === 'file:') return;
+            try {
+                var cur = new URL(window.location.href);
+                if (cur.searchParams.has('_t')) {
+                    cur.searchParams.delete('_t');
+                    window.history.replaceState(null, '', cur.pathname + (cur.search || '') + (cur.hash || ''));
+                } else {
+                    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+                    var isReload = nav ? nav.type === 'reload' : (window.performance && performance.navigation && performance.navigation.type === 1);
+                    var lastTs = Number(sessionStorage.getItem('_wan_reload_ts') || '0');
+                    if (isReload && (!lastTs || Date.now() - lastTs > 1500)) {
+                        sessionStorage.setItem('_wan_reload_ts', String(Date.now()));
+                        cur.searchParams.set('_t', Date.now());
+                        window.location.replace(cur.toString());
+                        return;
+                    }
+                }
+            } catch (_) {}
+            window.addEventListener('pageshow', function (e) {
+                if (e.persisted) {
+                    var u = new URL(window.location.href);
+                    u.searchParams.set('_t', Date.now());
+                    window.location.replace(u.toString());
+                }
+            });
+            document.addEventListener('click', function (e) {
+                if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+                if (!a) return;
+                var rawHref = a.getAttribute('href') || '';
+                if (!rawHref || rawHref.charAt(0) === '#' || /^javascript:|^mailto:|^tel:/i.test(rawHref)) return;
+                if ((a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+                try {
+                    var dest = new URL(a.href, window.location.href);
+                    var now = new URL(window.location.href);
+                    if (dest.origin !== now.origin) return;
+                    var norm = function (p) { return p.replace(/\/index\.html$/i, '/'); };
+                    if (norm(dest.pathname) === norm(now.pathname) && dest.hash) return;
+                    e.preventDefault();
+                    dest.searchParams.set('_t', Date.now());
+                    window.location.href = dest.toString();
+                } catch (_) {}
+            });
+        })();
+    </script>
+
+    <title>TW Photogram | Fotogrametri Drone, DEM &amp; Analisis Genangan</title>
+    <meta name="description" content="Aplikasi desktop native untuk mengolah foto udara drone menjadi awan titik 3D, DEM/DTM, ortomosaik, lembar peta PDF, hingga simulasi genangan secara luring. Tersedia build Close Beta."/>
+    <link rel="canonical" href="https://www.wandrone.web.id/twphotogram"/>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content="TW Photogram | Fotogrametri Drone, DEM &amp; Analisis Genangan"/>
+    <meta property="og:site_name" content="TW Photogram — WanDrone"/>
+    <meta property="og:description" content="Platform fotogrametri UAV, GIS, dan simulasi genangan dalam satu aplikasi desktop native luring. Tersedia build Close Beta untuk Windows."/>
+    <meta property="og:url" content="https://www.wandrone.web.id/twphotogram"/>
+    <meta property="og:image" content="https://www.wandrone.web.id/images/twphotogram-icon.png"/>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/twphotogram-icon.png"/>
+    <link rel="apple-touch-icon" href="images/twphotogram-icon.png"/>
+
+    <!-- Google Fonts: Barlow Semi Condensed + IBM Plex Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+
+    <style>
+        :root {
+            --ink: #0A0E16;
+            --surface-dark: #101622;
+            --surface-dark-alt: #161F30;
+            --slate: #3A4657;
+            --muted: #5A687A;
+            --line: #D6DCE5;
+            --border-card: #CBD5E1;
+            --mist: #F3F5F8;
+            --teal: #2DD4BF;
+            --teal-deep: #0F766E;
+            --teal-hover: #22B8A6;
+            --teal-down: #1FA896;
+            --ink-dark: #E8EEF4;
+            --muted-dark: #9FB0C4;
+            --line-dark: rgba(232, 238, 244, 0.14);
+            --fill-dark: rgba(232, 238, 244, 0.10);
+            --wa: #15803D;
+            --wa-hover: #166534;
+            --display: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+            --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+            --nav-height: 64px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-padding-top: 84px;
+            overflow-x: clip;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            html { scroll-behavior: smooth; }
+        }
+
+        body, h1, h2, h3, h4, p, ul, ol, figure, blockquote {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #FFFFFF;
+            color: var(--slate);
+            font-family: var(--body);
+            font-size: 1rem;
+            line-height: 1.55;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: clip;
+        }
+
+        section[id] {
+            scroll-margin-top: 84px;
+        }
+
+        .visually-hidden:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+
+        .skip-link {
+            position: fixed;
+            inset-block-start: 0.75rem;
+            inset-inline-start: 0.75rem;
+            z-index: 200;
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            background: var(--ink);
+            color: var(--teal);
+            border: 1.5px solid var(--teal);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-decoration: none;
+        }
+
+        :where(a:any-link, button, summary):focus-visible {
+            outline: 2px solid var(--teal-deep);
+            outline-offset: 2px;
+        }
+
+        .tw-band :where(a:any-link, button):focus-visible {
+            outline-color: var(--teal);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin-inline: auto;
+            padding-inline: 1.25rem;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-inline: -0.75rem;
+        }
+
+        .row-center {
+            align-items: center;
+        }
+
+        [class*="col-"] {
+            position: relative;
+            width: 100%;
+            padding-inline: 0.75rem;
+        }
+
+        .col-12, .col-md-4, .col-md-6, .col-lg-4, .col-lg-5, .col-lg-6, .col-lg-7, .col-lg-8 {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .col-md-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+            .col-md-6 { flex: 0 0 50%; max-width: 50%; }
+        }
+
+        @media (min-width: 992px) {
+            .col-lg-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+            .col-lg-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
+            .col-lg-6 { flex: 0 0 50%; max-width: 50%; }
+            .col-lg-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
+            .col-lg-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+        }
+
+        h1, h2, h3, h4, .tw-h2, .tw-name {
+            font-family: var(--display);
+            font-weight: 600;
+            color: var(--ink);
+            letter-spacing: -0.01em;
+            line-height: 1.15;
+        }
+
+        h1 {
+            font-size: clamp(2.1rem, 4.3vw, 2.95rem);
+            line-height: 1.08;
+            margin-block-end: 1.15rem;
+            color: var(--ink-dark);
+        }
+
+        .tw-h2 {
+            font-size: 1.85rem;
+            margin-block-end: 0.75rem;
+        }
+
+        .tw-standfirst {
+            font-size: 1.0625rem;
+            line-height: 1.55;
+            color: var(--slate);
+            margin-block-end: 1.25rem;
+        }
+
+        /* Navbar */
+        header#top {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: var(--ink);
+            flex-shrink: 0;
+        }
+
+        .nav-brand img {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: var(--ink);
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .nav-brand-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-brand-title {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 1.22rem;
+            color: var(--ink);
+            line-height: 1.1;
+        }
+
+        .nav-brand-subtitle {
+            font-size: 0.68rem;
+            color: var(--slate);
+            line-height: 1.2;
+        }
+
+        .nav-center {
+            display: none;
+            align-items: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.25rem;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            height: 36px;
+            padding: 0 0.7rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            line-height: 1;
+            color: var(--slate);
+            text-decoration: none;
+            border-radius: 8px;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--ink);
+            background: var(--mist);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 992px) {
+            .nav-center { display: flex; }
+            .tw-nav-toggle, .tw-mobile-dropdown { display: none !important; }
+        }
+
+        @media (max-width: 991px) {
+            .tw-nav-desktop-only { display: none !important; }
+        }
+
+        /* Buttons */
+        .tw-btn, .tw-btn-2, .tw-btn-wa {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            font-family: var(--body);
+            font-weight: 600;
+            font-size: 0.875rem;
+            line-height: 1.25;
+            min-height: 42px;
+            padding: 0.55rem 1.15rem;
+            border-radius: 8px;
+            border: 1.5px solid transparent;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+        }
+
+        .tw-btn-lg {
+            min-height: 48px;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.9375rem;
+        }
+
+        .tw-nav-btn {
+            height: 36px;
+            min-height: 36px;
+            padding: 0 0.95rem;
+            font-size: 0.8125rem;
+            border-radius: 999px;
+        }
+
+        .tw-btn {
+            background: var(--teal);
+            border-color: var(--teal-deep);
+            color: var(--ink);
+        }
+
+        .tw-btn:hover { background: var(--teal-hover); }
+        .tw-btn:active { background: var(--teal-down); }
+
+        .tw-btn-2 {
+            background: #FFFFFF;
+            border-color: #94A3B8;
+            color: var(--ink);
+        }
+
+        .tw-btn-2:hover {
+            background: #F1F5F9;
+            border-color: var(--ink);
+        }
+
+        .tw-band .tw-btn-2 {
+            background: transparent;
+            border-color: var(--ink-dark);
+            color: var(--ink-dark);
+        }
+
+        .tw-band .tw-btn-2:hover {
+            background: var(--fill-dark);
+            border-color: #FFFFFF;
+        }
+
+        .tw-btn-wa {
+            background: var(--wa);
+            border-color: var(--wa);
+            color: #FFFFFF;
+        }
+
+        .tw-btn-wa:hover {
+            background: var(--wa-hover);
+            border-color: var(--wa-hover);
+        }
+
+        .tw-nav-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border: 1.5px solid #94A3B8;
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        .tw-mobile-dropdown {
+            display: none;
+            position: fixed;
+            top: var(--nav-height);
+            left: 0;
+            right: 0;
+            z-index: 99;
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--line);
+            box-shadow: 0 12px 32px rgba(10, 14, 22, 0.14);
+            padding: 0.75rem 0 1rem;
+        }
+
+        .tw-mobile-dropdown.is-open { display: block; }
+
+        .tw-mobile-nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .tw-mobile-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.7rem 0.5rem;
+            border-radius: 8px;
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 0.9375rem;
+            font-weight: 500;
+        }
+
+        .tw-mobile-nav-link:hover { background: var(--mist); }
+
+        /* Hero Section */
+        .tw-band {
+            background: var(--ink);
+            color: var(--ink-dark);
+            position: relative;
+        }
+
+        .tw-hero {
+            padding-block: 3.5rem 4rem;
+            border-bottom: 1px solid var(--line-dark);
+        }
+
+        .tw-hero .tw-standfirst {
+            color: var(--muted-dark);
+            margin-block-end: 1.5rem;
+        }
+
+        .tw-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .tw-hero-sublinks {
+            margin-top: 1.15rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem 0.75rem;
+            font-size: 0.875rem;
+            color: var(--muted-dark);
+        }
+
+        .tw-hero-link {
+            color: var(--teal);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .tw-hero-link:hover { text-decoration: underline; }
+
+        /* Hero Product Shot (Stageshow Standard: 1 primary hero + 1 edge satellite) */
+        .twp-stage-wrap {
+            margin-block-start: 2.25rem;
+            position: relative;
+        }
+
+        @media (min-width: 992px) {
+            .twp-stage-wrap {
+                margin-block-start: 0;
+                padding-bottom: 0.75rem;
+            }
+        }
+
+        .twp-shot-frame {
+            background: var(--surface-dark);
+            border: 1px solid rgba(232, 238, 244, 0.16);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        .twp-shot-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .twp-stage-satellite {
+            margin-top: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.55rem 0.85rem;
+            border-radius: 8px;
+            background: rgba(16, 22, 34, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            color: var(--ink-dark);
+        }
+
+        @media (min-width: 992px) {
+            .twp-stage-satellite {
+                position: absolute;
+                right: 1rem;
+                bottom: 0;
+                margin-top: 0;
+            }
+        }
+
+        .twp-sat-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--teal);
+            flex-shrink: 0;
+        }
+
+        .twp-sat-sep {
+            color: rgba(232, 238, 244, 0.28);
+        }
+
+        /* Sections */
+        .tw-side {
+            padding-block: 4.25rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .tw-side-alt { background: var(--mist); }
+
+        .tw-side-head { margin-block-end: 2rem; }
+
+        @media (min-width: 992px) {
+            .tw-side-head { margin-block-end: 0; }
+        }
+
+        /* .tw-rows */
+        .tw-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .tw-row {
+            background: #FFFFFF;
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 1.15rem 1.25rem;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 0.85rem 1rem;
+            align-items: center;
+        }
+
+        @media (min-width: 640px) {
+            .tw-row { grid-template-columns: auto 1fr auto; }
+        }
+
+        .tw-tile {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .tw-tile img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .tw-tile svg {
+            color: var(--teal-deep);
+        }
+
+        .tw-name {
+            display: block;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.2rem;
+        }
+
+        .tw-one {
+            font-size: 0.875rem;
+            color: var(--slate);
+            line-height: 1.48;
+        }
+
+        .tw-buy { grid-column: 1 / -1; }
+
+        @media (min-width: 640px) {
+            .tw-buy { grid-column: auto; }
+        }
+
+        /* Ordered Steps */
+        .tw-steps {
+            list-style: none;
+            counter-reset: twp-step;
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .tw-steps li {
+            counter-increment: twp-step;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: #FFFFFF;
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .tw-steps li::before {
+            content: "0" counter(twp-step);
+            font-family: var(--mono);
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--teal-deep);
+            background: rgba(45, 212, 191, 0.16);
+            border: 1px solid rgba(15, 118, 110, 0.25);
+            border-radius: 8px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .tw-step-title {
+            font-family: var(--display);
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.25rem;
+        }
+
+        .tw-step-desc {
+            font-size: 0.9rem;
+            color: var(--slate);
+            line-height: 1.5;
+        }
+
+        /* Feature Tabs & Grid */
+        .tw-tabs-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 1.25rem;
+        }
+
+        .tw-tab-btn {
+            min-height: 38px;
+            padding: 0.45rem 0.95rem;
+            font-family: var(--body);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            border-radius: 999px;
+            border: 1.5px solid #94A3B8;
+            background: #FFFFFF;
+            color: #334155;
+            cursor: pointer;
+            transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+        }
+
+        .tw-tab-btn:hover {
+            border-color: var(--ink);
+            color: var(--ink);
+            background: #F1F5F9;
+        }
+
+        .tw-tab-btn[aria-selected="true"] {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #FFFFFF;
+        }
+
+        .tw-feature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.85rem;
+        }
+
+        @media (min-width: 640px) {
+            .tw-feature-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .tw-feature-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 1.05rem 1.15rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+        }
+
+        .tw-feature-art {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .tw-feature-card h3 {
+            font-size: 1.05rem;
+            margin-block-end: 0.25rem;
+        }
+
+        .tw-feature-card p {
+            font-size: 0.84rem;
+            color: var(--slate);
+            line-height: 1.48;
+        }
+
+        /* Specs Table Cards */
+        .twp-specs-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .twp-specs-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .twp-spec-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 1.35rem;
+        }
+
+        .twp-spec-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .twp-spec-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .twp-spec-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            padding-block: 0.55rem;
+            border-top: 1px solid var(--line);
+            font-size: 0.875rem;
+        }
+
+        .twp-spec-key {
+            color: var(--muted);
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+
+        .twp-spec-val {
+            color: var(--ink);
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            text-align: right;
+        }
+
+        /* Clean Card */
+        .twp-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 1.75rem;
+        }
+
+        .twp-status-line {
+            font-family: var(--mono);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--teal-deep);
+            margin-bottom: 0.5rem;
+        }
+
+        /* FAQ Accordion */
+        .twp-faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .twp-faq-item {
+            background: #FFFFFF;
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .twp-faq-item summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 1.05rem 1.2rem;
+            font-family: var(--display);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        .twp-faq-item summary::-webkit-details-marker { display: none; }
+
+        .twp-faq-item summary::before {
+            content: "";
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            background-color: var(--teal-deep);
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+            transform: rotate(-90deg);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .twp-faq-item summary::before { transition: transform 0.18s ease; }
+        }
+
+        .twp-faq-item[open] summary::before { transform: rotate(0deg); }
+
+        .twp-faq-body {
+            padding: 0 1.2rem 1.1rem 2.65rem;
+            font-size: 0.92rem;
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer.tw-band {
+            padding: 3.5rem 0 2rem;
+            border-top: 1px solid var(--line-dark);
+        }
+
+        footer .tw-h2 {
+            font-size: 1.0625rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-block-end: 0.75rem;
+        }
+
+        .tw-list { list-style: none; }
+
+        footer .tw-list li {
+            padding: 0.28rem 0;
+            color: var(--muted-dark);
+            font-size: 0.875rem;
+        }
+
+        footer .tw-list a {
+            color: var(--muted-dark);
+            text-decoration: none;
+        }
+
+        footer .tw-list a:hover {
+            color: var(--teal);
+            text-decoration: underline;
+        }
+
+        .tw-foot-legal {
+            margin-block-start: 2.25rem;
+            padding-block-start: 1.25rem;
+            border-top: 1px solid var(--line-dark);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.75rem;
+            font-size: 0.8125rem;
+            color: var(--muted-dark);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .tw-btn, .tw-btn-2, .tw-btn-wa, .nav-link, .tw-tab-btn { transition: none; }
+        }
+
+        @media (max-width: 767px) {
+            .tw-hero { padding-block: 2.5rem 3rem; }
+            .tw-side { padding-block: 3rem; }
+            .tw-btns a, .tw-btns button { width: 100%; }
+            .tw-buy a { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="visually-hidden skip-link">Lewati ke konten utama</a>
+
+    <!-- HEADER / NAVIGASI MANDIRI -->
+    <header id="top">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="twphotogram.html" class="nav-brand" aria-current="page">
+                    <img src="images/twphotogram-icon.png" alt="Logo TW Photogram" width="38" height="38"/>
+                    <div class="nav-brand-group">
+                        <span class="nav-brand-title">TW Photogram</span>
+                        <span class="nav-brand-subtitle">Fotogrametri &amp; GIS Desktop</span>
+                    </div>
+                </a>
+
+                <nav class="nav-center" aria-label="Navigasi Utama">
+                    <ul class="nav-menu">
+                        <li><a href="#alur-kerja" class="nav-link">Alur Kerja</a></li>
+                        <li><a href="#kemampuan" class="nav-link">Kemampuan</a></li>
+                        <li><a href="#spesifikasi" class="nav-link">Spesifikasi</a></li>
+                        <li><a href="#lisensi" class="nav-link">Lisensi</a></li>
+                        <li><a href="#faq" class="nav-link">FAQ</a></li>
+                    </ul>
+                </nav>
+
+                <div class="nav-actions">
+                    <a href="index.html" class="tw-btn-2 tw-nav-btn tw-nav-desktop-only">&larr; Portal WanDrone</a>
+                    <a href="#unduh" class="tw-btn tw-nav-btn tw-nav-desktop-only">Unduh Close Beta &darr;</a>
+                    <button type="button" id="twp-nav-toggle" class="tw-nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="twp-mobile-dropdown" onclick="toggleMobileNav()">
+                        <svg id="twp-nav-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <nav id="twp-mobile-dropdown" class="tw-mobile-dropdown" aria-label="Navigasi seluler">
+            <div class="container">
+                <ul class="tw-mobile-nav-list">
+                    <li><a href="index.html" class="tw-mobile-nav-link" style="font-weight: 600;">&larr; Portal WanDrone</a></li>
+                    <li><a href="#unduh" class="tw-mobile-nav-link" style="color: var(--teal-deep); font-weight: 700;" onclick="toggleMobileNav(false)">Unduh Close Beta</a></li>
+                    <li><a href="#alur-kerja" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Alur Kerja</a></li>
+                    <li><a href="#kemampuan" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Kemampuan</a></li>
+                    <li><a href="#spesifikasi" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Spesifikasi</a></li>
+                    <li><a href="#lisensi" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Lisensi (Coming Soon)</a></li>
+                    <li><a href="#faq" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">FAQ</a></li>
+                    <li><a href="#kontak" class="tw-mobile-nav-link" onclick="toggleMobileNav(false)">Kontak</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+        <!-- HERO SECTION -->
+        <section class="tw-band tw-hero" id="hero">
+            <div class="container">
+                <div class="row row-center">
+                    <div class="col-lg-5">
+                        <h1>Fotogrametri drone, DEM, dan analisis genangan dalam satu aplikasi.</h1>
+
+                        <p class="tw-standfirst">
+                            Olah foto udara drone menjadi awan titik 3D, DEM/DTM, ortomosaik, lembar peta PDF, hingga simulasi banjir secara luring di desktop. Saat ini tersedia sebagai build Close Beta untuk pengujian terbatas.
+                        </p>
+
+                        <div class="tw-btns">
+                            <a href="https://drive.google.com/drive/folders/1Sq8vESXkC-QvWLOokcw9SgUGmfHWL0LU?hl=ID" target="_blank" rel="noopener noreferrer" class="tw-btn tw-btn-lg" data-track="photogram_dl_hero">Unduh Close Beta &rarr;</a>
+                            <a href="#alur-kerja" class="tw-btn-2 tw-btn-lg">Lihat Alur Kerja</a>
+                        </div>
+
+                        <div class="tw-hero-sublinks">
+                            <a href="https://tw-enterprise.github.io/TW-Photogram-Docs/" target="_blank" rel="noopener noreferrer" class="tw-hero-link">Panduan Pengguna</a>
+                            <span>&bull;</span>
+                            <a href="#spesifikasi" class="tw-hero-link">Spesifikasi</a>
+                            <span>&bull;</span>
+                            <a href="#lisensi" class="tw-hero-link">Lisensi: Coming Soon</a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="twp-stage-wrap">
+                            <div class="twp-shot-frame">
+                                <img src="images/twphotogram-ui.png"
+                                     alt="Antarmuka desktop TW Photogram menampilkan viewport 3D kamera survei drone, panel Ruang Kerja, Properti kalibrasi, dan strip Foto"
+                                     width="1920"
+                                     height="1009"
+                                     fetchpriority="high"
+                                     loading="eager"/>
+                            </div>
+                            <div class="twp-stage-satellite" aria-label="Status build aplikasi">
+                                <span class="twp-sat-dot" aria-hidden="true"></span>
+                                <span>Close Beta &middot; v0.1.1-alpha</span>
+                                <span class="twp-sat-sep">|</span>
+                                <span>WGS 84 / UTM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: UNDUH CLOSE BETA -->
+        <section class="tw-side" id="unduh">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Unduh Close Beta</h2>
+                        <p class="tw-standfirst">
+                            Build pengujian tertutup untuk desktop Windows tanpa dependensi runtime, lengkap dengan data sampel 24 foto DJI.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="tw-rows">
+                            <div class="tw-row">
+                                <div class="tw-tile">
+                                    <img src="images/twphotogram-icon.png" alt="Logo TW Photogram" width="58" height="58"/>
+                                </div>
+                                <div>
+                                    <span class="tw-name">TW Photogram &mdash; Close Beta (Windows x64)</span>
+                                    <p class="tw-one">Paket desktop Windows 10/11 64-bit native tanpa instalasi Rust/runtime tambahan. Jalankan argumen <code>--sample</code> atau tombol muat sampel untuk menguji langsung alur kerja pada 24 foto udara DJI + 4 GCP.</p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://drive.google.com/drive/folders/1Sq8vESXkC-QvWLOokcw9SgUGmfHWL0LU?hl=ID" target="_blank" rel="noopener noreferrer" class="tw-btn" data-track="photogram_dl_windows">Unduh Close Beta</a>
+                                </div>
+                            </div>
+
+                            <div class="tw-row">
+                                <div class="tw-tile">
+                                    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+                                </div>
+                                <div>
+                                    <span class="tw-name">Panduan Pengguna &amp; Build macOS / Linux</span>
+                                    <p class="tw-one">Tersedia dokumentasi teknis dan panduan pengguna 12 bab berbahasa Indonesia, serta instruksi build sumber Rust 1.98.1 untuk macOS (Apple Silicon/Intel) dan Linux x64.</p>
+                                </div>
+                                <div class="tw-buy">
+                                    <a href="https://tw-enterprise.github.io/TW-Photogram-Docs/" target="_blank" rel="noopener noreferrer" class="tw-btn-2">Buka Dokumentasi &rarr;</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ALUR KERJA -->
+        <section class="tw-side tw-side-alt" id="alur-kerja">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Alur kerja terpadu</h2>
+                        <p class="tw-standfirst">
+                            Seluruh tahap dari foto mentah hingga lembar peta PDF dan simulasi genangan berjalan di satu ruang kerja luring.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <ol class="tw-steps">
+                            <li>
+                                <div>
+                                    <div class="tw-step-title">Muat Foto Drone &amp; Referensi GCP</div>
+                                    <div class="tw-step-desc">
+                                        Impor folder foto ber-EXIF GPS atau tarik-lepas proyek <code>.twp</code>, lalu tambahkan titik kontrol tanah (GCP) dan checkpoint CSV melalui dock Referensi.
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <div class="tw-step-title">Proses Fotogrametri, DEM &amp; Ortomosaik</div>
+                                    <div class="tw-step-desc">
+                                        Jalankan penyelarasan foto (SfM + Bundle Adjustment), dense cloud MVS (GPU/CPU), klasifikasi tanah SMRF, hingga penyusunan DSM/DTM, mesh 3D, dan ortomosaik.
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div>
+                                    <div class="tw-step-title">Analisis Batas, Genangan &amp; Cetak Peta</div>
+                                    <div class="tw-step-desc">
+                                        Potong DEM mengikuti batas wilayah (BIG RBI/GeoJSON/SHP), simulasikan genangan, lalu ekspor GeoTIFF/LAS/OBJ atau cetak lembar peta dan laporan akurasi PDF.
+                                    </div>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: KEMAMPUAN UTAMA -->
+        <section class="tw-side" id="kemampuan">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Kemampuan utama</h2>
+                        <p class="tw-standfirst">
+                            Algoritma fotogrametri, pemodelan medan, hidrologi genangan, dan keluaran kartografi diimplementasikan secara native dalam Rust.
+                        </p>
+
+                        <div class="tw-tabs-nav" role="tablist" aria-label="Kategori kemampuan TW Photogram">
+                            <button type="button" role="tab" id="tab-sfm" class="tw-tab-btn" aria-selected="true" onclick="selectFeatureTab('sfm')">Fotogrametri &amp; 3D</button>
+                            <button type="button" role="tab" id="tab-dem" class="tw-tab-btn" aria-selected="false" onclick="selectFeatureTab('dem')">DEM &amp; Ortomosaik</button>
+                            <button type="button" role="tab" id="tab-gis" class="tw-tab-btn" aria-selected="false" onclick="selectFeatureTab('gis')">GIS &amp; Genangan</button>
+                            <button type="button" role="tab" id="tab-export" class="tw-tab-btn" aria-selected="false" onclick="selectFeatureTab('export')">Laporan &amp; Ekspor</button>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div id="panel-sfm" role="tabpanel" aria-labelledby="tab-sfm" tabindex="0">
+                            <div class="tw-feature-grid">
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Penyelarasan Foto (SfM + BA)</h3>
+                                        <p>Ekstraksi fitur multi-skala, pencocokan berpandu GPS dengan RANSAC, serta bundle adjustment Levenberg&ndash;Marquardt.</p>
+                                    </div>
+                                </div>
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle><circle cx="8" cy="8" r="1.5"></circle><circle cx="16" cy="16" r="1.5"></circle></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Dense Cloud &amp; Klasifikasi SMRF</h3>
+                                        <p>Multi-View Stereo pada GPU atau CPU dilengkapi pemisahan titik tanah SMRF berstandar kelas ASPRS 1&ndash;7.</p>
+                                    </div>
+                                </div>
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Mesh, Tekstur &amp; Tiled Model</h3>
+                                        <p>Rekonstruksi mesh 3D bertekstur, pembuatan model berubin (LOD), serta panorama langsung di viewport 3D.</p>
+                                    </div>
+                                </div>
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8"></path><path d="M3.6 15h16.8"></path><path d="M11.5 3a17 17 0 0 0 0 18"></path><path d="M12.5 3a17 17 0 0 1 0 18"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Gaussian Splatting</h3>
+                                        <p>Ekspor dataset COLMAP, integrasi pelatihan via Brush, pembaca PLY/SPZ, alat potong, serta penampil GPU.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="panel-dem" role="tabpanel" aria-labelledby="tab-dem" hidden="until-found">
+                            <div class="tw-feature-grid">
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3>DSM, DTM &amp; Turunan Medan</h3>
+                                        <p>Susun DEM dari dense cloud, tie points, atau mesh lengkap dengan kontur marching-squares, lereng, aspek, roughness, TRI, dan hillshade.</p>
+                                    </div>
+                                </div>
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Ortomosaik Z-Buffer</h3>
+                                        <p>Ortorektifikasi z-buffer dengan seamline dua-pass nadir-dominan serta penyeimbangan warna Gauss&ndash;Seidel.</p>
+                                    </div>
+                                </div>
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="m17 5-5-3-5 3"></path><path d="m17 19-5 3-5-3"></path><path d="M2 12h20"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Kalibrasi DEMNAS &amp; Geoid</h3>
+                                        <p>Proyeksi WGS 84 ke ENU/UTM, datum vertikal EGM2008 atau INAGEOID, dan kalibrasi elevasi terhadap DEMNAS.</p>
+                                    </div>
+                                </div>
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line></svg>
+                                    </div>
+                                    <div>
+                                        <h3>GCP &amp; Uji Akurasi</h3>
+                                        <p>Penandaan pin GCP/checkpoint berbobot dengan ringkasan RMSE dan evaluasi ketelitian ASPRS 2014 serta SNI 8202:2015.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="panel-gis" role="tabpanel" aria-labelledby="tab-gis" hidden="until-found">
+                            <div class="tw-feature-grid">
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Lapisan Vektor &amp; Batas Resmi</h3>
+                                        <p>Impor/ekspor GeoJSON, Shapefile, KML/KMZ, DXF, digitasi poligon, serta unduh batas administrasi BIG RBI, geoBoundaries, dan GADM.</p>
+                                    </div>
+                                </div>
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Pemotongan Raster &amp; Zonal</h3>
+                                        <p>Potong DEM, ortomosaik, dan domain genangan mengikuti batas wilayah lengkap dengan buffer, invert, dan statistik zonal.</p>
+                                    </div>
+                                </div>
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Solver Genangan Ilmiah</h3>
+                                        <p>Solver inersial lokal (Bates&ndash;Horritt&ndash;Fewtrell), infiltrasi Green&ndash;Ampt &amp; SCS-CN, hyetograph, serta model HAND/D8/bathtub.</p>
+                                    </div>
+                                </div>
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Peta Bahaya &amp; Render Air GPU</h3>
+                                        <p>Klasifikasi bahaya banjir ARR 2019 dan BNPB 02/2012 dengan playback kedalaman dan arah arus air secara waktu-nyata.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="panel-export" role="tabpanel" aria-labelledby="tab-export" hidden="until-found">
+                            <div class="tw-feature-grid">
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="15" y1="9" x2="15" y2="21"></line></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Lembar Peta BIG / RBI (PDF)</h3>
+                                        <p>Cetak PDF vektor dengan font tertanam, grid UTM, graticule, skala standar, legenda, dan inset lokasi.</p>
+                                    </div>
+                                </div>
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Laporan Survei ISO 19115</h3>
+                                        <p>Laporan PDF multi-halaman mencakup metadata ISO 19115-1 / 19157, kalibrasi kamera, dan ketelitian posisi ASPRS / SNI 8202.</p>
+                                    </div>
+                                </div>
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Ekspor Terbuka GIS &amp; CAD</h3>
+                                        <p>GeoTIFF UTM, ESRI ASCII Grid, XYZ, ASPRS LAS 1.4, Stanford PLY, Wavefront OBJ, serta vektor GeoJSON/SHP/KML/DXF.</p>
+                                    </div>
+                                </div>
+                                <div class="tw-feature-card">
+                                    <div class="tw-feature-art" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Format Proyek <code>.twp</code> v2</h3>
+                                        <p>Kontainer ZIP terkompresi zstd dengan verifikasi SHA-256, simpan/muat asinkron, dan penautan ulang foto otomatis.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: SPESIFIKASI & STANDAR -->
+        <section class="tw-side tw-side-alt" id="spesifikasi">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Spesifikasi &amp; standar</h2>
+                        <p class="tw-standfirst">
+                            Dirancang agar ringan dijalankan secara lokal dan mengacu pada standar pemetaan serta hidrologi yang terverifikasi.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="twp-specs-grid">
+                            <div class="twp-spec-card">
+                                <h3>Kebutuhan Perangkat</h3>
+                                <ul class="twp-spec-list">
+                                    <li class="twp-spec-row">
+                                        <span class="twp-spec-key">Build Close Beta</span>
+                                        <span class="twp-spec-val">Windows 10/11 x64</span>
+                                    </li>
+                                    <li class="twp-spec-row">
+                                        <span class="twp-spec-key">Build dari Sumber</span>
+                                        <span class="twp-spec-val">macOS 11+ &amp; Linux x64</span>
+                                    </li>
+                                    <li class="twp-spec-row">
+                                        <span class="twp-spec-key">Grafis &amp; Compute</span>
+                                        <span class="twp-spec-val">OpenGL 3.3+ / DX12 / Vulkan</span>
+                                    </li>
+                                    <li class="twp-spec-row">
+                                        <span class="twp-spec-key">Memori (RAM)</span>
+                                        <span class="twp-spec-val">8 GB (sampel) &ndash; 32 GB</span>
+                                    </li>
+                                    <li class="twp-spec-row">
+                                        <span class="twp-spec-key">Mode Kerja</span>
+                                        <span class="twp-spec-val">Luring (Offline Native)</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="twp-spec-card">
+                                <h3>Standar Teknis</h3>
+                                <ul class="twp-spec-list">
+                                    <li class="twp-spec-row">
+                                        <span class="twp-spec-key">Akurasi Posisi</span>
+                                        <span class="twp-spec-val">ASPRS 2014 &middot; SNI 8202:2015</span>
+                                    </li>
+                                    <li class="twp-spec-row">
+                                        <span class="twp-spec-key">Metadata Peta</span>
+                                        <span class="twp-spec-val">ISO 19115-1 &middot; ISO 19157</span>
+                                    </li>
+                                    <li class="twp-spec-row">
+                                        <span class="twp-spec-key">Titik &amp; Raster</span>
+                                        <span class="twp-spec-val">ASPRS LAS 1.4 &middot; GeoTIFF 1.1</span>
+                                    </li>
+                                    <li class="twp-spec-row">
+                                        <span class="twp-spec-key">Simulasi Genangan</span>
+                                        <span class="twp-spec-val">ARR 2019 &middot; BNPB 02/2012</span>
+                                    </li>
+                                    <li class="twp-spec-row">
+                                        <span class="twp-spec-key">Verifikasi Uji</span>
+                                        <span class="twp-spec-val">587 Unit &amp; Integration Tests</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: LISENSI (COMING SOON) -->
+        <section class="tw-side" id="lisensi">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Lisensi</h2>
+                        <p class="tw-standfirst">
+                            TW Photogram saat ini berada pada tahap pengembangan Close Beta sebelum rilis publik.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="twp-card">
+                            <div class="twp-status-line">STATUS LISENSI: COMING SOON</div>
+                            <h3 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 0.6rem;">
+                                Tersedia Terbatas untuk Pengujian Close Beta
+                            </h3>
+                            <p style="font-size: 0.9375rem; color: var(--slate); line-height: 1.6; margin-bottom: 1.5rem;">
+                                Skema paket, harga, dan aktivasi lisensi resmi akan diumumkan menjelang rilis penuh. Selama fase <strong>Close Beta</strong>, Anda dapat mengunduh build pengujian Windows untuk mengevaluasi alur kerja fotogrametri, DEM, ortomosaik, serta simulasi genangan secara langsung.
+                            </p>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                                <a href="https://drive.google.com/drive/folders/1Sq8vESXkC-QvWLOokcw9SgUGmfHWL0LU?hl=ID" target="_blank" rel="noopener noreferrer" class="tw-btn tw-btn-lg" data-track="photogram_dl_license_section">Unduh Build Close Beta &rarr;</a>
+                                <a href="https://wa.me/6285175009498?text=Halo%20Admin,%20saya%20ingin%20masukan%20atau%20tanya%20soal%20TW%20Photogram%20Close%20Beta" target="_blank" rel="noopener noreferrer" class="tw-btn-2 tw-btn-lg">Kirim Masukan ke Admin</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: FAQ -->
+        <section class="tw-side tw-side-alt" id="faq">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Pertanyaan umum</h2>
+                        <p class="tw-standfirst">
+                            Jawaban singkat seputar kerja luring, dukungan perangkat keras, data sampel, dan status Close Beta.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="twp-faq-list">
+                            <details class="twp-faq-item">
+                                <summary>Apakah pemrosesan foto membutuhkan koneksi internet?</summary>
+                                <div class="twp-faq-body">
+                                    Tidak. Penyelarasan foto, pembuatan dense cloud, DEM/DTM, ortomosaik, pemotongan batas lokal, dan simulasi genangan berjalan 100% luring di komputer Anda. Koneksi internet hanya diperlukan jika Anda mengunduh basemap daring, batas administrasi (BIG/geoBoundaries/GADM), DEMNAS, atau data geoid EGM2008.
+                                </div>
+                            </details>
+
+                            <details class="twp-faq-item">
+                                <summary>Apakah wajib memakai GPU NVIDIA?</summary>
+                                <div class="twp-faq-body">
+                                    Tidak wajib. Viewport 3D menggunakan OpenGL, sedangkan komputasi peta kedalaman mendukung adapter grafis DX12, Vulkan, maupun Metal lintas vendor (AMD, Intel, NVIDIA, Apple Silicon). Tersedia juga opsi mode CPU melalui variabel lingkungan <code>TW_DEPTH_BACKEND=cpu</code>.
+                                </div>
+                            </details>
+
+                            <details class="twp-faq-item">
+                                <summary>Bagaimana cara mencoba jika belum punya foto survei sendiri?</summary>
+                                <div class="twp-faq-body">
+                                    Paket Close Beta menyertakan folder <code>sample_drone_survey</code> berisi 24 foto udara DJI (20 MP) dan 4 titik GCP. Anda dapat menjalankannya dengan argumen <code>--sample</code> atau memuatnya langsung dari tombol muat data sampel di dialog Proses Batch.
+                                </div>
+                            </details>
+
+                            <details class="twp-faq-item">
+                                <summary>Apa arti status Close Beta dan kapan lisensi tersedia?</summary>
+                                <div class="twp-faq-body">
+                                    TW Photogram saat ini masih berada dalam fase Close Beta (<code>v0.1.1-alpha</code>) untuk uji lapangan dan penyempurnaan sebelum rilis 1.0. Skema lisensi masih berstatus Coming Soon dan akan diumumkan resmi di portal WanDrone.
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: KONTAK & DUKUNGAN -->
+        <section class="tw-side" id="kontak">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 tw-side-head">
+                        <h2 class="tw-h2">Umpan balik Close Beta</h2>
+                        <p class="tw-standfirst">
+                            Menemukan kendala, bug antarmuka, atau ingin berdiskusi tentang hasil olahan survei Anda? Hubungi admin WanDrone.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="twp-card" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                            <div>
+                                <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem;">Admin &amp; Pelaporan Penguji Close Beta</h3>
+                                <p style="font-size: 0.9rem; color: var(--slate);">Laporan kendala build Windows, spesifikasi perangkat, serta masukan fitur selama masa uji terbatas.</p>
+                            </div>
+                            <a href="https://wa.me/6285175009498?text=Halo%20Admin,%20saya%20ingin%20melaporkan%20atau%20bertanya%20tentang%20TW%20Photogram%20(Close%20Beta)" target="_blank" rel="noopener noreferrer" class="tw-btn-wa tw-btn-lg" data-track="photogram_wa_contact">
+                                <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                <span>Hubungi Admin &rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="tw-band">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4" style="margin-bottom: 1.5rem;">
+                    <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem;">
+                        <img src="images/twphotogram-icon.png" alt="TW Photogram" width="30" height="30" style="border-radius: 6px;"/>
+                        <span style="font-family: var(--display); font-size: 1.2rem; font-weight: 700; color: #FFFFFF;">TW Photogram</span>
+                    </div>
+                    <ul class="tw-list">
+                        <li><span>Platform fotogrametri UAV, GIS &amp; analisis genangan desktop native.</span></li>
+                        <li><span style="display:inline-flex;align-items:center;gap:0.45rem;"><img src="images/icon_instagram.svg" alt="" width="20" height="20" style="width:20px;height:20px;border-radius:5px;flex-shrink:0;"/>Instagram WanDrone: <a href="https://instagram.com/wan.drone.plg" target="_blank" rel="noopener noreferrer">@wan.drone.plg</a></span></li>
+                        <li><span style="display:inline-flex;align-items:center;gap:0.45rem;"><img src="images/icon_instagram.svg" alt="" width="20" height="20" style="width:20px;height:20px;border-radius:5px;flex-shrink:0;"/>Instagram Throttle Warriors: <a href="https://www.instagram.com/throttle_warriors/" target="_blank" rel="noopener noreferrer">@throttle_warriors</a></span></li>
+                        <li><span style="display:inline-flex;align-items:center;gap:0.45rem;"><img src="images/icon_tiktok.svg" alt="" width="20" height="20" style="width:20px;height:20px;border-radius:5px;flex-shrink:0;"/>TikTok: <a href="https://tiktok.com/@wan.drone" target="_blank" rel="noopener noreferrer">@wan.drone</a></span></li>
+                        <li><span style="display:inline-flex;align-items:center;gap:0.45rem;"><img src="images/icon_youtube.svg" alt="" width="20" height="20" style="width:20px;height:20px;border-radius:5px;flex-shrink:0;"/>YouTube: <a href="https://www.youtube.com/@wandroneapp" target="_blank" rel="noopener noreferrer">@wandroneapp</a></span></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4" style="margin-bottom: 1.5rem;">
+                    <h3 class="tw-h2">Navigasi &amp; Ekosistem</h3>
+                    <ul class="tw-list">
+                        <li><a href="index.html" style="color: var(--teal); font-weight: 600;">&larr; Portal Utama WanDrone</a></li>
+                        <li><a href="twmapper.html">TW Mapper</a></li>
+                        <li><a href="wandroneocb.html">WanDrone Ortho Color Balance</a></li>
+                        <li><a href="wandronemapper.html">WanDrone Mapper</a></li>
+                        <li><a href="wandronestreamer.html">WanDrone Streamer</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4" style="margin-bottom: 1.5rem;">
+                    <h3 class="tw-h2">Sumber Daya</h3>
+                    <ul class="tw-list">
+                        <li><a href="https://drive.google.com/drive/folders/1Sq8vESXkC-QvWLOokcw9SgUGmfHWL0LU?hl=ID" target="_blank" rel="noopener noreferrer" style="color: var(--teal); font-weight: 600;">Unduh Close Beta &rarr;</a></li>
+                        <li><a href="https://tw-enterprise.github.io/TW-Photogram-Docs/" target="_blank" rel="noopener noreferrer">Panduan Pengguna &amp; Docs</a></li>
+                        <li><a href="#lisensi">Lisensi (Coming Soon)</a></li>
+                        <li><a href="https://wa.me/6285175009498?text=Halo%20Admin,%20saya%20ingin%20informasi%20TW%20Photogram" target="_blank" rel="noopener noreferrer">Hubungi Admin &rarr;</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tw-foot-legal">
+                <span>&copy; 2026 TW Photogram &mdash; WanDrone.</span>
+                <span>Build Close Beta &middot; Aplikasi Desktop Native.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileNav(forceState) {
+            var dd = document.getElementById('twp-mobile-dropdown');
+            var btn = document.getElementById('twp-nav-toggle');
+            var icon = document.getElementById('twp-nav-icon');
+            if (!dd || !btn) return;
+            var shouldOpen = (typeof forceState === 'boolean') ? forceState : !dd.classList.contains('is-open');
+            dd.classList.toggle('is-open', shouldOpen);
+            btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+            if (icon) {
+                icon.innerHTML = shouldOpen
+                    ? '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>'
+                    : '<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>';
+            }
+        }
+
+        function selectFeatureTab(tabKey) {
+            var keys = ['sfm', 'dem', 'gis', 'export'];
+            keys.forEach(function (k) {
+                var tab = document.getElementById('tab-' + k);
+                var panel = document.getElementById('panel-' + k);
+                var active = (k === tabKey);
+                if (tab) tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                if (panel) {
+                    if (active) {
+                        panel.removeAttribute('hidden');
+                        panel.setAttribute('tabindex', '0');
+                    } else {
+                        panel.setAttribute('hidden', 'until-found');
+                        panel.removeAttribute('tabindex');
+                    }
+                }
+            });
+        }
+
+        (function initFeatureTabs() {
+            var tablist = document.querySelector('.tw-tabs-nav');
+            if (!tablist) return;
+            var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+            tablist.addEventListener('keydown', function (e) {
+                var idx = tabs.indexOf(document.activeElement);
+                if (idx === -1) return;
+                if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    var next = e.key === 'ArrowRight'
+                        ? (idx + 1) % tabs.length
+                        : (idx - 1 + tabs.length) % tabs.length;
+                    tabs[next].focus();
+                    selectFeatureTab(tabs[next].id.replace('tab-', ''));
+                }
+            });
+            ['sfm', 'dem', 'gis', 'export'].forEach(function (k) {
+                var p = document.getElementById('panel-' + k);
+                if (p) {
+                    p.addEventListener('beforematch', function () {
+                        selectFeatureTab(k);
+                    });
+                }
+            });
+        })();
+    </script>
+    <script src="wandrone-analytics.js" defer></script>
+</body>
+</html>

@@ -617,6 +617,47 @@
             display: block;
         }
 
+        /* ================= BARIS KHUSUS: TW PHOTOGRAM (SATU BARIS) ================= */
+        .photogram-lockup {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .photogram-lockup img {
+            width: 40px;
+            height: 40px;
+            border-radius: 9px;
+            object-fit: contain;
+            display: block;
+            border: 1px solid var(--line);
+            background: var(--ink);
+        }
+
+        .photogram-phase {
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--teal-deep);
+        }
+
+        .photogram-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photogram-visual img {
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            box-shadow: 0 14px 32px -12px rgba(10, 14, 22, 0.22);
+        }
+
         /* ================= FOOTER ================= */
         .footer-grid {
             display: grid;
@@ -893,10 +934,10 @@
 
                 <ul class="nav-menu" role="menubar">
                     <li role="none"><a role="menuitem" href="twmapper.html" class="nav-link" style="color: var(--teal-deep); font-weight: 600;">TW Mapper</a></li>
+                    <li role="none"><a role="menuitem" href="twphotogram.html" class="nav-link">TW Photogram</a></li>
                     <li role="none"><a role="menuitem" href="#aplikasi" class="nav-link">Aplikasi</a></li>
                     <li role="none"><a role="menuitem" href="#jasa-drone" class="nav-link">WanDrone Palembang</a></li>
                     <li role="none"><a role="menuitem" href="portal.html?tab=lisensi" class="nav-link">Lisensi</a></li>
-                    <li role="none"><a role="menuitem" href="#kontak" class="nav-link">Kontak</a></li>
                 </ul>
 
                 <div class="nav-actions">
@@ -917,6 +958,7 @@
             <div class="container">
                 <ul class="tw-mobile-nav-list">
                     <li><a href="twmapper.html" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link" style="color: var(--teal-deep); font-weight: 700;">TW Mapper &rarr;</a></li>
+                    <li><a href="twphotogram.html" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link">TW Photogram (Close Beta)</a></li>
                     <li><a href="wandroneocb.html" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link">WanDrone Ortho Color Balance</a></li>
                     <li><a href="wandronemapper.html" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link">WanDrone Mapper</a></li>
                     <li><a href="wandronestreamer.html" onclick="toggleMobileNav(false)" class="tw-mobile-nav-link">WanDrone Streamer</a></li>
@@ -980,6 +1022,32 @@
                              height="1000"
                              fetchpriority="high"
                              loading="eager"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BARIS KHUSUS (SATU BARIS): TW PHOTOGRAM CLOSE BETA -->
+        <section class="tw-side" id="tw-photogram">
+            <div class="container">
+                <div class="service-grid">
+                    <div>
+                        <div class="photogram-lockup">
+                            <img src="images/twphotogram-icon.png" alt="Logo TW Photogram" width="40" height="40" loading="lazy"/>
+                            <span class="photogram-phase">Close Beta &middot; Desktop Native</span>
+                        </div>
+                        <h2 class="tw-h2">TW Photogram</h2>
+                        <p class="tw-standfirst" style="max-width: 56ch;">
+                            Aplikasi desktop luring untuk mengolah foto udara drone menjadi awan titik 3D, DEM/DTM, ortomosaik, analisis genangan, hingga lembar peta PDF. Saat ini tersedia untuk pengujian Close Beta (lisensi Coming Soon).
+                        </p>
+                        <div class="tw-btns" style="margin-top: 1.25rem;">
+                            <a href="twphotogram.html" class="tw-btn">Buka TW Photogram &rarr;</a>
+                            <a href="https://drive.google.com/drive/folders/1Sq8vESXkC-QvWLOokcw9SgUGmfHWL0LU?hl=ID" target="_blank" rel="noopener noreferrer" class="tw-btn-2">Unduh Close Beta</a>
+                        </div>
+                    </div>
+
+                    <div class="photogram-visual">
+                        <img src="images/twphotogram-ui.png" alt="Tampilan antarmuka desktop TW Photogram" width="1920" height="1009" loading="lazy"/>
                     </div>
                 </div>
             </div>
@@ -1094,6 +1162,7 @@
                     <h3 class="tw-h2">Halaman</h3>
                     <ul class="tw-list">
                         <li><a href="twmapper.html" style="color: var(--teal); font-weight: 600;">TW Mapper &rarr;</a></li>
+                        <li><a href="twphotogram.html">TW Photogram (Close Beta)</a></li>
                         <li><a href="wandroneocb.html">WanDrone Ortho Color Balance</a></li>
                         <li><a href="wandronemapper.html">WanDrone Mapper</a></li>
                         <li><a href="wandronestreamer.html">WanDrone Streamer</a></li>

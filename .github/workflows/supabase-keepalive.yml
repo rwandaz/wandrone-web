@@ -1,0 +1,31 @@
+# Mencegah project Supabase (free tier) di-pause otomatis setelah 7 hari tanpa aktivitas.
+# Menjalankan query ringan ke database setiap 3 hari.
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    - cron: "17 2 */3 * *" # 02:17 UTC (09:17 WIB) setiap 3 hari
+  workflow_dispatch: # bisa dijalankan manual dari tab Actions
+
+permissions:
+  actions: write # dibutuhkan keepalive agar jadwal tidak dimatikan GitHub setelah 60 hari
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    env:
+      # Publishable key ini sudah publik di wandrone-portal-shared.js (aman, dibatasi RLS).
+      SUPABASE_URL: https://vzrlpyzbqiunkmpmjmqn.supabase.co
+      SUPABASE_KEY: sb_publishable_AxPOTAiZZYuMyiq3_8vieA_FgKUcH1P
+    steps:
+      - name: Query database
+        run: |
+          code=$(curl -s -o body.json -w '%{http_code}' --retry 3 --retry-delay 10 \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY" \
+            "$SUPABASE_URL/rest/v1/forum_questions?select=id&limit=1")
+          echo "HTTP $code"; head -c 200 body.json; echo
+          test "$code" = "200"
+
+      - name: Jaga workflow tetap aktif
+        uses: liskin/gh-workflow-keepalive@v1

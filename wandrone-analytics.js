@@ -413,7 +413,7 @@
         if (lower.indexOf('wa.me/') !== -1) {
             if (lower.indexOf('paket%20hobby') !== -1 || lower.indexOf('paket+hobby') !== -1) return 'wa_paket_hobby';
             if (lower.indexOf('paket%20pro') !== -1 || lower.indexOf('paket+pro') !== -1) return 'wa_paket_pro';
-            if (lower.indexOf('jejen') !== -1) return 'wa_jejen_lisensi';
+            if (lower.indexOf('6285694111010') !== -1 || lower.indexOf('jejen') !== -1) return 'wa_jejen_lisensi';
             if (lower.indexOf('628111969111') !== -1 || lower.indexOf('upay') !== -1) return 'wa_upay_teknis';
             if (lower.indexOf('6285175009498') !== -1 || lower.indexOf('halo%20wan') !== -1) return 'wa_wan_teknis';
             if (lower.indexOf('6285199391551') !== -1 || lower.indexOf('ian') !== -1) return 'wa_ian_teknis';
